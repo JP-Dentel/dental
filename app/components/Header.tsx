@@ -13,11 +13,13 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "home", label: "Home", href: "#home" },
-  { id: "about", label: "About", href: "#about" },
   { id: "services", label: "Services", href: "#services", hasDropdown: true },
-  { id: "doctors", label: "Doctors", href: "#doctors" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "why-us", label: "Why Us", href: "#why-us" },
+  { id: "doctor", label: "Doctor", href: "#doctors" },
   { id: "gallery", label: "Gallery", href: "#gallery" },
+  { id: "blog", label: "Blog", href: "#blog" },
+  { id: "review", label: "Review", href: "#review" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
@@ -29,21 +31,22 @@ const SERVICE_LINKS = [
   { label: "Dental Implants", href: "#services" },
 ];
 
-function NavIcon({ id, active }: { id: string; active: boolean }) {
+function NavIcon({ id }: { id: string }) {
   switch (id) {
-    case "home":
+    case "services":
       return (
         <svg
           className="jp-nav-svg"
           viewBox="0 0 24 24"
-          fill={active ? "currentColor" : "none"}
+          fill="none"
           stroke="currentColor"
-          strokeWidth={active ? 1.5 : 1.75}
+          strokeWidth={1.7}
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
         </svg>
       );
     case "about":
@@ -62,7 +65,7 @@ function NavIcon({ id, active }: { id: string; active: boolean }) {
           <path d="M9.5 7.5c.8.6 1.7.8 2.5.8s1.7-.2 2.5-.8" />
         </svg>
       );
-    case "services":
+    case "why-us":
       return (
         <svg
           className="jp-nav-svg"
@@ -74,11 +77,11 @@ function NavIcon({ id, active }: { id: string; active: boolean }) {
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          <path d="M12 3l7 3v5.5c0 4.5-3 8.1-7 9.5-4-1.4-7-5-7-9.5V6l7-3z" />
+          <path d="M9 12l2 2 4-4" />
         </svg>
       );
-    case "doctors":
+    case "doctor":
       return (
         <svg
           className="jp-nav-svg"
@@ -114,6 +117,40 @@ function NavIcon({ id, active }: { id: string; active: boolean }) {
           <path d="M10.5 14.2l-2-1.8a1.4 1.4 0 0 0-1.9 0L3 15.8" />
         </svg>
       );
+    case "blog":
+      return (
+        <svg
+          className="jp-nav-svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.7}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 3.5h9l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z" />
+          <path d="M14.5 3.5V8H19" />
+          <path d="M8.5 12h7" />
+          <path d="M8.5 15.5h7" />
+          <path d="M8.5 19h4.5" />
+        </svg>
+      );
+    case "review":
+      return (
+        <svg
+          className="jp-nav-svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.7}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <polygon points="12 3.2 14.7 8.7 20.8 9.6 16.4 13.9 17.4 20 12 17.1 6.6 20 7.6 13.9 3.2 9.6 9.3 8.7 12 3.2" />
+        </svg>
+      );
     case "contact":
     default:
       return (
@@ -136,7 +173,7 @@ function NavIcon({ id, active }: { id: string; active: boolean }) {
 }
 
 export default function Header() {
-  const [activeId, setActiveId] = useState<string>("home");
+  const [activeId, setActiveId] = useState<string>("services");
   const [servicesOpen, setServicesOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -171,7 +208,7 @@ export default function Header() {
         <Link
           href="#home"
           className="jp-brand-panel"
-          onClick={() => setActiveId("home")}
+          onClick={() => setActiveId("")}
           aria-label="JP Dental Care Home"
         >
           <div className="jp-brand-accent-stripe" aria-hidden="true" />
@@ -208,7 +245,7 @@ export default function Header() {
                     aria-haspopup="true"
                   >
                     <span className="jp-nav-icon">
-                      <NavIcon id={item.id} active={isActive} />
+                      <NavIcon id={item.id} />
                     </span>
                     <span className="jp-nav-label">
                       {item.label}
@@ -257,7 +294,7 @@ export default function Header() {
                 onClick={() => handleNavClick(item)}
               >
                 <span className="jp-nav-icon">
-                  <NavIcon id={item.id} active={isActive} />
+                  <NavIcon id={item.id} />
                 </span>
                 <span className="jp-nav-label">{item.label}</span>
               </Link>
@@ -398,7 +435,7 @@ export default function Header() {
                   }}
                 >
                   <span className="jp-nav-icon">
-                    <NavIcon id={item.id} active={isActive} />
+                    <NavIcon id={item.id} />
                   </span>
                   <span>{item.label}</span>
                 </Link>
