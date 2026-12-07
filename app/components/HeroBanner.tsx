@@ -19,12 +19,12 @@ interface BannerSlide {
   secondaryHref: string;
 }
 
-// Updated banner order: Second banner first, First banner second
+// Banner order: Reception banner first, Clinical Care banner second
 const SLIDES: BannerSlide[] = [
   {
     id: "clinic",
-    image: "/assets/banner-2.jpg",
-    alt: "JP Dental Care dentist in modern clinical treatment room",
+    image: "/assets/banner-1.jpg",
+    alt: "JP Dental Care welcoming reception and waiting lounge",
     eyebrow: "Caring for Smiles Across Generations",
     title: "Welcome to JP Dental Care",
     description:
@@ -36,8 +36,8 @@ const SLIDES: BannerSlide[] = [
   },
   {
     id: "care",
-    image: "/assets/banner-1.jpg",
-    alt: "JP Dental Care welcoming reception and waiting lounge",
+    image: "/assets/banner-2.jpg",
+    alt: "JP Dental Care dentist in modern clinical treatment room",
     eyebrow: "Family & Pediatric Dentistry",
     title: "Gentle Care for Every Bright Smile",
     description:
