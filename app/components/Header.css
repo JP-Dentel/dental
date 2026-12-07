@@ -1,0 +1,501 @@
+.jp-header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+
+.jp-header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  min-height: 74px;
+  margin: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #f7f9fc 0%, #ffffff 48%, #edf1f8 100%);
+  box-shadow:
+    0 10px 28px rgba(28, 41, 71, 0.12),
+    0 2px 6px rgba(28, 41, 71, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(28, 41, 71, 0.14);
+  overflow: visible;
+}
+
+/* Left Angled Dark Navy Brand Panel (#1C2947) */
+.jp-brand-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  align-self: stretch;
+  padding: 7px 40px 7px 16px;
+  background: linear-gradient(135deg, #16213a 0%, #1C2947 62%, #24355b 100%);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 0 100%);
+  text-decoration: none;
+  overflow: hidden;
+  transition: filter 0.2s ease;
+}
+
+.jp-brand-panel:hover {
+  filter: brightness(1.06);
+}
+
+/* Subtle diagonal accent ribbon along the opposite slanted edge */
+.jp-brand-accent-stripe {
+  position: absolute;
+  top: -10%;
+  right: 11px;
+  width: 14px;
+  height: 120%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(148, 163, 194, 0.16) 100%
+  );
+  transform: rotate(-19deg);
+  pointer-events: none;
+}
+
+/* Crisp White Dock inside the Navy Panel so full-color English logo stays 100% legible */
+.jp-logos-dock {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 192px;
+  padding: 4px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow:
+    0 4px 14px rgba(13, 21, 38, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.jp-logo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jp-logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Center Navigation (Icon above Text) */
+.jp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  flex: 1;
+}
+
+.jp-nav-dropdown-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.jp-nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #1c2e4a;
+  font-family: inherit;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.jp-nav-item:hover {
+  color: #0095a8;
+  background: rgba(0, 163, 180, 0.06);
+}
+
+.jp-nav-item.is-active {
+  color: #009fb3;
+}
+
+.jp-nav-item.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #00b8cc;
+}
+
+.jp-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #1f3352;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.jp-nav-item:hover .jp-nav-icon,
+.jp-nav-item.is-active .jp-nav-icon {
+  color: #00b8cc;
+}
+
+.jp-nav-svg {
+  width: 21px;
+  height: 21px;
+}
+
+.jp-nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.jp-chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s ease;
+}
+
+.jp-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* Services Dropdown Menu */
+.jp-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 228px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 132, 140, 0.14);
+  box-shadow: 0 16px 36px rgba(10, 52, 74, 0.15);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jp-dropdown-link {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1c2e4a;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.jp-dropdown-link:hover {
+  background: #ecf9fb;
+  color: #008294;
+}
+
+/* Right Contact & CTA Zone */
+.jp-right-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  padding: 8px 20px 8px 6px;
+  border-radius: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Soft Curved Dark Navy Wave Accent */
+.jp-right-wave-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.jp-right-wave-bg::before {
+  content: "";
+  position: absolute;
+  top: -35%;
+  right: -28px;
+  width: 240px;
+  height: 170%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(28, 41, 71, 0.1) 0%,
+    rgba(28, 41, 71, 0.05) 65%,
+    transparent 100%
+  );
+}
+
+.jp-right-wave-bg::after {
+  content: "";
+  position: absolute;
+  bottom: -45%;
+  right: 75px;
+  width: 165px;
+  height: 140%;
+  border-radius: 50%;
+  background: rgba(28, 41, 71, 0.07);
+}
+
+.jp-vertical-divider {
+  position: relative;
+  z-index: 1;
+  width: 1px;
+  height: 36px;
+  background: rgba(28, 41, 71, 0.16);
+  margin-right: 2px;
+}
+
+.jp-social-group {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1C2947;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(28, 41, 71, 0.22);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.jp-social-link:hover {
+  transform: translateY(-1px);
+  background: #273961;
+  box-shadow: 0 5px 14px rgba(28, 41, 71, 0.32);
+}
+
+.jp-social-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.jp-cta-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #16213a 0%, #1C2947 65%, #263861 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 6px 16px rgba(28, 41, 71, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.jp-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 20px rgba(28, 41, 71, 0.36);
+}
+
+.jp-cta-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* Mobile Toggle Button */
+.jp-mobile-toggle {
+  position: relative;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(11, 132, 140, 0.22);
+  background: #ffffff;
+  color: #13314c;
+  cursor: pointer;
+}
+
+.jp-mobile-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Mobile Drawer */
+.jp-mobile-drawer {
+  display: none;
+  max-width: 1380px;
+  margin: 8px auto 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(12, 134, 150, 0.16);
+  box-shadow: 0 14px 32px rgba(7, 82, 98, 0.14);
+}
+
+.jp-mobile-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jp-mobile-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1c2e4a;
+  background: #f5fbfc;
+}
+
+.jp-mobile-link.is-active {
+  background: #e3f7fa;
+  color: #008294;
+}
+
+.jp-mobile-actions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(24, 52, 82, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jp-mobile-cta {
+  padding: 10px 18px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1220px) {
+  .jp-nav-item {
+    padding: 7px 9px;
+  }
+
+  .jp-right-section > .jp-social-group {
+    display: none;
+  }
+
+  .jp-vertical-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .jp-nav {
+    display: none;
+  }
+
+  .jp-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .jp-mobile-drawer {
+    display: block;
+  }
+
+  .jp-brand-panel {
+    padding: 7px 34px 7px 14px;
+  }
+
+  .jp-logo-img {
+    height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .jp-header-wrapper {
+    padding: 0;
+  }
+
+  .jp-header-bar {
+    min-height: 62px;
+  }
+
+  .jp-brand-panel {
+    padding: 6px 26px 6px 10px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
+  }
+
+  .jp-logos-dock {
+    min-width: auto;
+    padding: 4px 10px;
+  }
+
+  .jp-logo-img {
+    height: 36px;
+  }
+
+  .jp-right-section {
+    gap: 8px;
+    padding: 8px 10px 8px 4px;
+  }
+
+  .jp-cta-btn:not(.jp-mobile-cta) {
+    padding: 8px 12px;
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .jp-cta-btn:not(.jp-mobile-cta) .jp-cta-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .jp-mobile-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
