@@ -31,147 +31,6 @@ const SERVICE_LINKS = [
   { label: "Dental Implants", href: "#services" },
 ];
 
-function NavIcon({ id }: { id: string }) {
-  switch (id) {
-    case "services":
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-        </svg>
-      );
-    case "about":
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M7.5 3.5C5.2 3.5 3.8 5.4 4 8c.2 2.4.9 4.3 1.4 7 .4 2.1.8 5.2 2.3 5.5 1.2.2 1.8-1.6 2.5-3.4.5-1.3 1-1.9 1.8-1.9s1.3.6 1.8 1.9c.7 1.8 1.3 3.6 2.5 3.4 1.5-.3 1.9-3.4 2.3-5.5.5-2.7 1.2-4.6 1.4-7 .2-2.6-1.2-4.5-3.5-4.5-1.6 0-2.8.8-4.5.8s-2.9-.8-4.5-.8z" />
-          <path d="M9.5 7.5c.8.6 1.7.8 2.5.8s1.7-.2 2.5-.8" />
-        </svg>
-      );
-    case "why-us":
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 3l7 3v5.5c0 4.5-3 8.1-7 9.5-4-1.4-7-5-7-9.5V6l7-3z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
-      );
-    case "doctor":
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="7.5" r="3.2" />
-          <path d="M5.5 20v-2.2A4.8 4.8 0 0 1 10.3 13h3.4a4.8 4.8 0 0 1 4.8 4.8V20" />
-          <path d="M12 13v3.5" />
-          <path d="M10.5 17.5h3" />
-        </svg>
-      );
-    case "gallery":
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="4.5" width="18" height="15" rx="2.2" />
-          <circle cx="8.5" cy="9.5" r="1.5" />
-          <path d="M21 15.5l-4.8-4.5a1.5 1.5 0 0 0-2.1 0L7 17.5" />
-          <path d="M10.5 14.2l-2-1.8a1.4 1.4 0 0 0-1.9 0L3 15.8" />
-        </svg>
-      );
-    case "blog":
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M6 3.5h9l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z" />
-          <path d="M14.5 3.5V8H19" />
-          <path d="M8.5 12h7" />
-          <path d="M8.5 15.5h7" />
-          <path d="M8.5 19h4.5" />
-        </svg>
-      );
-    case "review":
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <polygon points="12 3.2 14.7 8.7 20.8 9.6 16.4 13.9 17.4 20 12 17.1 6.6 20 7.6 13.9 3.2 9.6 9.3 8.7 12 3.2" />
-        </svg>
-      );
-    case "contact":
-    default:
-      return (
-        <svg
-          className="jp-nav-svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 16.4v2.6a1.8 1.8 0 0 1-1.96 1.8 17.8 17.8 0 0 1-7.76-2.76 17.5 17.5 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3.12 4.8 1.8 1.8 0 0 1 4.91 2.85h2.6a1.8 1.8 0 0 1 1.8 1.55c.11.86.32 1.7.63 2.5a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.31 1.64.52 2.5.63a1.8 1.8 0 0 1 1.56 1.87z" />
-          <path d="M14.5 5.5a4.5 4.5 0 0 1 4 4" />
-          <path d="M14.5 2.5a7.5 7.5 0 0 1 7 7" />
-        </svg>
-      );
-  }
-}
-
 export default function Header() {
   const [activeId, setActiveId] = useState<string>("services");
   const [servicesOpen, setServicesOpen] = useState<boolean>(false);
@@ -204,29 +63,48 @@ export default function Header() {
   return (
     <header className="jp-header-wrapper">
       <div className="jp-header-bar">
-        {/* Left Angled Teal Brand Panel with English & Tamil Logos */}
+        {/* Left Curved Dark Navy Brand Panel */}
         <Link
           href="#home"
           className="jp-brand-panel"
           onClick={() => setActiveId("")}
           aria-label="JP Dental Care Home"
         >
-          <div className="jp-brand-accent-stripe" aria-hidden="true" />
+          <svg
+            className="jp-brand-curve-svg"
+            viewBox="0 0 360 90"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="jpBrandBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#16213a" />
+                <stop offset="62%" stopColor="#1C2947" />
+                <stop offset="100%" stopColor="#24355b" />
+              </linearGradient>
+            </defs>
+            {/* Main dark navy sweeping S-curve panel (single clean layer) */}
+            <path
+              d="M 0 0 L 260 0 C 316 0, 294 90, 354 90 L 0 90 Z"
+              fill="url(#jpBrandBg)"
+            />
+          </svg>
           <div className="jp-logos-dock">
             <div className="jp-logo-slot">
               <Image
                 src="/assets/2.png"
                 alt="JP Dental Care - Family & Pediatric Dentistry"
-                width={150}
-                height={118}
+                width={260}
+                height={204}
+                quality={100}
                 className="jp-logo-img"
-                priority
+                preload
               />
             </div>
           </div>
         </Link>
 
-        {/* Center Navigation */}
+        {/* Center Navigation (Text-Only Menu List) */}
         <nav className="jp-nav" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
@@ -244,9 +122,6 @@ export default function Header() {
                     aria-expanded={servicesOpen}
                     aria-haspopup="true"
                   >
-                    <span className="jp-nav-icon">
-                      <NavIcon id={item.id} />
-                    </span>
                     <span className="jp-nav-label">
                       {item.label}
                       <svg
@@ -293,82 +168,97 @@ export default function Header() {
                 className={`jp-nav-item ${isActive ? "is-active" : ""}`}
                 onClick={() => handleNavClick(item)}
               >
-                <span className="jp-nav-icon">
-                  <NavIcon id={item.id} />
-                </span>
                 <span className="jp-nav-label">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Contact & Appointment CTA */}
-        <div className="jp-right-section">
-          <div className="jp-right-wave-bg" aria-hidden="true" />
-          <span className="jp-vertical-divider" aria-hidden="true" />
-
-          <div className="jp-social-group" aria-label="Social Media">
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="jp-social-link"
-              aria-label="Instagram"
+        {/* Social Icons (Outside Right Panel, on Light Navbar) */}
+        <div className="jp-social-group jp-header-socials" aria-label="Social Media">
+          <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jp-social-link"
+            aria-label="Instagram"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.9}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-                <circle cx="12" cy="12" r="4.2" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
-            <a
-              href="https://www.youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="jp-social-link"
-              aria-label="YouTube"
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            href="https://www.youtube.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jp-social-link"
+            aria-label="YouTube"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.9}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="2" y="5" width="20" height="14" rx="4" />
-                <polygon
-                  points="10,9 16,12 10,15"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://www.facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="jp-social-link"
-              aria-label="Facebook"
-            >
-              <svg
-                viewBox="0 0 24 24"
+              <rect x="2" y="5" width="20" height="14" rx="4" />
+              <polygon
+                points="10,9 16,12 10,15"
                 fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-              </svg>
-            </a>
-          </div>
+                stroke="none"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://www.facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jp-social-link"
+            aria-label="Facebook"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </a>
+        </div>
+
+        {/* Right Curved Dark Navy Appointment CTA Panel (Mirrored Curve Going Up) */}
+        <div className="jp-right-section">
+          <svg
+            className="jp-right-curve-svg"
+            viewBox="0 0 360 90"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="jpRightBg" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#16213a" />
+                <stop offset="62%" stopColor="#1C2947" />
+                <stop offset="100%" stopColor="#24355b" />
+              </linearGradient>
+            </defs>
+            {/* Main dark navy sweeping S-curve panel curving up-right (single clean layer) */}
+            <path
+              d="M 100 0 L 360 0 L 360 90 L 6 90 C 66 90, 44 0, 100 0 Z"
+              fill="url(#jpRightBg)"
+            />
+          </svg>
 
           <Link
             href="#appointment"
@@ -434,9 +324,6 @@ export default function Header() {
                     setMobileMenuOpen(false);
                   }}
                 >
-                  <span className="jp-nav-icon">
-                    <NavIcon id={item.id} />
-                  </span>
                   <span>{item.label}</span>
                 </Link>
               );

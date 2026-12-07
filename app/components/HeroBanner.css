@@ -28,7 +28,7 @@
 
 .jp-hero-img {
   object-fit: cover;
-  object-position: right center;
+  object-position: right 28%;
 }
 
 .jp-hero-overlay {
@@ -37,10 +37,10 @@
   z-index: 2;
   background: linear-gradient(
     90deg,
-    rgba(252, 239, 224, 0.96) 0%,
-    rgba(252, 239, 224, 0.88) 36%,
-    rgba(252, 239, 224, 0.28) 54%,
-    rgba(252, 239, 224, 0) 68%
+    rgba(252, 239, 224, 0.92) 0%,
+    rgba(252, 239, 224, 0.68) 28%,
+    rgba(252, 239, 224, 0.14) 42%,
+    rgba(252, 239, 224, 0) 50%
   );
   pointer-events: none;
 }

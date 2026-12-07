@@ -24,7 +24,7 @@ const SLIDES: BannerSlide[] = [
   {
     id: "clinic",
     image: "/assets/banner-2.jpg",
-    alt: "JP Dental Care welcoming reception and waiting lounge",
+    alt: "JP Dental Care dentist in modern clinical treatment room",
     eyebrow: "Caring for Smiles Across Generations",
     title: "Welcome to JP Dental Care",
     description:
@@ -37,7 +37,7 @@ const SLIDES: BannerSlide[] = [
   {
     id: "care",
     image: "/assets/banner-1.jpg",
-    alt: "JP Dental Care dentist in modern clinical treatment room",
+    alt: "JP Dental Care welcoming reception and waiting lounge",
     eyebrow: "Family & Pediatric Dentistry",
     title: "Gentle Care for Every Bright Smile",
     description:
@@ -99,7 +99,9 @@ export default function HeroBanner() {
               alt={slide.alt}
               fill
               sizes="100vw"
-              priority={index === 0}
+              quality={100}
+              preload={index === 0}
+              loading={index === 0 ? undefined : "eager"}
               className="jp-hero-img"
             />
           </div>
