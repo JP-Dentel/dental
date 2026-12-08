@@ -1,6 +1,7 @@
 
 import HeroBanner from "./components/HeroBanner";
-
+import PatientReviews from "./components/PatientReviews";
+import ContactSection from "./components/ContactSection";
 const WHY_US_ITEMS = [
   {
     number: "01",
@@ -31,6 +32,7 @@ const WHY_US_ITEMS = [
 export default function Home() {
   return (
     <main className="flex w-full flex-1 flex-col">
+
       {/* Hero Banner */}
       <HeroBanner />
 
@@ -83,6 +85,7 @@ export default function Home() {
 
         {/* About, Services and Doctors */}
         <div className="grid gap-6 md:grid-cols-3">
+
           <section
             id="about"
             className="rounded-2xl border border-[#0c8696]/12 bg-white p-6 shadow-sm"
@@ -90,6 +93,7 @@ export default function Home() {
             <h2 className="text-lg font-bold text-[#11243e]">
               About Our Clinic
             </h2>
+
             <p className="mt-2 text-sm text-[#4f647a]">
               Dedicated family and pediatric specialists delivering
               painless, modern dentistry.
@@ -103,6 +107,7 @@ export default function Home() {
             <h2 className="text-lg font-bold text-[#11243e]">
               Our Services
             </h2>
+
             <p className="mt-2 text-sm text-[#4f647a]">
               Preventive care, pediatric treatments, orthodontics,
               root canal therapy, and dental implants.
@@ -116,22 +121,26 @@ export default function Home() {
             <h2 className="text-lg font-bold text-[#11243e]">
               Meet Our Doctors
             </h2>
+
             <p className="mt-2 text-sm text-[#4f647a]">
               Experienced dentists focused on patient comfort
               and long-term oral health.
             </p>
           </section>
+
         </div>
 
         {/* Gallery, Contact and Appointment */}
         <div className="grid gap-6 md:grid-cols-3">
+
           <section
             id="gallery"
-            className="rounded-2xl border border-[#0c8696]/12 bg-white p-6 shadow-sm"
+            className="scroll-mt-24 rounded-2xl border border-[#0c8696]/12 bg-white p-6 shadow-sm"
           >
             <h2 className="text-lg font-bold text-[#11243e]">
               Clinic Gallery
             </h2>
+
             <p className="mt-2 text-sm text-[#4f647a]">
               Explore our kid-friendly consultation rooms
               and sterile treatment suites.
@@ -145,6 +154,7 @@ export default function Home() {
             <h2 className="text-lg font-bold text-[#11243e]">
               Contact Us
             </h2>
+
             <p className="mt-2 text-sm text-[#4f647a]">
               Contact our dental team for consultations
               and dental care.
@@ -158,13 +168,24 @@ export default function Home() {
             <h2 className="text-lg font-bold text-[#006c7d]">
               Book Appointment
             </h2>
+
             <p className="mt-2 text-sm text-[#2c5364]">
               Schedule your family's dental visit today
               with flexible morning and evening slots.
             </p>
           </section>
+
         </div>
       </div>
+
+      {/* Patient Reviews Section */}
+      <div className="scroll-mt-24">
+        <PatientReviews />
+      </div>
+
+      {/* Professional Contact Section */}
+      <ContactSection />
+
     </main>
   );
 }
