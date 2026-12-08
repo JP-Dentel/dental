@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -13,28 +14,29 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "services", label: "Services", href: "#services", hasDropdown: true },
-  { id: "about", label: "About", href: "#about" },
-  { id: "why-us", label: "Why Us", href: "#why-us" },
-  { id: "doctor", label: "Doctor", href: "#doctors" },
-  { id: "gallery", label: "Gallery", href: "#gallery" },
-  { id: "blog", label: "Blog", href: "#blog" },
-  { id: "review", label: "Review", href: "#review" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "services", label: "Services", href: "/#services", hasDropdown: true },
+  { id: "about", label: "About", href: "/about" },
+  { id: "why-us", label: "Why Us", href: "/about#why-us" },
+  { id: "doctor", label: "Doctor", href: "/#doctors" },
+  { id: "gallery", label: "Gallery", href: "/#gallery" },
+  { id: "blog", label: "Blog", href: "/#blog" },
+  { id: "review", label: "Review", href: "/#review" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 const SERVICE_LINKS = [
-  { label: "Pediatric Dentistry", href: "#services" },
-  { label: "Family & Preventive Care", href: "#services" },
-  { label: "Root Canal & Restorative", href: "#services" },
-  { label: "Braces & Aligners", href: "#services" },
-  { label: "Dental Implants", href: "#services" },
+  { label: "Pediatric Dentistry", href: "/#services" },
+  { label: "Family & Preventive Care", href: "/#services" },
+  { label: "Root Canal & Restorative", href: "/#services" },
+  { label: "Braces & Aligners", href: "/#services" },
+  { label: "Dental Implants", href: "/#services" },
 ];
 
 export default function Header() {
   const [activeId, setActiveId] = useState<string>("services");
   const [servicesOpen, setServicesOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,12 +48,17 @@ export default function Header() {
         setServicesOpen(false);
       }
     }
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   const handleNavClick = (item: NavItem) => {
     setActiveId(item.id);
+
     if (item.hasDropdown) {
       setServicesOpen((prev) => !prev);
     } else {
@@ -63,9 +70,10 @@ export default function Header() {
   return (
     <header className="jp-header-wrapper">
       <div className="jp-header-bar">
+
         {/* Left Curved Dark Navy Brand Panel */}
         <Link
-          href="#home"
+          href="/"
           className="jp-brand-panel"
           onClick={() => setActiveId("")}
           aria-label="JP Dental Care Home"
@@ -77,18 +85,25 @@ export default function Header() {
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="jpBrandBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient
+                id="jpBrandBg"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#16213a" />
                 <stop offset="62%" stopColor="#1C2947" />
                 <stop offset="100%" stopColor="#24355b" />
               </linearGradient>
             </defs>
-            {/* Main dark navy sweeping S-curve panel (single clean layer) */}
+
             <path
               d="M 0 0 L 260 0 C 316 0, 294 90, 354 90 L 0 90 Z"
               fill="url(#jpBrandBg)"
             />
           </svg>
+
           <div className="jp-logos-dock">
             <div className="jp-logo-slot">
               <Image
@@ -104,10 +119,11 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Center Navigation (Text-Only Menu List) */}
+        {/* Center Navigation */}
         <nav className="jp-nav" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
+
             if (item.hasDropdown) {
               return (
                 <div
@@ -117,15 +133,18 @@ export default function Header() {
                 >
                   <button
                     type="button"
-                    className={`jp-nav-item ${isActive ? "is-active" : ""}`}
+                    className={`jp-nav-item ${isActive ? "is-active" : ""
+                      }`}
                     onClick={() => handleNavClick(item)}
                     aria-expanded={servicesOpen}
                     aria-haspopup="true"
                   >
                     <span className="jp-nav-label">
                       {item.label}
+
                       <svg
-                        className={`jp-chevron ${servicesOpen ? "is-open" : ""}`}
+                        className={`jp-chevron ${servicesOpen ? "is-open" : ""
+                          }`}
                         viewBox="0 0 12 12"
                         fill="none"
                         stroke="currentColor"
@@ -150,6 +169,7 @@ export default function Header() {
                           onClick={() => {
                             setActiveId("services");
                             setServicesOpen(false);
+                            setMobileMenuOpen(false);
                           }}
                         >
                           {srv.label}
@@ -165,7 +185,8 @@ export default function Header() {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`jp-nav-item ${isActive ? "is-active" : ""}`}
+                className={`jp-nav-item ${isActive ? "is-active" : ""
+                  }`}
                 onClick={() => handleNavClick(item)}
               >
                 <span className="jp-nav-label">{item.label}</span>
@@ -174,8 +195,11 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Social Icons (Outside Right Panel, on Light Navbar) */}
-        <div className="jp-social-group jp-header-socials" aria-label="Social Media">
+        {/* Social Icons */}
+        <div
+          className="jp-social-group jp-header-socials"
+          aria-label="Social Media"
+        >
           <a
             href="https://www.instagram.com"
             target="_blank"
@@ -194,9 +218,16 @@ export default function Header() {
             >
               <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
               <circle cx="12" cy="12" r="4.2" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              <circle
+                cx="17.5"
+                cy="6.5"
+                r="1"
+                fill="currentColor"
+                stroke="none"
+              />
             </svg>
           </a>
+
           <a
             href="https://www.youtube.com"
             target="_blank"
@@ -221,6 +252,7 @@ export default function Header() {
               />
             </svg>
           </a>
+
           <a
             href="https://www.facebook.com"
             target="_blank"
@@ -238,7 +270,7 @@ export default function Header() {
           </a>
         </div>
 
-        {/* Right Curved Dark Navy Appointment CTA Panel (Mirrored Curve Going Up) */}
+        {/* Right Curved Dark Navy Appointment Panel */}
         <div className="jp-right-section">
           <svg
             className="jp-right-curve-svg"
@@ -247,13 +279,19 @@ export default function Header() {
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="jpRightBg" x1="100%" y1="0%" x2="0%" y2="100%">
+              <linearGradient
+                id="jpRightBg"
+                x1="100%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#16213a" />
                 <stop offset="62%" stopColor="#1C2947" />
                 <stop offset="100%" stopColor="#24355b" />
               </linearGradient>
             </defs>
-            {/* Main dark navy sweeping S-curve panel curving up-right (single clean layer) */}
+
             <path
               d="M 100 0 L 360 0 L 360 90 L 6 90 C 66 90, 44 0, 100 0 Z"
               fill="url(#jpRightBg)"
@@ -261,7 +299,7 @@ export default function Header() {
           </svg>
 
           <Link
-            href="#appointment"
+            href="/#appointment"
             className="jp-cta-btn"
             onClick={() => setActiveId("contact")}
           >
@@ -279,6 +317,7 @@ export default function Header() {
               <path d="M16 2.5v4M8 2.5v4M3 9.5h18" />
               <path d="M8 13.5h2M12 13.5h2M16 13.5h.01M8 17h2M12 17h2" />
             </svg>
+
             <span>Book Appointment</span>
           </Link>
 
@@ -311,17 +350,23 @@ export default function Header() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="jp-mobile-drawer">
-          <nav className="jp-mobile-nav" aria-label="Mobile Navigation">
+          <nav
+            className="jp-mobile-nav"
+            aria-label="Mobile Navigation"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
+
               return (
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`jp-mobile-link ${isActive ? "is-active" : ""}`}
+                  className={`jp-mobile-link ${isActive ? "is-active" : ""
+                    }`}
                   onClick={() => {
                     setActiveId(item.id);
                     setMobileMenuOpen(false);
+                    setServicesOpen(false);
                   }}
                 >
                   <span>{item.label}</span>
@@ -329,6 +374,7 @@ export default function Header() {
               );
             })}
           </nav>
+
           <div className="jp-mobile-actions">
             <div className="jp-social-group" aria-label="Social Media">
               <a
@@ -349,9 +395,16 @@ export default function Header() {
                 >
                   <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
                   <circle cx="12" cy="12" r="4.2" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
                 </svg>
               </a>
+
               <a
                 href="https://www.youtube.com"
                 target="_blank"
@@ -376,6 +429,7 @@ export default function Header() {
                   />
                 </svg>
               </a>
+
               <a
                 href="https://www.facebook.com"
                 target="_blank"
@@ -383,13 +437,18 @@ export default function Header() {
                 className="jp-social-link"
                 aria-label="Facebook"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
                   <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
                 </svg>
               </a>
             </div>
+
             <Link
-              href="#appointment"
+              href="/#appointment"
               className="jp-cta-btn jp-mobile-cta"
               onClick={() => setMobileMenuOpen(false)}
             >

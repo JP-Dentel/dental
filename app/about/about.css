@@ -1,0 +1,893 @@
+.jp-about-page {
+  width: 100%;
+  flex: 1;
+  background: #f3f9fb;
+  color: #11243e;
+  overflow-x: clip;
+}
+
+.jp-about-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@keyframes jpAboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes jpAboutFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Shared Section Headers */
+.jp-about-section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.jp-about-section-eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6c5ce7;
+}
+
+.jp-about-section-title {
+  margin-top: 10px;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #1C2947;
+}
+
+.jp-about-section-subtitle {
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #52647a;
+}
+
+/* 1. About Hero */
+.jp-about-hero {
+  position: relative;
+  background: linear-gradient(135deg, #fcefe0 0%, #fffaf4 55%, #eef7fa 100%);
+  padding: 52px 0 64px;
+  border-bottom: 1px solid rgba(28, 41, 71, 0.08);
+}
+
+.jp-about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 44px;
+}
+
+.jp-about-hero-copy {
+  animation: jpAboutFadeUp 0.5s ease both;
+}
+
+.jp-about-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #52647a;
+  margin-bottom: 16px;
+}
+
+.jp-about-breadcrumb-link {
+  color: #0b848c;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.jp-about-breadcrumb-link:hover {
+  color: #1C2947;
+}
+
+.jp-about-breadcrumb-current {
+  color: #1C2947;
+}
+
+.jp-about-eyebrow {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(11, 132, 140, 0.12);
+  color: #0b7a82;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.jp-about-hero-title {
+  margin-top: 14px;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #1C2947;
+}
+
+.jp-about-hero-desc {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.68;
+  color: #3f4e68;
+  max-width: 560px;
+}
+
+.jp-about-hero-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.jp-about-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #16213a 0%, #1C2947 65%, #263861 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(28, 41, 71, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.jp-about-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 24px rgba(28, 41, 71, 0.32);
+}
+
+.jp-about-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(28, 41, 71, 0.24);
+  color: #1C2947;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.jp-about-btn-secondary:hover {
+  background: #ffffff;
+  border-color: #1C2947;
+  transform: translateY(-1px);
+}
+
+.jp-about-trust-row {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jp-about-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(28, 41, 71, 0.1);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1C2947;
+  box-shadow: 0 2px 8px rgba(28, 41, 71, 0.04);
+}
+
+.jp-about-trust-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0b848c;
+}
+
+.jp-about-hero-media {
+  position: relative;
+  animation: jpAboutFadeUp 0.6s ease 0.08s both;
+}
+
+.jp-about-hero-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 360px;
+  background: #fcefe0;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 44px rgba(28, 41, 71, 0.14);
+}
+
+.jp-about-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 86% center;
+  display: block;
+}
+
+.jp-about-hero-badge {
+  position: absolute;
+  left: -16px;
+  bottom: -18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(28, 41, 71, 0.1);
+  box-shadow: 0 12px 28px rgba(28, 41, 71, 0.15);
+  animation: jpAboutFloat 5s ease-in-out infinite;
+}
+
+.jp-about-hero-badge-logo {
+  width: 54px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.jp-about-hero-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.jp-about-badge-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1C2947;
+}
+
+.jp-about-badge-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0b848c;
+}
+
+/* 2. Our Story */
+.jp-about-story {
+  background: #ffffff;
+  padding: 76px 0;
+}
+
+.jp-about-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.jp-about-story-media {
+  position: relative;
+}
+
+.jp-about-story-frame {
+  border-radius: 24px;
+  overflow: hidden;
+  height: 350px;
+  background: #fcefe0;
+  box-shadow: 0 18px 40px rgba(28, 41, 71, 0.12);
+  border: 1px solid rgba(28, 41, 71, 0.08);
+}
+
+.jp-about-story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp-about-story-frame:hover .jp-about-story-img {
+  transform: scale(1.03);
+}
+
+.jp-about-story-float-card {
+  position: relative;
+  z-index: 2;
+  margin: -42px 20px 0 auto;
+  max-width: 310px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #1C2947;
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(28, 41, 71, 0.24);
+}
+
+.jp-about-story-float-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #67e8f9;
+}
+
+.jp-about-story-float-text {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.jp-about-story-p {
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #465871;
+}
+
+.jp-about-story-list {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  list-style: none;
+  padding: 0;
+}
+
+.jp-about-story-list li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1C2947;
+}
+
+.jp-about-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #d7f5ec;
+  color: #0b848c;
+  flex-shrink: 0;
+}
+
+.jp-about-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 3. Mission & Vision */
+.jp-about-mv {
+  background: #f3f9fb;
+  padding: 72px 0;
+}
+
+.jp-about-mv-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.jp-about-mv-card {
+  position: relative;
+  padding: 32px 30px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 41, 71, 0.09);
+  box-shadow: 0 8px 24px rgba(28, 41, 71, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jp-about-mv-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(28, 41, 71, 0.11);
+}
+
+.jp-about-mv-card--mission {
+  border-top: 4px solid #1C2947;
+}
+
+.jp-about-mv-card--vision {
+  border-top: 4px solid #0b848c;
+}
+
+.jp-about-mv-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.jp-about-mv-card--mission .jp-about-mv-icon {
+  background: rgba(28, 41, 71, 0.09);
+  color: #1C2947;
+}
+
+.jp-about-mv-card--vision .jp-about-mv-icon {
+  background: rgba(11, 132, 140, 0.12);
+  color: #0b848c;
+}
+
+.jp-about-mv-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.jp-about-mv-tag {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b848c;
+}
+
+.jp-about-mv-card--mission .jp-about-mv-tag {
+  color: #1C2947;
+}
+
+.jp-about-mv-card-title {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #11243e;
+}
+
+.jp-about-mv-card-desc {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4b5e77;
+}
+
+/* 4. Why Choose Us (4 Feature Cards) */
+.jp-about-why {
+  background: #ffffff;
+  padding: 76px 0;
+}
+
+.jp-about-why-grid {
+  margin-top: 42px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.jp-about-why-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 224px;
+  padding: 28px 26px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(28, 41, 71, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.jp-about-why-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(28, 41, 71, 0.12);
+}
+
+.jp-about-why-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.jp-about-why-card:hover::after {
+  transform: translateX(120%);
+}
+
+.jp-about-why-card--gentle {
+  background: linear-gradient(125deg, #d7f5ec 0%, #ccede4 58%, #c6eae0 100%);
+}
+
+.jp-about-why-card--preventive {
+  background: linear-gradient(125deg, #e7dbfb 0%, #e1d3f8 58%, #ddd0f6 100%);
+}
+
+.jp-about-why-card--family {
+  background: linear-gradient(125deg, #ffe3d6 0%, #ffd9c7 58%, #ffd2bc 100%);
+}
+
+.jp-about-why-card--technology {
+  background: linear-gradient(125deg, #d8f6ef 0%, #ccf2ea 58%, #c5eee5 100%);
+}
+
+.jp-about-why-body {
+  position: relative;
+  z-index: 2;
+  max-width: 62%;
+}
+
+.jp-about-why-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #1C2947;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jp-about-why-title {
+  margin-top: 10px;
+  font-size: clamp(19px, 1.75vw, 23px);
+  font-weight: 800;
+  line-height: 1.22;
+  color: #11243e;
+}
+
+.jp-about-why-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.56;
+  color: #3a4e67;
+}
+
+.jp-about-why-media {
+  position: relative;
+  z-index: 1;
+  width: 34%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: jpAboutFloat 5.5s ease-in-out infinite;
+  animation-delay: calc(var(--why-index, 0) * -1.2s);
+}
+
+.jp-about-why-img {
+  width: 100%;
+  max-width: 148px;
+  height: auto;
+  max-height: 148px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp-about-why-card:hover .jp-about-why-img {
+  transform: scale(1.06);
+}
+
+/* 5. Our Dental Care Approach */
+.jp-about-approach {
+  background: #f3f9fb;
+  padding: 72px 0;
+}
+
+.jp-about-approach-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.jp-about-step-card {
+  padding: 26px 22px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 41, 71, 0.09);
+  box-shadow: 0 6px 20px rgba(28, 41, 71, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.jp-about-step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(11, 132, 140, 0.35);
+  box-shadow: 0 14px 28px rgba(28, 41, 71, 0.1);
+}
+
+.jp-about-step-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jp-about-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #1C2947;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.jp-about-step-line {
+  height: 2px;
+  flex: 1;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(11, 132, 140, 0.45), rgba(11, 132, 140, 0.06));
+}
+
+.jp-about-step-title {
+  margin-top: 18px;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.28;
+  color: #11243e;
+}
+
+.jp-about-step-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #4f647a;
+}
+
+/* 6. Appointment CTA */
+.jp-about-cta-section {
+  background: #ffffff;
+  padding: 56px 0 80px;
+}
+
+.jp-about-cta-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 42px 44px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #16213a 0%, #1C2947 60%, #24355b 100%);
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(28, 41, 71, 0.22);
+}
+
+.jp-about-cta-glow {
+  position: absolute;
+  top: -45%;
+  right: -8%;
+  width: 340px;
+  height: 200%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 184, 204, 0.24) 0%,
+    rgba(0, 184, 204, 0.05) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.jp-about-cta-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.jp-about-cta-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #67e8f9;
+}
+
+.jp-about-cta-title {
+  margin-top: 8px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.jp-about-cta-desc {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.jp-about-cta-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.jp-about-cta-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #1C2947;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.jp-about-cta-btn-light:hover {
+  transform: translateY(-2px);
+  background: #ecf9fb;
+}
+
+.jp-about-cta-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.jp-about-cta-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .jp-about-hero-grid,
+  .jp-about-story-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .jp-about-hero-badge {
+    left: 14px;
+    bottom: -14px;
+  }
+
+  .jp-about-approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jp-about-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 34px 30px;
+  }
+}
+
+@media (max-width: 820px) {
+  .jp-about-mv-grid,
+  .jp-about-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .jp-about-container {
+    padding: 0 16px;
+  }
+
+  .jp-about-hero {
+    padding: 32px 0 48px;
+  }
+
+  .jp-about-hero-frame,
+  .jp-about-story-frame {
+    height: 240px;
+    border-radius: 18px;
+  }
+
+  .jp-about-hero-badge {
+    position: static;
+    margin-top: 12px;
+    width: fit-content;
+  }
+
+  .jp-about-story,
+  .jp-about-mv,
+  .jp-about-why,
+  .jp-about-approach {
+    padding: 52px 0;
+  }
+
+  .jp-about-story-float-card {
+    margin: 12px 0 0;
+    max-width: 100%;
+  }
+
+  .jp-about-why-card {
+    min-height: 196px;
+    padding: 22px 20px;
+    border-radius: 20px;
+  }
+
+  .jp-about-why-body {
+    max-width: 64%;
+  }
+
+  .jp-about-why-media {
+    width: 32%;
+  }
+
+  .jp-about-approach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-about-cta-section {
+    padding: 40px 0 56px;
+  }
+
+  .jp-about-cta-banner {
+    padding: 28px 22px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-about-hero-copy,
+  .jp-about-hero-media,
+  .jp-about-hero-badge,
+  .jp-about-why-media {
+    animation: none;
+  }
+
+  .jp-about-why-card::after {
+    display: none;
+  }
+}
