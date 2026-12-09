@@ -55,14 +55,6 @@ export default function AboutPage() {
         <div className="jp-about-container">
           <div className="jp-about-hero-grid">
             <div className="jp-about-hero-copy">
-              <nav className="jp-about-breadcrumb" aria-label="Breadcrumb">
-                <Link href="/" className="jp-about-breadcrumb-link">
-                  Home
-                </Link>
-                <span aria-hidden="true">/</span>
-                <span className="jp-about-breadcrumb-current">About Us</span>
-              </nav>
-
               <span className="jp-about-eyebrow">ABOUT JP DENTAL CARE</span>
 
               <h1 id="jp-about-hero-title" className="jp-about-hero-title">
@@ -76,15 +68,6 @@ export default function AboutPage() {
                 for parents and grandparents, every smile is treated with
                 patience and precision.
               </p>
-
-              <div className="jp-about-hero-actions">
-                <Link href="#appointment" className="jp-about-btn-primary">
-                  Book Appointment
-                </Link>
-                <Link href="#our-story" className="jp-about-btn-secondary">
-                  Read Our Story
-                </Link>
-              </div>
 
               <div className="jp-about-trust-row">
                 <div className="jp-about-trust-pill">
