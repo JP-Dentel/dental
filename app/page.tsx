@@ -72,27 +72,19 @@ const DENTAL_FACTS = [
 const PARENT_GUIDE = [
   {
     number: "01",
-    title: "Start Early",
-    description:
-      "Begin cleaning your baby's mouth early and brush when the first tooth appears.",
+    title: "Daily Oral Care",
+    description: "Make brushing a fun and healthy daily habit.",
   },
   {
     number: "02",
-    title: "Supervise Brushing",
+    title: "Regular Dental Checkups",
     description:
-      "Help your child brush twice a day using an age-appropriate amount of fluoride toothpaste.",
+      "Help children maintain healthy smiles through regular dental visits.",
   },
   {
     number: "03",
-    title: "Choose Healthy Foods",
-    description:
-      "Offer balanced meals, fruits and vegetables, and limit frequent sugary snacks and drinks.",
-  },
-  {
-    number: "04",
-    title: "Regular Dental Visits",
-    description:
-      "Arrange regular dental check-ups to monitor your child's oral health and development.",
+    title: "Healthy Food Habits",
+    description: "Encourage healthy food choices for strong teeth.",
   },
 ];
 
@@ -366,97 +358,48 @@ export default function Home() {
       </section>
 
       {/* 7. Parents' Guide */}
-      <section className="w-full bg-[#f5f8fa] px-5 py-20">
-        <div className="mx-auto max-w-[1380px]">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="text-sm font-semibold uppercase tracking-[3px] text-[#16A34A]">
-              Guidance for Parents
-            </span>
+      <section className="parents-guide-section">
+        <div className="parents-guide-inner">
 
-            <h2 className="mt-3 text-3xl font-bold text-[#102A43] md:text-4xl">
-              A Parent's Guide to Children's Oral Health
+          {/* Heading */}
+          <div className="parents-guide-heading">
+            <span className="parents-guide-eyebrow">Guidance for Parents</span>
+            <h2 className="parents-guide-title">
+              Simple steps for a lifetime of healthy smiles.
             </h2>
-
-            <p className="mt-4 leading-7 text-[#4f647a]">
-              Simple everyday steps that help parents build healthy dental
-              habits for their children.
-            </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {PARENT_GUIDE.map((item, index) => {
-              const cardColors = [
-                {
-                  border: "border-[#20A6D2]",
-                  shadow: "hover:shadow-[0_12px_30px_rgba(32,166,210,0.18)]",
-                  iconBg: "bg-[#20A6D2]/10",
-                  iconText: "text-[#20A6D2]",
-                  accent: "bg-[#20A6D2]",
-                },
-                {
-                  border: "border-[#19B58A]",
-                  shadow: "hover:shadow-[0_12px_30px_rgba(25,181,138,0.18)]",
-                  iconBg: "bg-[#19B58A]/10",
-                  iconText: "text-[#19B58A]",
-                  accent: "bg-[#19B58A]",
-                },
-                {
-                  border: "border-[#A47BE8]",
-                  shadow: "hover:shadow-[0_12px_30px_rgba(164,123,232,0.18)]",
-                  iconBg: "bg-[#A47BE8]/10",
-                  iconText: "text-[#A47BE8]",
-                  accent: "bg-[#A47BE8]",
-                },
-                {
-                  border: "border-[#FF9B62]",
-                  shadow: "hover:shadow-[0_12px_30px_rgba(255,155,98,0.18)]",
-                  iconBg: "bg-[#FF9B62]/10",
-                  iconText: "text-[#FF9B62]",
-                  accent: "bg-[#FF9B62]",
-                },
-              ];
+          {/* Two-col layout: photo left, list right */}
+          <div className="parents-guide-body">
 
-              const color = cardColors[index];
+            {/* Left — circular image */}
+            <div className="parents-guide-photo-wrap">
+              <div className="parents-guide-photo-circle">
+                <img
+                  src="/assets/fact-02-brushing.jpg"
+                  alt="Child brushing teeth"
+                  className="parents-guide-photo-img"
+                />
+              </div>
+            </div>
 
-              return (
-                <article
+            {/* Right — staggered numbered list */}
+            <div className="parents-guide-list">
+              {PARENT_GUIDE.map((item, i) => (
+                <div
                   key={item.number}
-                  className={`group relative flex gap-5 overflow-hidden rounded-2xl border-2 ${color.border} bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 ${color.shadow}`}
+                  className={`parents-guide-row ${i % 2 === 1 ? "parents-guide-row--indent" : ""}`}
+                  style={{ animationDelay: `${i * 0.18}s` }}
                 >
-                  <div
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${color.iconBg} text-lg font-extrabold ${color.iconText} transition-transform duration-300 group-hover:scale-110`}
-                  >
-                    {item.number}
+                  <div className="parents-guide-bubble">{item.number}</div>
+                  <div className="parents-guide-text">
+                    <span className="parents-guide-label">{item.title}</span>
+                    <p className="parents-guide-desc">{item.description}</p>
                   </div>
+                </div>
+              ))}
+            </div>
 
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold text-[#102A43] transition-colors duration-300">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-7 text-[#4f647a]">
-                      {item.description}
-                    </p>
-
-                    <div
-                      className={`mt-5 h-1 w-10 rounded-full ${color.accent} transition-all duration-300 group-hover:w-20`}
-                    />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="mt-10 rounded-2xl bg-[#102A43] px-6 py-8 text-center md:px-12">
-            <h3 className="text-2xl font-bold text-white">
-              Healthy Habits. Happy Smiles.
-            </h3>
-
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">
-              Every child's smile deserves attention and care. Support your
-              child's oral health with positive daily habits and regular
-              dental guidance.
-            </p>
           </div>
         </div>
       </section>

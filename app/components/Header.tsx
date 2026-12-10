@@ -298,32 +298,6 @@ export default function Header() {
 
         {/* Right Appointment Panel */}
         <div className="jp-right-section">
-          <svg
-            className="jp-right-curve-svg"
-            viewBox="0 0 360 90"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient
-                id="jpRightBg"
-                x1="100%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#16213a" />
-                <stop offset="62%" stopColor="#1C2947" />
-                <stop offset="100%" stopColor="#24355b" />
-              </linearGradient>
-            </defs>
-
-            <path
-              d="M 100 0 L 360 0 L 360 90 L 6 90 C 66 90, 44 0, 100 0 Z"
-              fill="url(#jpRightBg)"
-            />
-          </svg>
-
           <Link
             href="/#appointment"
             className="jp-cta-btn"
