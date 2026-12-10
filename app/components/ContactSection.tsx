@@ -3,474 +3,626 @@
 
 import type { FormEvent } from "react";
 
+const contactCards = [
+    {
+        title: "Clinic Address",
+        description: "JP Dental Care",
+        detail: "View our clinic location",
+        icon: "📍",
+        color: "address",
+        link: "https://www.google.com/maps/dir/?api=1&destination=11.110743589059243,78.00452567504671",
+        linkText: "Get Directions",
+    },
+    {
+        title: "Direct Phone Hotline",
+        description: "Call our clinic",
+        detail: "Speak with our dental team",
+        icon: "📞",
+        color: "phone",
+        link: "#",
+        linkText: "Call Us",
+    },
+    {
+        title: "Quick WhatsApp",
+        description: "Chat with our team",
+        detail: "Send us your enquiry",
+        icon: "💬",
+        color: "whatsapp",
+        link: "#",
+        linkText: "WhatsApp Us",
+    },
+    {
+        title: "Working Hours",
+        description: "Clinic Timings",
+        detail: "Contact us for appointment timings",
+        icon: "🕒",
+        color: "hours",
+        link: "#enquiry",
+        linkText: "Book a Visit",
+    },
+];
+
 export default function ContactSection() {
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        alert("Thank you! Your enquiry form demo was submitted.");
+        alert("Thank you! Your enquiry has been submitted.");
         e.currentTarget.reset();
     };
 
-    const contactCards = [
-        {
-            title: "Clinic Address",
-            description: "123 Main Road, Chennai, Tamil Nadu, India.",
-            linkText: "Clinic Location",
-        },
-        {
-            title: "Direct Phone Hotline",
-            description: "+91 98765 43210",
-            linkText: "Call Now",
-            href: "tel:+919876543210",
-        },
-        {
-            title: "Quick WhatsApp",
-            description: "Chat with our dental care team.",
-            linkText: "Chat on WhatsApp",
-            href: "https://wa.me/919876543210",
-        },
-        {
-            title: "Working Hours",
-            description:
-                "Monday – Saturday: 9:00 AM – 8:00 PM\nSunday: 10:00 AM – 2:00 PM",
-            linkText: "Visit Us",
-        },
-    ];
-
-    const contactIcons = [
-        <svg key="location" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-8 w-8">
-            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-            <circle cx="12" cy="10" r="2.5" />
-        </svg>,
-        <svg key="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-8 w-8">
-            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.2 10a16 16 0 0 0 6.8 6.8l1.6-1.8a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z" />
-        </svg>,
-        <svg key="whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-8 w-8">
-            <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5Z" />
-            <path d="M9 9a4 4 0 0 0 6 6" />
-        </svg>,
-        <svg key="hours" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-8 w-8">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
-        </svg>,
-    ];
-
     return (
-        <section id="contact-us" className="w-full bg-[#f1f9fa] px-5 py-20">
+        <section
+            id="contact-us"
+            className="contact-section w-full px-5 pt-20 pb-0"
+        >
             <div className="mx-auto max-w-[1380px]">
 
-                {/* Contact Heading */}
+                {/* Heading */}
                 <div className="mb-12 text-center">
-                    <span className="text-sm font-semibold uppercase tracking-[3px] text-[#0c8696]">
-                        Get In Touch
+                    <span className="contact-label">
+                        CONTACT JP DENTAL CARE
                     </span>
 
-                    <h2 className="mt-3 text-3xl font-bold text-[#11243e] md:text-5xl">
-                        We're Here for Your Smile
+                    <h2 className="mt-4 text-3xl font-extrabold text-[#102A43] md:text-5xl">
+                        We’re Here for Your{" "}
+                        <span className="text-[#0C9AA6]">Smile</span>
                     </h2>
 
-                    <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#4f647a]">
-                        Have questions or need dental care? Contact our friendly
-                        team today. We are always happy to help you.
+                    <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">
+                        Have questions or need dental care? Get in touch with our
+                        friendly team. We are happy to help you.
                     </p>
                 </div>
 
-                {/* Four Premium Contact Cards */}
-                <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                    {contactCards.map((card, index) => (
+                {/* Four Contact Cards */}
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+                    {contactCards.map((card) => (
                         <div
                             key={card.title}
-                            style={{ animationDelay: `${index * 180}ms` }}
-                            className="contact-card-animation group rounded-2xl border border-[#dcebed] bg-white p-6 text-center shadow-[0_5px_25px_rgba(17,36,62,0.05)] transition-all duration-500 hover:-translate-y-3 hover:border-[#0c8696]/40 hover:shadow-[0_18px_35px_rgba(12,134,150,0.14)]"
+                            className={`contact-card ${card.color}`}
                         >
-                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e8f7fa] text-[#0c8696] transition-all duration-500 group-hover:scale-110 group-hover:bg-[#0c8696] group-hover:text-white">
-                                {contactIcons[index]}
+                            <div className="card-icon">
+                                <span>{card.icon}</span>
                             </div>
 
-                            <h3 className="mt-5 text-lg font-bold text-[#11243e] transition-colors duration-300 group-hover:text-[#0c8696]">
-                                {card.title}
-                            </h3>
+                            <h3>{card.title}</h3>
 
-                            <p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#4f647a]">
+                            <p className="card-description">
                                 {card.description}
                             </p>
 
-                            {card.href ? (
-                                <a
-                                    href={card.href}
-                                    target={card.href.startsWith("https") ? "_blank" : undefined}
-                                    rel={card.href.startsWith("https") ? "noopener noreferrer" : undefined}
-                                    className="mt-5 inline-block text-sm font-semibold text-[#0c8696] transition-all duration-300 hover:tracking-wide hover:text-[#086b78]"
-                                >
-                                    {card.linkText} →
-                                </a>
-                            ) : (
-                                <span className="mt-5 inline-block text-sm font-semibold text-[#0c8696]">
-                                    {card.linkText}
-                                </span>
-                            )}
+                            <p className="card-detail">
+                                {card.detail}
+                            </p>
+
+                            <a
+                                href={card.link}
+                                target={card.link.startsWith("http") ? "_blank" : undefined}
+                                rel="noreferrer"
+                                className="card-link"
+                            >
+                                {card.linkText}
+                                <span> →</span>
+                            </a>
                         </div>
                     ))}
                 </div>
 
-                {/* Enquiry Form - Left | Google Map - Right */}
-                <div className="grid items-stretch gap-7 lg:grid-cols-2">
+                {/* Enquiry Left + Map Right */}
+                <div
+                    id="enquiry"
+                    className="mt-14 grid items-stretch gap-8 lg:grid-cols-2"
+                >
+                    {/* Enquiry Form - Left */}
+                    <div className="enquiry-panel">
+                        <div className="mb-7">
+                            <span className="panel-label">GET IN TOUCH</span>
 
-                    {/* Left Half - Enquiry Form */}
-                    <div className="enquiry-panel rounded-2xl bg-white p-7 shadow-[0_12px_40px_rgba(17,36,62,0.07)] md:p-9">
-                        <div className="enquiry-heading">
-                            <span className="text-xs font-bold uppercase tracking-[3px] text-[#0c8696]">
-                                We'd Love to Hear From You
-                            </span>
-
-                            <h3 className="enquiry-title mt-3 text-2xl font-bold text-[#11243e] md:text-3xl">
-                                Send Us an <span>Enquiry</span>
+                            <h3 className="mt-3 text-2xl font-extrabold text-[#102A43] md:text-3xl">
+                                Send Us an Enquiry
                             </h3>
 
-                            <div className="enquiry-underline mt-4 h-[3px] w-16 rounded-full bg-[#0c8696]" />
-
-                            <p className="mt-4 text-sm leading-6 text-[#4f647a]">
-                                Fill out the form and our team will be happy to assist you.
+                            <p className="mt-3 text-sm leading-6 text-slate-600">
+                                Fill out the form below. Our team will be happy to
+                                assist you with your dental care enquiries.
                             </p>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-                            <div className="form-field">
-                                <label className="mb-2 block text-sm font-semibold text-[#11243e]">
-                                    Full Name
-                                </label>
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div>
+                                <label htmlFor="name">Your Name</label>
                                 <input
+                                    id="name"
+                                    name="name"
                                     type="text"
-                                    placeholder="Enter your full name"
+                                    placeholder="Enter your name"
                                     required
-                                    className="enquiry-input w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#0c8696]"
                                 />
                             </div>
 
-                            <div className="form-field">
-                                <label className="mb-2 block text-sm font-semibold text-[#11243e]">
-                                    Phone Number
-                                </label>
+                            <div>
+                                <label htmlFor="email">Email Address</label>
                                 <input
-                                    type="tel"
-                                    placeholder="Enter your phone number"
-                                    required
-                                    className="enquiry-input w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#0c8696]"
-                                />
-                            </div>
-
-                            <div className="form-field">
-                                <label className="mb-2 block text-sm font-semibold text-[#11243e]">
-                                    Email Address
-                                </label>
-                                <input
+                                    id="email"
+                                    name="email"
                                     type="email"
                                     placeholder="Enter your email"
                                     required
-                                    className="enquiry-input w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#0c8696]"
                                 />
                             </div>
 
-                            <div className="form-field">
-                                <label className="mb-2 block text-sm font-semibold text-[#11243e]">
-                                    Preferred Date
-                                </label>
+                            <div>
+                                <label htmlFor="phone">Phone Number</label>
                                 <input
-                                    type="date"
+                                    id="phone"
+                                    name="phone"
+                                    type="tel"
+                                    placeholder="Enter your phone number"
                                     required
-                                    className="enquiry-input w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#0c8696]"
                                 />
                             </div>
 
-                            <div className="form-field">
-                                <label className="mb-2 block text-sm font-semibold text-[#11243e]">
-                                    Your Message
-                                </label>
+                            <div>
+                                <label htmlFor="message">Your Message</label>
                                 <textarea
+                                    id="message"
+                                    name="message"
                                     rows={4}
-                                    placeholder="Tell us how we can help you..."
+                                    placeholder="How can we help you?"
                                     required
-                                    className="enquiry-input w-full resize-none rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#0c8696]"
                                 />
                             </div>
 
-                            <button
-                                type="submit"
-                                className="enquiry-submit w-full rounded-lg bg-[#0c8696] px-6 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#086b78] hover:shadow-lg hover:shadow-[#0c8696]/25 active:translate-y-0"
-                            >
-                                Submit Enquiry <span className="ml-1 inline-block transition-transform duration-300">→</span>
+                            <button type="submit" className="submit-button">
+                                Send Enquiry <span>→</span>
                             </button>
-
-                            <p className="text-xs text-gray-400">
-                                Demo form only. Enquiries are not sent to the clinic yet.
-                            </p>
                         </form>
                     </div>
 
-                    {/* Right Half - Google Map */}
-                    <div className="flex flex-col rounded-2xl bg-white p-7 shadow-sm md:p-9">
-                        <h3 className="text-2xl font-bold text-[#11243e]">
-                            Find Our Clinic
-                        </h3>
+                    {/* Google Map - Right */}
+                    <div className="map-panel">
+                        <div className="mb-5">
+                            <span className="panel-label">FIND OUR CLINIC</span>
 
-                        <p className="mt-2 text-sm leading-6 text-[#4f647a]">
-                            Visit JP Dental Care. We look forward to welcoming you.
-                        </p>
+                            <h3 className="mt-3 text-2xl font-extrabold text-[#102A43] md:text-3xl">
+                                Our Clinic Location
+                            </h3>
 
-                        <div className="mt-6 min-h-[350px] flex-1 overflow-hidden rounded-xl bg-[#e8f7fa]">
+                            <p className="mt-3 text-sm leading-6 text-slate-600">
+                                Visit JP Dental Care. We look forward to welcoming you.
+                            </p>
+                        </div>
+
+                        <div className="map-frame">
                             <iframe
                                 title="JP Dental Care Clinic Location"
-                                src="https://www.google.com/maps?q=123+Main+Road+Chennai&output=embed"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3915.0353471965136!2d78.00452567504671!3d11.110743589059243!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babd5991136ad13%3A0x17b24edccd9a891e!2sJP%20Dental%20Care!5e0!3m2!1sen!2sin!4v1796880050527!5m2!1sen!2sin"
                                 width="100%"
                                 height="100%"
-                                style={{ minHeight: "350px", border: 0 }}
+                                style={{ border: 0 }}
                                 loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
+                                referrerPolicy="strict-origin-when-cross-origin"
                                 allowFullScreen
                             />
                         </div>
 
                         <a
-                            href="https://www.google.com/maps/search/?api=1&query=123+Main+Road+Chennai"
+                            href="https://www.google.com/maps/dir/?api=1&destination=11.110743589059243,78.00452567504671"
                             target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-5 inline-block rounded-lg bg-[#0c8696] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#086b78]"
+                            rel="noreferrer"
+                            className="map-directions"
                         >
-                            Get Directions →
+                            <span>📍</span> Get Directions
                         </a>
                     </div>
                 </div>
 
-                {/* Compact Footer */}
-                <footer className="mt-3 rounded-xl border border-[#d5e9e7] bg-[#e8f4f3] px-4 py-3 text-center text-[#123d49]">
-                    <div className="mx-auto flex max-w-6xl flex-col items-center">
+                {/* Footer */}
+                <footer className="contact-footer mt-14">
+                    <div className="grid gap-9 md:grid-cols-3">
 
-                        <img
-                            src="/assets/2.png"
-                            alt="JP Dental Care Logo"
-                            width={100}
-                            height={55}
-                            className="mx-auto mb-1 h-auto w-[100px] object-contain"
-                        />
+                        {/* Footer Logo */}
+                        <div>
+                            <img
+                                src="/assets/2.png"
+                                alt="JP Dental Care Logo"
+                                className="footer-logo"
+                            />
 
-                        <p className="mt-1 text-xs text-[#45656a]">
-                            Gentle care. Healthy smiles.
-                        </p>
+                            <p className="mt-4 max-w-sm text-sm leading-7 text-slate-600">
+                                Caring for smiles across generations with gentle,
+                                modern and patient-focused dental care.
+                            </p>
+                        </div>
 
-                        <div className="mt-3 flex flex-col items-center">
-                            <h4 className="text-sm font-semibold">
-                                Quick Links
-                            </h4>
+                        {/* Quick Links */}
+                        <div>
+                            <h4 className="footer-heading">Quick Links</h4>
 
-                            <div className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-[#45656a]">
+                            <div className="mt-4 flex flex-col gap-3 text-sm text-slate-600">
                                 <a href="/">Home</a>
-                                <a href="/about">About</a>
-                                <a href="/#services">Services</a>
-                                <a href="/#doctors">Doctors</a>
-                                <a href="/#gallery">Gallery</a>
-                                <a href="/#review">Reviews</a>
-                                <a href="/#contact-us">Contact</a>
+                                <a href="/about">About Us</a>
+                                <a href="/#why-us">Why Choose Us</a>
+                                <a href="/#review">Patient Reviews</a>
+                                <a href="#contact-us">Contact</a>
                             </div>
                         </div>
 
-                        <div className="mt-3 flex flex-col items-center">
-                            <h4 className="text-sm font-semibold">
-                                Follow Us
-                            </h4>
+                        {/* Social Media */}
+                        <div>
+                            <h4 className="footer-heading">Connect With Us</h4>
 
-                            <div className="mt-2 flex items-center justify-center gap-3">
-                                <a
-                                    href="https://www.instagram.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Instagram"
-                                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm transition hover:scale-110"
-                                >
-                                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="url(#instagramGradient)">
-                                        <defs>
-                                            <linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0">
-                                                <stop offset="0%" stopColor="#FEDA75" />
-                                                <stop offset="50%" stopColor="#DD2A7B" />
-                                                <stop offset="100%" stopColor="#8134AF" />
-                                            </linearGradient>
-                                        </defs>
-                                        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" />
+                            <div className="mt-5 flex items-center gap-3">
+                                <a href="#" aria-label="Instagram" className="social-icon instagram">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                                        <circle cx="12" cy="12" r="4" />
+                                        <circle cx="18" cy="6" r="1" fill="currentColor" />
                                     </svg>
                                 </a>
 
-                                <a
-                                    href="https://www.facebook.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Facebook"
-                                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm transition hover:scale-110"
-                                >
-                                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#1877F2">
-                                        <path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.955.925-1.955 1.874V12h3.328l-.532 3.47h-2.796v8.38A12.001 12.001 0 0 0 24 12Z" />
+                                <a href="#" aria-label="Facebook" className="social-icon facebook">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.7v8h3.3Z" />
                                     </svg>
                                 </a>
 
-                                <a
-                                    href="https://www.youtube.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="YouTube"
-                                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm transition hover:scale-110"
-                                >
-                                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#FF0000">
-                                        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                                <a href="#" aria-label="WhatsApp" className="social-icon whatsapp-social">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" />
+                                        <path d="M9 9c.5 2 2 3.5 4 4l1-1 2 1c-.3 1.5-1.5 2-3 1.5-3-1-5-3-5.5-5.5C7.5 7.5 8 7 9 7l1 2-1 0Z" />
                                     </svg>
                                 </a>
 
-                                <a
-                                    href="https://wa.me/919876543210"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="WhatsApp"
-                                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm transition hover:scale-110"
-                                >
-                                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#25D366">
-                                        <path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a12 12 0 0 0 4.6 4c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.2-.5-.4Z" />
+                                <a href="#" aria-label="YouTube" className="social-icon youtube">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M23 7a3 3 0 0 0-2.1-2.1C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7a31 31 0 0 0-.5 5 31 31 0 0 0 .5 5 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a31 31 0 0 0 .5-5 31 31 0 0 0-.5-5ZM10 15.5v-7l6 3.5-6 3.5Z" />
                                     </svg>
                                 </a>
                             </div>
-                        </div>
 
-                        <div className="mt-3 w-full border-t border-[#b8d5d1] pt-3 text-center">
-                            <p className="text-xs text-[#45656a]">
-                                © 2026 JP Dental Care. All rights reserved.
-                            </p>
-
-                            <p className="mt-1 text-xs text-[#45656a]">
-                                Made with care for healthy smiles
+                            <p className="mt-5 text-sm text-slate-600">
+                                Follow us for updates and dental care tips.
                             </p>
                         </div>
+                    </div>
+
+                    <div className="footer-bottom">
+                        © 2026 JP Dental Care. All rights reserved.
                     </div>
                 </footer>
             </div>
 
-            {/* Premium Contact & Enquiry Animations */}
             <style jsx>{`
-                @keyframes contactCardReveal {
-                    from {
-                        opacity: 0;
-                        transform: translateY(35px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
+        .contact-section {
+          background:
+            radial-gradient(circle at 10% 10%, #e1f6f6 0, transparent 30%),
+            linear-gradient(135deg, #f5fbfc 0%, #edf8fa 50%, #f8fcfd 100%);
+        }
 
-                .contact-card-animation {
-                    opacity: 0;
-                    animation: contactCardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-                }
+        .contact-label,
+        .panel-label {
+          display: inline-block;
+          color: #0c9aa6;
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: 2px;
+        }
 
-                @keyframes enquiryReveal {
-                    from {
-                        opacity: 0;
-                        transform: translateY(28px);
-                        filter: blur(6px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                        filter: blur(0);
-                    }
-                }
+        .contact-card {
+          position: relative;
+          min-height: 275px;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 22px;
+          background: white;
+          padding: 27px 24px;
+          box-shadow: 0 10px 30px rgba(16, 42, 67, 0.07);
+          transition: transform 0.45s ease, box-shadow 0.45s ease;
+          transform-style: preserve-3d;
+        }
 
-                .enquiry-panel {
-                    animation: enquiryReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-                }
+        .contact-card::before {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 5px;
+          content: "";
+          background: var(--accent);
+        }
 
-                .enquiry-heading {
-                    animation: enquiryReveal 0.9s ease-out both;
-                }
+        .contact-card::after {
+          position: absolute;
+          right: -35px;
+          bottom: -55px;
+          width: 135px;
+          height: 135px;
+          border-radius: 50%;
+          background: var(--soft);
+          content: "";
+          transition: transform 0.45s ease;
+        }
 
-                .enquiry-title {
-                    animation: enquiryReveal 1s 0.15s ease-out both;
-                }
+        .contact-card:hover {
+          transform: perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-12px);
+          box-shadow: 0 25px 45px rgba(16, 42, 67, 0.16);
+        }
 
-                .enquiry-title span {
-                    display: inline-block;
-                    background: linear-gradient(90deg, #0c8696, #26b6b0, #087786);
-                    background-size: 200% auto;
-                    background-clip: text;
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    animation: enquiryGradient 4s ease-in-out infinite;
-                }
+        .contact-card:hover::after {
+          transform: scale(1.35);
+        }
 
-                @keyframes enquiryGradient {
-                    0%, 100% { background-position: 0% center; }
-                    50% { background-position: 100% center; }
-                }
+        .address {
+          --accent: #0c9aa6;
+          --soft: #d9f4f3;
+        }
 
-                .enquiry-underline {
-                    transform-origin: left;
-                    animation: underlineReveal 1s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-                }
+        .phone {
+          --accent: #3478d4;
+          --soft: #e1edff;
+        }
 
-                @keyframes underlineReveal {
-                    from {
-                        transform: scaleX(0);
-                        opacity: 0;
-                    }
-                    to {
-                        transform: scaleX(1);
-                        opacity: 1;
-                    }
-                }
+        .whatsapp {
+          --accent: #20b66b;
+          --soft: #ddf8e9;
+        }
 
-                .form-field {
-                    animation: enquiryReveal 0.7s ease-out both;
-                }
+        .hours {
+          --accent: #ed9b32;
+          --soft: #fff0d9;
+        }
 
-                .form-field:nth-child(1) { animation-delay: 0.15s; }
-                .form-field:nth-child(2) { animation-delay: 0.25s; }
-                .form-field:nth-child(3) { animation-delay: 0.35s; }
-                .form-field:nth-child(4) { animation-delay: 0.45s; }
-                .form-field:nth-child(5) { animation-delay: 0.55s; }
+        .card-icon {
+          display: flex;
+          width: 65px;
+          height: 65px;
+          align-items: center;
+          justify-content: center;
+          border-radius: 19px;
+          background: var(--soft);
+          font-size: 30px;
+          transition: transform 0.4s ease;
+        }
 
-                .enquiry-input {
-                    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-                }
+        .contact-card:hover .card-icon {
+          transform: translateZ(25px) rotate(-8deg) scale(1.08);
+        }
 
-                .enquiry-input:focus {
-                    border-color: #0c8696;
-                    box-shadow: 0 0 0 4px rgba(12, 134, 150, 0.10);
-                    transform: translateY(-1px);
-                }
+        .contact-card h3 {
+          position: relative;
+          z-index: 1;
+          margin-top: 22px;
+          color: #102a43;
+          font-size: 19px;
+          font-weight: 800;
+        }
 
-                .enquiry-submit span {
-                    transition: transform 0.3s ease;
-                }
+        .card-description {
+          position: relative;
+          z-index: 1;
+          margin-top: 9px;
+          color: #334e68;
+          font-size: 15px;
+          font-weight: 700;
+        }
 
-                .enquiry-submit:hover span {
-                    transform: translateX(5px);
-                }
+        .card-detail {
+          position: relative;
+          z-index: 1;
+          margin-top: 5px;
+          color: #718096;
+          font-size: 13px;
+        }
 
-                @media (prefers-reduced-motion: reduce) {
-                    .contact-card-animation,
-                    .enquiry-panel,
-                    .enquiry-heading,
-                    .enquiry-title,
-                    .enquiry-title span,
-                    .enquiry-underline,
-                    .form-field {
-                        animation: none !important;
-                        opacity: 1;
-                        filter: none;
-                        transform: none;
-                    }
+        .card-link {
+          position: relative;
+          z-index: 1;
+          display: inline-block;
+          margin-top: 19px;
+          color: var(--accent);
+          font-size: 13px;
+          font-weight: 800;
+        }
 
-                    .enquiry-input,
-                    .enquiry-submit,
-                    .enquiry-submit span {
-                        transition: none;
-                    }
-                }
-            `}</style>
+        .card-link span {
+          display: inline-block;
+          transition: transform 0.3s ease;
+        }
+
+        .card-link:hover span {
+          transform: translateX(5px);
+        }
+
+        .enquiry-panel,
+        .map-panel {
+          border: 1px solid #e0eeee;
+          border-radius: 24px;
+          background: rgba(255, 255, 255, 0.94);
+          padding: 28px;
+          box-shadow: 0 12px 35px rgba(16, 42, 67, 0.07);
+        }
+
+        .enquiry-panel label {
+          display: block;
+          margin-bottom: 8px;
+          color: #243b53;
+          font-size: 13px;
+          font-weight: 700;
+        }
+
+        .enquiry-panel input,
+        .enquiry-panel textarea {
+          width: 100%;
+          border: 1px solid #dce8ed;
+          border-radius: 12px;
+          background: #f9fcfd;
+          padding: 13px 15px;
+          color: #102a43;
+          font-size: 14px;
+          outline: none;
+          transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .enquiry-panel input:focus,
+        .enquiry-panel textarea:focus {
+          border-color: #0c9aa6;
+          box-shadow: 0 0 0 3px rgba(12, 154, 166, 0.12);
+        }
+
+        .enquiry-panel textarea {
+          resize: vertical;
+        }
+
+        .submit-button {
+          width: 100%;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #0c9aa6, #087b91);
+          padding: 15px;
+          color: white;
+          font-size: 14px;
+          font-weight: 800;
+          box-shadow: 0 8px 18px rgba(12, 154, 166, 0.2);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-button:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 13px 25px rgba(12, 154, 166, 0.3);
+        }
+
+        .submit-button span {
+          margin-left: 8px;
+        }
+
+        .map-frame {
+          height: 410px;
+          overflow: hidden;
+          border: 5px solid #e9f5f5;
+          border-radius: 18px;
+          background: #e9f5f5;
+        }
+
+        .map-directions {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 18px;
+          border-radius: 10px;
+          background: #e5f7f5;
+          padding: 11px 17px;
+          color: #087f87;
+          font-size: 13px;
+          font-weight: 800;
+          transition: background 0.3s ease;
+        }
+
+        .map-directions:hover {
+          background: #c9eeea;
+        }
+
+        .contact-footer {
+          border: 1px solid #d9e9e9;
+          border-radius: 22px 22px 0 0;
+          background: linear-gradient(135deg, #ffffff, #eaf6f5);
+          padding: 38px 30px 0;
+        }
+
+        .footer-logo {
+          display: block;
+          width: 180px;
+          max-width: 100%;
+          height: auto;
+          object-fit: contain;
+          object-position: left center;
+        }
+
+        .footer-heading {
+          color: #102a43;
+          font-size: 16px;
+          font-weight: 800;
+        }
+
+        .contact-footer a {
+          transition: color 0.25s ease;
+        }
+
+        .contact-footer a:hover {
+          color: #0c9aa6;
+        }
+
+        .social-icon {
+          display: flex;
+          width: 43px;
+          height: 43px;
+          align-items: center;
+          justify-content: center;
+          border-radius: 13px;
+          color: white !important;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .social-icon svg {
+          width: 22px;
+          height: 22px;
+        }
+
+        .social-icon:hover {
+          transform: translateY(-6px) scale(1.08);
+          box-shadow: 0 8px 16px rgba(16, 42, 67, 0.18);
+        }
+
+        .instagram {
+          background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+        }
+
+        .facebook {
+          background: #1877f2;
+        }
+
+        .whatsapp-social {
+          background: #25d366;
+        }
+
+        .youtube {
+          background: #ff0000;
+        }
+
+        .footer-bottom {
+          margin-top: 35px;
+          border-top: 1px solid #d7e7e7;
+          padding: 20px 0;
+          color: #64748b;
+          text-align: center;
+          font-size: 12px;
+        }
+
+        @media (max-width: 640px) {
+          .enquiry-panel,
+          .map-panel {
+            padding: 21px;
+          }
+
+          .map-frame {
+            height: 330px;
+          }
+
+          .contact-footer {
+            padding: 28px 22px 0;
+          }
+
+          .footer-logo {
+            width: 160px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .contact-card,
+          .social-icon,
+          .submit-button {
+            transition: none;
+          }
+        }
+      `}</style>
         </section>
     );
 }

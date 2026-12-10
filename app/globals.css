@@ -12,12 +12,48 @@
   --font-mono: var(--font-geist-mono);
 }
 
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+#__next {
+  min-height: 100vh;
+}
+
+/* Vision & Mission to Our Clinic */
+.vision-mission-section {
+  margin-bottom: 0 !important;
+  padding-bottom: 16px !important;
+}
+
+.clinic-gallery-section {
+  margin-top: 0 !important;
+  padding-top: 16px !important;
+}
+
+/* Doctor to Why Choose Us */
+.doctor-section {
+  margin-bottom: 0 !important;
+  padding-bottom: 16px !important;
+}
+
+.why-choose-us-section {
+  margin-top: 0 !important;
+  padding-top: 16px !important;
 }

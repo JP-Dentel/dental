@@ -32,6 +32,106 @@ const SERVICE_LINKS = [
   { label: "Dental Implants", href: "/#services" },
 ];
 
+const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com",
+  youtube: "https://www.youtube.com",
+  facebook: "https://www.facebook.com",
+  whatsapp: "https://www.whatsapp.com",
+};
+
+function SocialIcons() {
+  return (
+    <div className="jp-social-group" aria-label="Social Media">
+      <a
+        href={SOCIAL_LINKS.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link"
+        aria-label="Instagram"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle
+            cx="17.5"
+            cy="6.5"
+            r="1"
+            fill="currentColor"
+            stroke="none"
+          />
+        </svg>
+      </a>
+
+      <a
+        href={SOCIAL_LINKS.youtube}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link"
+        aria-label="YouTube"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2" y="5" width="20" height="14" rx="4" />
+          <polygon
+            points="10,9 16,12 10,15"
+            fill="currentColor"
+            stroke="none"
+          />
+        </svg>
+      </a>
+
+      <a
+        href={SOCIAL_LINKS.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link"
+        aria-label="Facebook"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+      </a>
+
+      {/* WhatsApp Icon */}
+      <a
+        href={SOCIAL_LINKS.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link jp-whatsapp-link"
+        aria-label="WhatsApp"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.4-4.9a8.4 8.4 0 1 1 16.1-3.9Z" />
+          <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.4.8 1 1.5 1.8 2 .2.1.4.2.6 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .3-.2 1.1-.7 1.4-.5.4-1.1.5-1.7.3-1-.3-2.2-.9-3.3-1.9-1-.9-1.7-2-2-3-.2-.7-.1-1.4.3-2Z" />
+        </svg>
+      </a>
+    </div>
+  );
+}
+
 export default function Header() {
   const [activeId, setActiveId] = useState<string>("services");
   const [servicesOpen, setServicesOpen] = useState<boolean>(false);
@@ -70,7 +170,6 @@ export default function Header() {
   return (
     <header className="jp-header-wrapper">
       <div className="jp-header-bar">
-
         {/* Left Curved Dark Navy Brand Panel */}
         <Link
           href="/"
@@ -192,49 +291,9 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Social Icons */}
-        <div
-          className="jp-social-group jp-header-socials"
-          aria-label="Social Media"
-        >
-          <a
-            href="https://www.instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jp-social-link"
-            aria-label="Instagram"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-              <circle cx="12" cy="12" r="4.2" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-
-          <a
-            href="https://www.youtube.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jp-social-link"
-            aria-label="YouTube"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="2" y="5" width="20" height="14" rx="4" />
-              <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-
-          <a
-            href="https://www.facebook.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jp-social-link"
-            aria-label="Facebook"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-            </svg>
-          </a>
+        {/* Desktop Social Icons */}
+        <div className="jp-header-socials">
+          <SocialIcons />
         </div>
 
         {/* Right Appointment Panel */}
@@ -246,7 +305,13 @@ export default function Header() {
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="jpRightBg" x1="100%" y1="0%" x2="0%" y2="100%">
+              <linearGradient
+                id="jpRightBg"
+                x1="100%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#16213a" />
                 <stop offset="62%" stopColor="#1C2947" />
                 <stop offset="100%" stopColor="#24355b" />
@@ -289,7 +354,14 @@ export default function Header() {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               {mobileMenuOpen ? (
                 <path d="M6 6l12 12M18 6L6 18" />
               ) : (
@@ -325,28 +397,7 @@ export default function Header() {
           </nav>
 
           <div className="jp-mobile-actions">
-            <div className="jp-social-group" aria-label="Social Media">
-              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" className="jp-social-link" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-                  <circle cx="12" cy="12" r="4.2" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-
-              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" className="jp-social-link" aria-label="YouTube">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="4" />
-                  <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-
-              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" className="jp-social-link" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-                </svg>
-              </a>
-            </div>
+            <SocialIcons />
 
             <Link
               href="/#appointment"
