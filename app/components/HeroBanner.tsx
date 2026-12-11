@@ -1,9 +1,9 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CLINIC_INFO } from "../data/clinic";
 import "./HeroBanner.css";
 
 interface BannerSlide {
@@ -12,25 +12,15 @@ interface BannerSlide {
   alt: string;
   title: string;
   description: string;
-  primaryLabel: string;
-  primaryHref: string;
-  secondaryLabel: string;
-  secondaryHref: string;
 }
 
-// Banner order: Reception banner first, Clinical Care banner second
 const SLIDES: BannerSlide[] = [
   {
     id: "clinic",
     image: "/assets/banner-1.jpg",
     alt: "JP Dental Care welcoming reception and waiting lounge",
-    title: "Welcome to JP Dental Care",
-    description:
-      "Warm hospitality paired with modern dental technology — designed for comfort, trust, and lifelong oral health.",
-    primaryLabel: "Book Appointment",
-    primaryHref: "#contact-us",
-    secondaryLabel: "Meet Our Doctors",
-    secondaryHref: "#doctors",
+    title: "Family & Pediatric Dental Care",
+    description: `Gentle, pain-free dentistry in ${CLINIC_INFO.city} for children, parents, and seniors — combining modern clinical technology with calm, unhurried hospitality.`,
   },
   {
     id: "care",
@@ -39,10 +29,6 @@ const SLIDES: BannerSlide[] = [
     title: "Gentle Care for Every Bright Smile",
     description:
       "Comprehensive, painless dental treatments for children, parents, and seniors in a calm, hygienic clinical suite.",
-    primaryLabel: "Book Appointment",
-    primaryHref: "#contact-us",
-    secondaryLabel: "Explore Services",
-    secondaryHref: "#services",
   },
 ];
 
@@ -50,24 +36,17 @@ export default function HeroBanner() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Next banner
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % SLIDES.length);
   }, []);
 
-  // Previous banner
   const prevSlide = useCallback(() => {
-    setCurrentIndex(
-      (prev) => (prev - 1 + SLIDES.length) % SLIDES.length
-    );
+    setCurrentIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
   }, []);
 
-  // Automatic banner slider
   useEffect(() => {
     if (isPaused) return;
-
     const timer = setInterval(nextSlide, 5500);
-
     return () => clearInterval(timer);
   }, [isPaused, nextSlide]);
 
@@ -82,13 +61,11 @@ export default function HeroBanner() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="jp-hero-stage">
-
-        {/* Banner Images */}
+        {/* Panoramic 4K Banner Images */}
         {SLIDES.map((slide, index) => (
           <div
             key={slide.id}
-            className={`jp-hero-slide ${index === currentIndex ? "is-active" : ""
-              }`}
+            className={`jp-hero-slide ${index === currentIndex ? "is-active" : ""}`}
             aria-hidden={index !== currentIndex}
           >
             <Image
@@ -104,41 +81,37 @@ export default function HeroBanner() {
           </div>
         ))}
 
-        {/* Background Overlay */}
-        <div
-          className="jp-hero-overlay"
-          aria-hidden="true"
-        />
+        {/* Warm Left Gradient Overlay */}
+        <div className="jp-hero-overlay" aria-hidden="true" />
 
-        {/* Hero Content */}
+        {/* Upgraded Hero Content over Panoramic Banner */}
         <div className="jp-hero-content-wrap">
-          <div
-            className="jp-hero-content"
-            key={activeSlide.id}
-          >
-            <h1 className="jp-hero-title">
-              {activeSlide.title}
-            </h1>
+          <div className="jp-hero-content" key={activeSlide.id}>
+            <h1 className="jp-hero-title">{activeSlide.title}</h1>
 
-            <p className="jp-hero-desc">
-              {activeSlide.description}
-            </p>
+            <p className="jp-hero-desc">{activeSlide.description}</p>
 
-            {/* Action Buttons */}
+            {/* Primary & WhatsApp CTAs */}
             <div className="jp-hero-actions">
-              <Link
-                href={activeSlide.primaryHref}
-                className="jp-hero-btn-primary"
-              >
-                {activeSlide.primaryLabel}
+              <Link href="/#contact-us" className="jp-hero-btn-primary">
+                <span>Book Appointment</span>
               </Link>
 
-              <Link
-                href={activeSlide.secondaryHref}
-                className="jp-hero-btn-secondary"
-              >
-                {activeSlide.secondaryLabel}
+              <Link href={CLINIC_INFO.whatsappHref} className="jp-hero-btn-secondary">
+                <span>WhatsApp Clinic</span>
               </Link>
+            </div>
+
+            {/* Compact Trust Strip */}
+            <div className="jp-hero-trust-strip">
+              <span className="jp-hero-trust-item">
+                <span className="jp-hero-trust-dot" aria-hidden="true" />
+                Kids &amp; Adult Specialists
+              </span>
+              <span className="jp-hero-trust-item">
+                <span className="jp-hero-trust-dot" aria-hidden="true" />
+                Sterile Modern Suites
+              </span>
             </div>
           </div>
         </div>
@@ -182,27 +155,6 @@ export default function HeroBanner() {
             <path d="M9 18l6-6-6-6" />
           </svg>
         </button>
-
-        {/* Banner Indicator Dots */}
-        <div
-          className="jp-hero-dots"
-          role="tablist"
-          aria-label="Banner slides"
-        >
-          {SLIDES.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              role="tab"
-              aria-selected={index === currentIndex}
-              aria-label={`Show slide ${index + 1}: ${slide.title}`}
-              className={`jp-hero-dot ${index === currentIndex ? "is-active" : ""
-                }`}
-              onClick={() => setCurrentIndex(index)}
-            />
-          ))}
-        </div>
-
       </div>
     </section>
   );

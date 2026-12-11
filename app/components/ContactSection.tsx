@@ -64,7 +64,7 @@ export default function ContactSection() {
 
           <h2 className="jp-sec-title">
             We&rsquo;re Here for Your{" "}
-            <span className="text-[#0c8696]">Smile</span>
+            <span className="text-[#648430]">Smile</span>
           </h2>
 
           <p className="jp-sec-subtitle mx-auto max-w-2xl">
@@ -110,20 +110,20 @@ export default function ContactSection() {
           >
                     {/* Enquiry Form - Left */}
                     <div className="enquiry-panel">
-                        <div className="mb-7">
-                            <span className="panel-label">GET IN TOUCH</span>
+                        <div className="mb-6">
+                            <span className="panel-label">QUICK APPOINTMENT</span>
 
-                            <h3 className="mt-3 text-2xl font-extrabold text-[#102A43] md:text-3xl">
-                                Send Us an Enquiry
+                            <h3 className="mt-2.5 text-2xl font-extrabold text-[#111111] md:text-3xl">
+                                Book Your Visit
                             </h3>
 
-                            <p className="mt-3 text-sm leading-6 text-slate-600">
-                                Fill out the form below. Our team will be happy to
-                                assist you with your dental care enquiries.
+                            <p className="mt-2.5 text-sm leading-6 text-slate-600">
+                                Share your details below — our dental team will
+                                confirm your preferred morning or evening slot.
                             </p>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="space-y-5">
+                        <form onSubmit={handleSubmit} className="space-y-4">
                             <div>
                                 <label htmlFor="name">Your Name</label>
                                 <input
@@ -131,17 +131,6 @@ export default function ContactSection() {
                                     name="name"
                                     type="text"
                                     placeholder="Enter your name"
-                                    required
-                                />
-                            </div>
-
-                            <div>
-                                <label htmlFor="email">Email Address</label>
-                                <input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    placeholder="Enter your email"
                                     required
                                 />
                             </div>
@@ -157,20 +146,36 @@ export default function ContactSection() {
                                 />
                             </div>
 
-                            <div>
-                                <label htmlFor="message">Your Message</label>
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    rows={4}
-                                    placeholder="How can we help you?"
-                                    required
-                                />
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <div>
+                                    <label htmlFor="service">Service Needed</label>
+                                    <select id="service" name="service" defaultValue="General Check-up">
+                                        <option value="General Check-up">General Check-up &amp; Cleaning</option>
+                                        <option value="Kids & Pediatric Care">Kids &amp; Pediatric Care</option>
+                                        <option value="Root Canal & Crowns">Root Canal &amp; Crowns</option>
+                                        <option value="Braces & Aligners">Braces &amp; Clear Aligners</option>
+                                        <option value="Dental Implants">Dental Implants</option>
+                                        <option value="Emergency Toothache">Urgent / Emergency Care</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label htmlFor="preferredDate">Preferred Date</label>
+                                    <input
+                                        id="preferredDate"
+                                        name="preferredDate"
+                                        type="date"
+                                    />
+                                </div>
                             </div>
 
                             <button type="submit" className="submit-button">
-                                Send Enquiry <span>→</span>
+                                Request Appointment <span>→</span>
                             </button>
+
+                            <p className="text-center text-xs font-medium text-slate-500">
+                                Emergency toothache? Mention &ldquo;Urgent / Emergency Care&rdquo; for same-day priority slots.
+                            </p>
                         </form>
                     </div>
 
@@ -179,7 +184,7 @@ export default function ContactSection() {
                         <div className="mb-5">
                             <span className="panel-label">FIND OUR CLINIC</span>
 
-                            <h3 className="mt-3 text-2xl font-extrabold text-[#102A43] md:text-3xl">
+                            <h3 className="mt-3 text-2xl font-extrabold text-[#111111] md:text-3xl">
                                 Our Clinic Location
                             </h3>
 
@@ -201,14 +206,24 @@ export default function ContactSection() {
                             />
                         </div>
 
-                        <a
-                            href="https://www.google.com/maps/dir/?api=1&destination=11.110743589059243,78.00452567504671"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="map-directions"
-                        >
-                            <span>📍</span> Get Directions
-                        </a>
+                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&destination=11.110743589059243,78.00452567504671"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="map-directions"
+                            >
+                                <span>📍</span> Get Directions
+                            </a>
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=11.110743589059243,78.00452567504671"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="map-directions"
+                            >
+                                <span>★</span> Google Business Profile
+                            </a>
+                        </div>
                     </div>
                 </div>
                 </Reveal>
@@ -301,7 +316,7 @@ export default function ContactSection() {
         .contact-label,
         .panel-label {
           display: inline-block;
-          color: #0c9aa6;
+          color: #648430;
           font-size: 12px;
           font-weight: 800;
           letter-spacing: 2px;
@@ -391,7 +406,7 @@ export default function ContactSection() {
           position: relative;
           z-index: 1;
           margin-top: 22px;
-          color: #102a43;
+          color: #111111;
           font-size: 19px;
           font-weight: 800;
         }
@@ -450,6 +465,7 @@ export default function ContactSection() {
         }
 
         .enquiry-panel input,
+        .enquiry-panel select,
         .enquiry-panel textarea {
           width: 100%;
           border: 1px solid #dce8ed;
@@ -463,9 +479,10 @@ export default function ContactSection() {
         }
 
         .enquiry-panel input:focus,
+        .enquiry-panel select:focus,
         .enquiry-panel textarea:focus {
-          border-color: #0c9aa6;
-          box-shadow: 0 0 0 3px rgba(12, 154, 166, 0.12);
+          border-color: #648430;
+          box-shadow: 0 0 0 3px rgba(100, 132, 48, 0.14);
         }
 
         .enquiry-panel textarea {
@@ -475,18 +492,18 @@ export default function ContactSection() {
         .submit-button {
           width: 100%;
           border-radius: 12px;
-          background: linear-gradient(135deg, #0c9aa6, #087b91);
+          background: linear-gradient(135deg, #e8622c, #d94f1c);
           padding: 15px;
           color: white;
           font-size: 14px;
           font-weight: 800;
-          box-shadow: 0 8px 18px rgba(12, 154, 166, 0.2);
+          box-shadow: 0 8px 18px rgba(217, 79, 28, 0.25);
           transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .submit-button:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 13px 25px rgba(12, 154, 166, 0.3);
+          transform: translateY(-2px);
+          box-shadow: 0 13px 25px rgba(217, 79, 28, 0.34);
         }
 
         .submit-button span {
@@ -536,7 +553,7 @@ export default function ContactSection() {
         }
 
         .footer-heading {
-          color: #102a43;
+          color: #111111;
           font-size: 16px;
           font-weight: 800;
         }

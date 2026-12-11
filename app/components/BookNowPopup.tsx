@@ -40,7 +40,7 @@ export default function BookNowPopup() {
           ×
         </button>
 
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e8f7fa] text-[#0c8696]">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eef5e4] text-[#648430]">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -59,11 +59,11 @@ export default function BookNowPopup() {
 
         <span className="jp-sec-eyebrow">JP DENTAL CARE</span>
 
-        <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[#1C2947]">
+        <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[#111111]">
           Your Smile Deserves the Best Care
         </h2>
 
-        <p className="mt-3 text-[15px] leading-7 text-[#4f647a]">
+        <p className="mt-3 text-[15px] leading-7 text-[#4b5563]">
           Schedule a gentle, comfortable consultation for your family and
           children with our specialists.
         </p>
@@ -71,7 +71,7 @@ export default function BookNowPopup() {
         <button
           type="button"
           onClick={handleBookNow}
-          className="mt-6 w-full rounded-full bg-[#1C2947] px-8 py-3.5 text-sm font-bold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#0c8696]"
+          className="mt-6 w-full rounded-full bg-[#1C2947] px-8 py-3.5 text-sm font-bold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#648430]"
         >
           Book Now →
         </button>

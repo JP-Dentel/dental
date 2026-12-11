@@ -18,10 +18,10 @@
 .jp-treatments-eyebrow {
   display: inline-block;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #0c8696;
+  color: #6c5ce7;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
@@ -34,7 +34,7 @@
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.025em;
-  color: #1C2947;
+  color: #111111;
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.07s,
@@ -72,12 +72,12 @@
 .jp-treatments-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
+  justify-content: center;
+  padding: 10px 24px;
   border-radius: 9999px;
   border: none;
   background: transparent;
-  color: #3a4e67;
+  color: #1C2947;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -87,28 +87,13 @@
 
 .jp-treatments-tab:hover:not(.is-active) {
   color: #1C2947;
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .jp-treatments-tab.is-active {
   background: #1C2947;
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(28, 41, 71, 0.22);
-}
-
-.jp-tab-count {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 9999px;
-  background: rgba(12, 134, 150, 0.12);
-  color: #0c8696;
-  transition: background-color 0.22s ease, color 0.22s ease;
-}
-
-.jp-treatments-tab.is-active .jp-tab-count {
-  background: rgba(255, 255, 255, 0.16);
-  color: #9be8ef;
 }
 
 .jp-treatments-section.is-visible .jp-treatments-eyebrow,
@@ -226,7 +211,7 @@
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.02em;
-  color: #1C2947;
+  color: #111111;
 }
 
 /* Bulleted Specialities List inside each card */
@@ -377,6 +362,77 @@
   height: 90%;
 }
 
+/* Kids Tab Visual Framing Adjustments */
+.jp-treatment-media--kids.jp-treatment-media--preventive {
+  align-items: center;
+  width: 48%;
+  right: 8px;
+}
+
+.jp-treatment-media--kids.jp-treatment-media--preventive .jp-treatment-img {
+  height: 88%;
+  transform: translateY(0);
+}
+
+.jp-treatment-media--kids.jp-treatment-media--restorative .jp-treatment-img {
+  width: 92%;
+  height: auto;
+  max-height: 82%;
+}
+
+.jp-treatment-media--kids.jp-treatment-media--cosmetic .jp-treatment-img {
+  width: 88%;
+  height: auto;
+  max-height: 80%;
+  transform: translateY(4px);
+}
+
+.jp-treatment-media--kids.jp-treatment-media--replacement {
+  width: 50%;
+  right: 4px;
+}
+
+.jp-treatment-media--kids.jp-treatment-media--replacement .jp-treatment-img {
+  width: 96%;
+  height: auto;
+  max-height: 84%;
+}
+
+/* Popular Treatments Quick Links */
+.jp-treatments-quicklinks {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.jp-treatments-ql-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b5563;
+  margin-right: 4px;
+}
+
+.jp-treatments-ql-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: #f4f9fb;
+  border: 1px solid rgba(28, 41, 71, 0.11);
+  font-size: 13px;
+  font-weight: 700;
+  color: #1C2947;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.jp-treatments-ql-pill:hover {
+  background: #eef5e4;
+  border-color: #648430;
+  color: #4a661f;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .jp-treatments-section {
@@ -415,10 +471,6 @@
     padding: 9px 10px;
     font-size: 12.5px;
     gap: 5px;
-  }
-
-  .jp-tab-count {
-    display: none;
   }
 
   .jp-treatment-card {

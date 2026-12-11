@@ -77,7 +77,6 @@ export default function TreatmentsSection() {
                   onClick={() => setActiveTab(tab.id)}
                 >
                   <span>{tab.label}</span>
-                  <span className="jp-tab-count">8 Specialities</span>
                 </button>
               );
             })}
@@ -88,7 +87,7 @@ export default function TreatmentsSection() {
           {visibleCards.map((card, index) => (
             <Link
               key={card.slug}
-              href={`/services/${card.slug}`}
+              href={`/services?service=${encodeURIComponent(card.title)}`}
               style={{ "--card-index": index } as React.CSSProperties}
               className={`jp-treatment-card jp-treatment-card--${card.theme}`}
               aria-label={`${card.title}: ${card.specialities.map((s) => s.name).join(" and ")}. View service details`}
@@ -123,7 +122,7 @@ export default function TreatmentsSection() {
               </div>
 
               <div
-                className={`jp-treatment-media jp-treatment-media--${card.theme}`}
+                className={`jp-treatment-media jp-treatment-media--${card.theme} ${card.category === "kids" ? "jp-treatment-media--kids" : ""}`}
                 aria-hidden="true"
               >
                 <Image
@@ -138,6 +137,41 @@ export default function TreatmentsSection() {
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* Dedicated Quick Links for Top Treatments */}
+        <div className="jp-treatments-quicklinks">
+          <span className="jp-treatments-ql-label">Popular Treatments:</span>
+          <Link
+            href={`/services?service=${encodeURIComponent(
+              "Kids & Pediatric Dentistry"
+            )}`}
+            className="jp-treatments-ql-pill"
+          >
+            Kids &amp; Pediatric Care
+          </Link>
+          <Link
+            href={`/services?service=${encodeURIComponent(
+              "Root Canal Treatment"
+            )}`}
+            className="jp-treatments-ql-pill"
+          >
+            Root Canal Treatment
+          </Link>
+          <Link
+            href={`/services?service=${encodeURIComponent(
+              "Orthodontics & Aligners"
+            )}`}
+            className="jp-treatments-ql-pill"
+          >
+            Braces &amp; Clear Aligners
+          </Link>
+          <Link
+            href={`/services?service=${encodeURIComponent("Dental Implants")}`}
+            className="jp-treatments-ql-pill"
+          >
+            Dental Implants
+          </Link>
         </div>
       </div>
     </section>

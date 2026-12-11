@@ -26,27 +26,27 @@
 
 .jp-reviews-eyebrow {
   display: inline-block;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #0c8696;
+  color: #648430;
 }
 
 .jp-reviews-title {
   margin-top: 10px;
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 800;
   line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: #11243e;
+  letter-spacing: -0.025em;
+  color: #111111;
 }
 
 .jp-reviews-subtitle {
   margin-top: 10px;
   font-size: 15.5px;
   line-height: 1.65;
-  color: #4f647a;
+  color: #4b5563;
 }
 
 .jp-reviews-summary-card {

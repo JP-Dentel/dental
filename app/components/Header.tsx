@@ -1,9 +1,9 @@
-
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ALL_SERVICES } from "../data/services";
 import "./Header.css";
 
 interface NavItem {
@@ -24,32 +24,12 @@ const NAV_ITEMS: NavItem[] = [
   { id: "contact", label: "Contact", href: "/#contact-us" },
 ];
 
-const SERVICE_LINKS = [
-  {
-    label: "Pediatric Preventive Care",
-    href: "/services/pediatric-preventive-care",
-  },
-  {
-    label: "Laser & Speciality Kids Care",
-    href: "/services/laser-speciality-care",
-  },
-  {
-    label: "General & Preventive Care",
-    href: "/services/general-preventive-care",
-  },
-  {
-    label: "Root Canal & Restorative Care",
-    href: "/services/restorative-root-canal-care",
-  },
-  {
-    label: "Orthodontics & Smile Design",
-    href: "/services/orthodontics-smile-design",
-  },
-  {
-    label: "Implants & Tooth Replacement",
-    href: "/services/implants-tooth-replacement",
-  },
-];
+const KIDS_SUB_ITEMS = ALL_SERVICES.filter((s) => s.category === "kids").flatMap(
+  (s) => s.specialities
+);
+const ADULT_SUB_ITEMS = ALL_SERVICES.filter((s) => s.category === "adult").flatMap(
+  (s) => s.specialities
+);
 
 const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com",
@@ -126,7 +106,6 @@ function SocialIcons() {
         </svg>
       </a>
 
-      {/* WhatsApp Icon */}
       <a
         href={SOCIAL_LINKS.whatsapp}
         target="_blank"
@@ -155,8 +134,26 @@ export default function Header() {
   const [activeId, setActiveId] = useState<string>("services");
   const [servicesOpen, setServicesOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -168,10 +165,18 @@ export default function Header() {
       }
     }
 
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+      }
+    }
+
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
@@ -187,7 +192,7 @@ export default function Header() {
   };
 
   return (
-    <header className="jp-header-wrapper">
+    <header className={`jp-header-wrapper ${isScrolled ? "is-scrolled" : ""}`}>
       <div className="jp-header-bar">
         {/* Left Curved Dark Navy Brand Panel */}
         <Link
@@ -248,6 +253,8 @@ export default function Header() {
                   key={item.id}
                   className="jp-nav-dropdown-wrap"
                   ref={dropdownRef}
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
                 >
                   <button
                     type="button"
@@ -275,22 +282,88 @@ export default function Header() {
                   </button>
 
                   {servicesOpen && (
-                    <div className="jp-dropdown-menu" role="menu">
-                      {SERVICE_LINKS.map((srv) => (
-                        <Link
-                          key={srv.label}
-                          href={srv.href}
-                          className="jp-dropdown-link"
-                          role="menuitem"
-                          onClick={() => {
-                            setActiveId("services");
-                            setServicesOpen(false);
-                            setMobileMenuOpen(false);
-                          }}
-                        >
-                          {srv.label}
-                        </Link>
-                      ))}
+                    <div
+                      className="jp-mega-menu"
+                      role="menu"
+                      aria-label="Dental Services Categories"
+                    >
+                      <div className="jp-mega-grid">
+                        {/* Kids & Pediatric Category */}
+                        <div className="jp-mega-col">
+                          <Link
+                            href={`/services?service=${encodeURIComponent(
+                              "Kids & Pediatric Dentistry"
+                            )}`}
+                            className="jp-mega-col-head"
+                            role="menuitem"
+                            onClick={() => {
+                              setActiveId("services");
+                              setServicesOpen(false);
+                            }}
+                          >
+                            <span className="jp-mega-col-title">
+                              Kids &amp; Pediatric Dentistry
+                            </span>
+                          </Link>
+
+                          <ul className="jp-mega-list">
+                            {KIDS_SUB_ITEMS.map((sub) => (
+                              <li key={sub.name}>
+                                <Link
+                                  href={`/services?service=${encodeURIComponent(sub.name)}`}
+                                  className="jp-mega-link"
+                                  role="menuitem"
+                                  onClick={() => {
+                                    setActiveId("services");
+                                    setServicesOpen(false);
+                                  }}
+                                >
+                                  <span className="jp-mega-dot" aria-hidden="true" />
+                                  <span>{sub.name}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Adult & Family Category */}
+                        <div className="jp-mega-col">
+                          <Link
+                            href={`/services?service=${encodeURIComponent(
+                              "Adult & Family Dentistry"
+                            )}`}
+                            className="jp-mega-col-head"
+                            role="menuitem"
+                            onClick={() => {
+                              setActiveId("services");
+                              setServicesOpen(false);
+                            }}
+                          >
+                            <span className="jp-mega-col-title">
+                              Adult &amp; Family Dentistry
+                            </span>
+                          </Link>
+
+                          <ul className="jp-mega-list">
+                            {ADULT_SUB_ITEMS.map((sub) => (
+                              <li key={sub.name}>
+                                <Link
+                                  href={`/services?service=${encodeURIComponent(sub.name)}`}
+                                  className="jp-mega-link"
+                                  role="menuitem"
+                                  onClick={() => {
+                                    setActiveId("services");
+                                    setServicesOpen(false);
+                                  }}
+                                >
+                                  <span className="jp-mega-dot" aria-hidden="true" />
+                                  <span>{sub.name}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -310,18 +383,17 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Desktop Social Icons */}
-        <div className="jp-header-socials">
-          <SocialIcons />
-        </div>
-
-        {/* Right Appointment Panel */}
+        {/* Right Utility Zone: Compact Social Icons + Highlighted Book Appointment CTA */}
         <div className="jp-right-section">
-            <Link
-              href="/#contact-us"
-              className="jp-cta-btn"
-              onClick={() => setActiveId("contact")}
-            >
+          <div className="jp-header-socials">
+            <SocialIcons />
+          </div>
+
+          <Link
+            href="/#contact-us"
+            className="jp-cta-btn"
+            onClick={() => setActiveId("contact")}
+          >
             <svg
               className="jp-cta-icon"
               viewBox="0 0 24 24"
@@ -365,42 +437,179 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Left-Side Slide-In Drawer */}
       {mobileMenuOpen && (
-        <div className="jp-mobile-drawer">
-          <nav className="jp-mobile-nav" aria-label="Mobile Navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
+        <>
+          <div
+            className="jp-mobile-backdrop"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
 
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`jp-mobile-link ${isActive ? "is-active" : ""}`}
-                  onClick={() => {
-                    setActiveId(item.id);
-                    setMobileMenuOpen(false);
-                    setServicesOpen(false);
-                  }}
+          <aside
+            className="jp-mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation Drawer"
+          >
+            <div className="jp-drawer-head">
+              <Link
+                href="/"
+                className="jp-drawer-brand"
+                onClick={() => {
+                  setActiveId("services");
+                  setMobileMenuOpen(false);
+                }}
+              >
+                <Image
+                  src="/assets/logo.jpg"
+                  alt="JP Dental Care"
+                  width={150}
+                  height={44}
+                  className="jp-drawer-logo"
+                />
+              </Link>
+
+              <button
+                type="button"
+                className="jp-drawer-close"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  aria-hidden="true"
                 >
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
 
-          <div className="jp-mobile-actions">
-            <SocialIcons />
+            <div className="jp-drawer-scroll">
+              <nav className="jp-mobile-nav" aria-label="Mobile Navigation">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeId === item.id;
 
-            <Link
-              href="/#contact-us"
-              className="jp-cta-btn jp-mobile-cta"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Book Appointment
-            </Link>
-          </div>
-        </div>
+                  if (item.hasDropdown) {
+                    return (
+                      <div key={item.id} className="jp-mobile-service-group">
+                        <button
+                          type="button"
+                          className={`jp-mobile-link jp-mobile-service-btn ${
+                            isActive || mobileServicesOpen ? "is-active" : ""
+                          }`}
+                          onClick={() =>
+                            setMobileServicesOpen((prev) => !prev)
+                          }
+                          aria-expanded={mobileServicesOpen}
+                        >
+                          <span>{item.label}</span>
+                          <svg
+                            className={`jp-chevron ${
+                              mobileServicesOpen ? "is-open" : ""
+                            }`}
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M3 4.5l3 3 3-3" />
+                          </svg>
+                        </button>
+
+                        {mobileServicesOpen && (
+                          <div className="jp-drawer-submenu">
+                            <div className="jp-drawer-subcat">
+                              <span className="jp-drawer-subcat-title">
+                                Kids &amp; Pediatric Dentistry
+                              </span>
+                              <ul className="jp-drawer-sublist">
+                                {KIDS_SUB_ITEMS.map((sub) => (
+                                  <li key={sub.name}>
+                                    <Link
+                                      href={`/services?service=${encodeURIComponent(
+                                        sub.name
+                                      )}`}
+                                      className="jp-drawer-sublink"
+                                      onClick={() => {
+                                        setActiveId("services");
+                                        setMobileMenuOpen(false);
+                                      }}
+                                    >
+                                      {sub.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="jp-drawer-subcat">
+                              <span className="jp-drawer-subcat-title">
+                                Adult &amp; Family Dentistry
+                              </span>
+                              <ul className="jp-drawer-sublist">
+                                {ADULT_SUB_ITEMS.map((sub) => (
+                                  <li key={sub.name}>
+                                    <Link
+                                      href={`/services?service=${encodeURIComponent(
+                                        sub.name
+                                      )}`}
+                                      className="jp-drawer-sublink"
+                                      onClick={() => {
+                                        setActiveId("services");
+                                        setMobileMenuOpen(false);
+                                      }}
+                                    >
+                                      {sub.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      className={`jp-mobile-link ${isActive ? "is-active" : ""}`}
+                      onClick={() => {
+                        setActiveId(item.id);
+                        setMobileMenuOpen(false);
+                        setServicesOpen(false);
+                      }}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="jp-mobile-actions">
+              <SocialIcons />
+
+              <Link
+                href="/#contact-us"
+                className="jp-cta-btn jp-mobile-cta"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Book Appointment
+              </Link>
+            </div>
+          </aside>
+        </>
       )}
     </header>
   );

@@ -51,10 +51,10 @@ export const ALL_SERVICES: ServiceDetail[] = [
           "Quick, painless protective coatings applied over deep molar grooves to block food and bacteria from causing decay.",
       },
     ],
-    image: "/assets/treatments/preventive-care.png",
-    imageWidth: 744,
-    imageHeight: 788,
-    alt: "Polished stainless steel dental mouth mirror and explorer probe",
+    image: "/assets/treatments/kids-preventive.png",
+    imageWidth: 829,
+    imageHeight: 691,
+    alt: "Child-sized pastel dental toothbrush and pediatric mouth mirror",
     overview:
       "Preventive pediatric care helps children build positive, anxiety-free dental habits early in life. Our kid-friendly approach protects primary and newly erupted permanent teeth before cavities ever start.",
     whoItHelps: [
@@ -105,10 +105,10 @@ export const ALL_SERVICES: ServiceDetail[] = [
           "Gentle nerve treatment that relieves toothache and preserves primary teeth until permanent teeth are ready.",
       },
     ],
-    image: "/assets/treatments/restorative-care.png",
-    imageWidth: 737,
-    imageHeight: 758,
-    alt: "Healthy pearlescent white 3D molar tooth",
+    image: "/assets/treatments/kids-restorative.png",
+    imageWidth: 696,
+    imageHeight: 553,
+    alt: "Glossy baby molar tooth and smooth pediatric ceramic crown",
     overview:
       "Saving primary teeth is essential for proper chewing, speech development, and holding space for permanent teeth. Our child-focused restorative care relieves pain quickly and keeps little patients comfortable.",
     whoItHelps: [
@@ -159,10 +159,10 @@ export const ALL_SERVICES: ServiceDetail[] = [
           "Kid-comfortable oral appliances that gently discourage thumb sucking, tongue thrusting, and mouth breathing.",
       },
     ],
-    image: "/assets/treatments/cosmetic-dentistry.png",
-    imageWidth: 900,
-    imageHeight: 612,
-    alt: "Crystal-clear orthodontic aligner and dental arch guide",
+    image: "/assets/treatments/kids-orthodontics.png",
+    imageWidth: 778,
+    imageHeight: 614,
+    alt: "Translucent pediatric orthodontic dental arch trainer",
     overview:
       "Evaluating jaw growth and tooth spacing early lets us guide erupting teeth smoothly, often reducing or simplifying braces later in adolescence.",
     whoItHelps: [
@@ -213,10 +213,10 @@ export const ALL_SERVICES: ServiceDetail[] = [
           "Calm, tailored behavioral and sedation support so anxious children and patients with special needs receive safe care.",
       },
     ],
-    image: "/assets/treatments/tooth-replacement.png",
-    imageWidth: 655,
-    imageHeight: 860,
-    alt: "Precision modern dental speciality care visual",
+    image: "/assets/treatments/kids-laser.png",
+    imageWidth: 880,
+    imageHeight: 560,
+    alt: "Modern soft-tissue pediatric dental laser handpiece",
     overview:
       "Some young patients need specialized clinical support beyond routine care. Using modern soft-tissue laser technology and calm sedation protocols, we deliver safe, stress-free care for infants, kids, and special needs patients.",
     whoItHelps: [
@@ -269,10 +269,10 @@ export const ALL_SERVICES: ServiceDetail[] = [
           "Natural tooth-colored composite fillings and conservative repairs that keep teeth strong and cavity-free.",
       },
     ],
-    image: "/assets/treatments/preventive-care.png",
-    imageWidth: 744,
-    imageHeight: 788,
-    alt: "Polished stainless steel dental mouth mirror and explorer probe",
+    image: "/assets/treatments/kids-preventive.png",
+    imageWidth: 829,
+    imageHeight: 691,
+    alt: "Child-sized pastel dental toothbrush and pediatric mouth mirror",
     overview:
       "Routine preventive visits and timely conservative fillings are the foundation of lifelong oral health. We help adults and seniors protect natural teeth, prevent gum disease, and avoid complex dental emergencies.",
     whoItHelps: [
@@ -323,10 +323,10 @@ export const ALL_SERVICES: ServiceDetail[] = [
           "Precision-crafted zirconia and porcelain-fused ceramic caps and bridges that restore full biting strength.",
       },
     ],
-    image: "/assets/treatments/restorative-care.png",
-    imageWidth: 737,
-    imageHeight: 758,
-    alt: "Healthy pearlescent white 3D molar tooth",
+    image: "/assets/treatments/kids-restorative.png",
+    imageWidth: 696,
+    imageHeight: 553,
+    alt: "Glossy baby molar tooth and smooth pediatric ceramic crown",
     overview:
       "Deep decay or cracked teeth no longer mean extraction or painful procedures. Our modern root canal techniques and lifelike zirconia crowns relieve discomfort comfortably and restore your tooth for years to come.",
     whoItHelps: [

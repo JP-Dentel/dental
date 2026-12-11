@@ -82,7 +82,7 @@ export default function ClinicGallery() {
             type="button"
             onClick={() => moveGallery("left")}
             aria-label="Previous clinic photos"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1C2947] text-xl text-white transition hover:bg-[#0c8696]"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1C2947] text-xl text-white transition hover:bg-[#648430]"
           >
             ‹
           </button>
@@ -91,7 +91,7 @@ export default function ClinicGallery() {
             type="button"
             onClick={() => moveGallery("right")}
             aria-label="Next clinic photos"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1C2947] text-xl text-white transition hover:bg-[#0c8696]"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1C2947] text-xl text-white transition hover:bg-[#648430]"
           >
             ›
           </button>
@@ -134,7 +134,7 @@ export default function ClinicGallery() {
                 </div>
 
                 <div className="p-4">
-                  <h3 className="text-base font-bold text-[#1C2947]">
+                  <h3 className="text-base font-bold text-[#111111]">
                     {photo.title}
                   </h3>
                 </div>

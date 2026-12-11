@@ -59,7 +59,7 @@ export default function PatientReviews() {
               <article
                 className={`flex h-full flex-col justify-between rounded-[24px] border bg-white p-7 shadow-[0_8px_24px_rgba(28,41,71,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_36px_rgba(28,41,71,0.1)] ${
                   index === current
-                    ? "border-[#0c8696] ring-2 ring-[#0c8696]/25"
+                    ? "border-[#648430] ring-2 ring-[#648430]/25"
                     : "border-[#1C2947]/10"
                 }`}
               >
@@ -78,10 +78,10 @@ export default function PatientReviews() {
                 </div>
 
                 <div className="mt-6 border-t border-[#1C2947]/8 pt-4">
-                  <h3 className="text-base font-extrabold text-[#1C2947]">
+                  <h3 className="text-base font-extrabold text-[#111111]">
                     {review.name}
                   </h3>
-                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#0c8696]">
+                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#648430]">
                     {review.role}
                   </p>
                 </div>
@@ -95,12 +95,12 @@ export default function PatientReviews() {
             type="button"
             onClick={previousReview}
             aria-label="Previous review"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1C2947]/20 bg-white text-lg font-bold text-[#1C2947] transition hover:border-[#0c8696] hover:bg-[#0c8696] hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1C2947]/20 bg-white text-lg font-bold text-[#111111] transition hover:border-[#648430] hover:bg-[#648430] hover:text-white"
           >
             ←
           </button>
 
-          <span className="text-sm font-bold text-[#1C2947]">
+          <span className="text-sm font-bold text-[#111111]">
             {current + 1} / {reviews.length}
           </span>
 
@@ -108,7 +108,7 @@ export default function PatientReviews() {
             type="button"
             onClick={nextReview}
             aria-label="Next review"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1C2947]/20 bg-white text-lg font-bold text-[#1C2947] transition hover:border-[#0c8696] hover:bg-[#0c8696] hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1C2947]/20 bg-white text-lg font-bold text-[#111111] transition hover:border-[#648430] hover:bg-[#648430] hover:text-white"
           >
             →
           </button>
