@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -13,28 +14,148 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "services", label: "Services", href: "#services", hasDropdown: true },
-  { id: "about", label: "About", href: "#about" },
-  { id: "why-us", label: "Why Us", href: "#why-us" },
-  { id: "doctor", label: "Doctor", href: "#doctors" },
-  { id: "gallery", label: "Gallery", href: "#gallery" },
-  { id: "blog", label: "Blog", href: "#blog" },
-  { id: "review", label: "Review", href: "#review" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "services", label: "Services", href: "/#services", hasDropdown: true },
+  { id: "about", label: "About", href: "/about" },
+  { id: "why-us", label: "Why Us", href: "/#why-us" },
+  { id: "doctor", label: "Doctor", href: "/#doctors" },
+  { id: "gallery", label: "Gallery", href: "/#gallery" },
+  { id: "blog", label: "Blog", href: "/#blog" },
+  { id: "review", label: "Review", href: "/#review" },
+  { id: "contact", label: "Contact", href: "/#contact-us" },
 ];
 
 const SERVICE_LINKS = [
-  { label: "Pediatric Dentistry", href: "#services" },
-  { label: "Family & Preventive Care", href: "#services" },
-  { label: "Root Canal & Restorative", href: "#services" },
-  { label: "Braces & Aligners", href: "#services" },
-  { label: "Dental Implants", href: "#services" },
+  {
+    label: "Pediatric Preventive Care",
+    href: "/services/pediatric-preventive-care",
+  },
+  {
+    label: "Laser & Speciality Kids Care",
+    href: "/services/laser-speciality-care",
+  },
+  {
+    label: "General & Preventive Care",
+    href: "/services/general-preventive-care",
+  },
+  {
+    label: "Root Canal & Restorative Care",
+    href: "/services/restorative-root-canal-care",
+  },
+  {
+    label: "Orthodontics & Smile Design",
+    href: "/services/orthodontics-smile-design",
+  },
+  {
+    label: "Implants & Tooth Replacement",
+    href: "/services/implants-tooth-replacement",
+  },
 ];
+
+const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com",
+  youtube: "https://www.youtube.com",
+  facebook: "https://www.facebook.com",
+  whatsapp: "https://www.whatsapp.com",
+};
+
+function SocialIcons() {
+  return (
+    <div className="jp-social-group" aria-label="Social Media">
+      <a
+        href={SOCIAL_LINKS.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link"
+        aria-label="Instagram"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle
+            cx="17.5"
+            cy="6.5"
+            r="1"
+            fill="currentColor"
+            stroke="none"
+          />
+        </svg>
+      </a>
+
+      <a
+        href={SOCIAL_LINKS.youtube}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link"
+        aria-label="YouTube"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2" y="5" width="20" height="14" rx="4" />
+          <polygon
+            points="10,9 16,12 10,15"
+            fill="currentColor"
+            stroke="none"
+          />
+        </svg>
+      </a>
+
+      <a
+        href={SOCIAL_LINKS.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link"
+        aria-label="Facebook"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+      </a>
+
+      {/* WhatsApp Icon */}
+      <a
+        href={SOCIAL_LINKS.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jp-social-link jp-whatsapp-link"
+        aria-label="WhatsApp"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.4-4.9a8.4 8.4 0 1 1 16.1-3.9Z" />
+          <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.4.8 1 1.5 1.8 2 .2.1.4.2.6 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .3-.2 1.1-.7 1.4-.5.4-1.1.5-1.7.3-1-.3-2.2-.9-3.3-1.9-1-.9-1.7-2-2-3-.2-.7-.1-1.4.3-2Z" />
+        </svg>
+      </a>
+    </div>
+  );
+}
 
 export default function Header() {
   const [activeId, setActiveId] = useState<string>("services");
   const [servicesOpen, setServicesOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,12 +167,17 @@ export default function Header() {
         setServicesOpen(false);
       }
     }
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   const handleNavClick = (item: NavItem) => {
     setActiveId(item.id);
+
     if (item.hasDropdown) {
       setServicesOpen((prev) => !prev);
     } else {
@@ -65,7 +191,7 @@ export default function Header() {
       <div className="jp-header-bar">
         {/* Left Curved Dark Navy Brand Panel */}
         <Link
-          href="#home"
+          href="/"
           className="jp-brand-panel"
           onClick={() => setActiveId("")}
           aria-label="JP Dental Care Home"
@@ -77,18 +203,25 @@ export default function Header() {
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="jpBrandBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient
+                id="jpBrandBg"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#16213a" />
                 <stop offset="62%" stopColor="#1C2947" />
                 <stop offset="100%" stopColor="#24355b" />
               </linearGradient>
             </defs>
-            {/* Main dark navy sweeping S-curve panel (single clean layer) */}
+
             <path
               d="M 0 0 L 260 0 C 316 0, 294 90, 354 90 L 0 90 Z"
               fill="url(#jpBrandBg)"
             />
           </svg>
+
           <div className="jp-logos-dock">
             <div className="jp-logo-slot">
               <Image
@@ -104,10 +237,11 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Center Navigation (Text-Only Menu List) */}
+        {/* Center Navigation */}
         <nav className="jp-nav" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
+
             if (item.hasDropdown) {
               return (
                 <div
@@ -124,6 +258,7 @@ export default function Header() {
                   >
                     <span className="jp-nav-label">
                       {item.label}
+
                       <svg
                         className={`jp-chevron ${servicesOpen ? "is-open" : ""}`}
                         viewBox="0 0 12 12"
@@ -150,6 +285,7 @@ export default function Header() {
                           onClick={() => {
                             setActiveId("services");
                             setServicesOpen(false);
+                            setMobileMenuOpen(false);
                           }}
                         >
                           {srv.label}
@@ -174,97 +310,18 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Social Icons (Outside Right Panel, on Light Navbar) */}
-        <div className="jp-social-group jp-header-socials" aria-label="Social Media">
-          <a
-            href="https://www.instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jp-social-link"
-            aria-label="Instagram"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.9}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-              <circle cx="12" cy="12" r="4.2" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-          <a
-            href="https://www.youtube.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jp-social-link"
-            aria-label="YouTube"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.9}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2" y="5" width="20" height="14" rx="4" />
-              <polygon
-                points="10,9 16,12 10,15"
-                fill="currentColor"
-                stroke="none"
-              />
-            </svg>
-          </a>
-          <a
-            href="https://www.facebook.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jp-social-link"
-            aria-label="Facebook"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-            </svg>
-          </a>
+        {/* Desktop Social Icons */}
+        <div className="jp-header-socials">
+          <SocialIcons />
         </div>
 
-        {/* Right Curved Dark Navy Appointment CTA Panel (Mirrored Curve Going Up) */}
+        {/* Right Appointment Panel */}
         <div className="jp-right-section">
-          <svg
-            className="jp-right-curve-svg"
-            viewBox="0 0 360 90"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="jpRightBg" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#16213a" />
-                <stop offset="62%" stopColor="#1C2947" />
-                <stop offset="100%" stopColor="#24355b" />
-              </linearGradient>
-            </defs>
-            {/* Main dark navy sweeping S-curve panel curving up-right (single clean layer) */}
-            <path
-              d="M 100 0 L 360 0 L 360 90 L 6 90 C 66 90, 44 0, 100 0 Z"
-              fill="url(#jpRightBg)"
-            />
-          </svg>
-
-          <Link
-            href="#appointment"
-            className="jp-cta-btn"
-            onClick={() => setActiveId("contact")}
-          >
+            <Link
+              href="/#contact-us"
+              className="jp-cta-btn"
+              onClick={() => setActiveId("contact")}
+            >
             <svg
               className="jp-cta-icon"
               viewBox="0 0 24 24"
@@ -314,6 +371,7 @@ export default function Header() {
           <nav className="jp-mobile-nav" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
+
               return (
                 <Link
                   key={item.id}
@@ -322,6 +380,7 @@ export default function Header() {
                   onClick={() => {
                     setActiveId(item.id);
                     setMobileMenuOpen(false);
+                    setServicesOpen(false);
                   }}
                 >
                   <span>{item.label}</span>
@@ -329,67 +388,12 @@ export default function Header() {
               );
             })}
           </nav>
+
           <div className="jp-mobile-actions">
-            <div className="jp-social-group" aria-label="Social Media">
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="jp-social-link"
-                aria-label="Instagram"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-                  <circle cx="12" cy="12" r="4.2" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              <a
-                href="https://www.youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="jp-social-link"
-                aria-label="YouTube"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="5" width="20" height="14" rx="4" />
-                  <polygon
-                    points="10,9 16,12 10,15"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-              </a>
-              <a
-                href="https://www.facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="jp-social-link"
-                aria-label="Facebook"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-                </svg>
-              </a>
-            </div>
+            <SocialIcons />
+
             <Link
-              href="#appointment"
+              href="/#contact-us"
               className="jp-cta-btn jp-mobile-cta"
               onClick={() => setMobileMenuOpen(false)}
             >

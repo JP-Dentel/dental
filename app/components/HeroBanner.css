@@ -85,11 +85,11 @@
 }
 
 .jp-hero-title {
-  margin-top: 14px;
-  font-size: clamp(26px, 3vw, 42px);
+  margin-top: 0;
+  font-size: clamp(28px, 3.2vw, 44px);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: #1C2947;
 }
 
@@ -270,7 +270,7 @@
   }
 
   .jp-hero-title {
-    margin-top: 10px;
+    margin-top: 0;
     font-size: 24px;
   }
 

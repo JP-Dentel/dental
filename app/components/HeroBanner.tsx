@@ -10,7 +10,6 @@ interface BannerSlide {
   id: string;
   image: string;
   alt: string;
-  eyebrow: string;
   title: string;
   description: string;
   primaryLabel: string;
@@ -25,12 +24,11 @@ const SLIDES: BannerSlide[] = [
     id: "clinic",
     image: "/assets/banner-1.jpg",
     alt: "JP Dental Care welcoming reception and waiting lounge",
-    eyebrow: "Caring for Smiles Across Generations",
     title: "Welcome to JP Dental Care",
     description:
       "Warm hospitality paired with modern dental technology — designed for comfort, trust, and lifelong oral health.",
     primaryLabel: "Book Appointment",
-    primaryHref: "#appointment",
+    primaryHref: "#contact-us",
     secondaryLabel: "Meet Our Doctors",
     secondaryHref: "#doctors",
   },
@@ -38,12 +36,11 @@ const SLIDES: BannerSlide[] = [
     id: "care",
     image: "/assets/banner-2.jpg",
     alt: "JP Dental Care dentist in modern clinical treatment room",
-    eyebrow: "Family & Pediatric Dentistry",
     title: "Gentle Care for Every Bright Smile",
     description:
       "Comprehensive, painless dental treatments for children, parents, and seniors in a calm, hygienic clinical suite.",
     primaryLabel: "Book Appointment",
-    primaryHref: "#appointment",
+    primaryHref: "#contact-us",
     secondaryLabel: "Explore Services",
     secondaryHref: "#services",
   },
@@ -119,10 +116,6 @@ export default function HeroBanner() {
             className="jp-hero-content"
             key={activeSlide.id}
           >
-            <span className="jp-hero-eyebrow">
-              {activeSlide.eyebrow}
-            </span>
-
             <h1 className="jp-hero-title">
               {activeSlide.title}
             </h1>

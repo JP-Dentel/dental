@@ -1,7 +1,7 @@
 .jp-treatments-section {
   width: 100%;
   background: #ffffff;
-  padding: 68px 24px 84px;
+  padding: 64px 24px 76px;
 }
 
 .jp-treatments-container {
@@ -11,7 +11,7 @@
 
 .jp-treatments-header {
   text-align: center;
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto;
 }
 
@@ -19,13 +19,13 @@
   display: inline-block;
   font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6c5ce7;
+  color: #0c8696;
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jp-treatments-title {
@@ -37,33 +37,104 @@
   color: #1C2947;
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.07s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.07s;
 }
 
 .jp-treatments-subtitle {
   margin-top: 12px;
   font-size: 15.5px;
-  line-height: 1.6;
-  color: #52647a;
+  line-height: 1.65;
+  color: #4f647a;
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+/* Segmented Tab Switcher */
+.jp-treatments-tabs {
+  margin: 28px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 9999px;
+  background: #f1f6f9;
+  border: 1px solid rgba(28, 41, 71, 0.1);
+  box-shadow: inset 0 1px 2px rgba(28, 41, 71, 0.05);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.jp-treatments-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #3a4e67;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.jp-treatments-tab:hover:not(.is-active) {
+  color: #1C2947;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.jp-treatments-tab.is-active {
+  background: #1C2947;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(28, 41, 71, 0.22);
+}
+
+.jp-tab-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(12, 134, 150, 0.12);
+  color: #0c8696;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.jp-treatments-tab.is-active .jp-tab-count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #9be8ef;
 }
 
 .jp-treatments-section.is-visible .jp-treatments-eyebrow,
 .jp-treatments-section.is-visible .jp-treatments-title,
-.jp-treatments-section.is-visible .jp-treatments-subtitle {
+.jp-treatments-section.is-visible .jp-treatments-subtitle,
+.jp-treatments-section.is-visible .jp-treatments-tabs {
   opacity: 1;
   transform: translateY(0);
 }
 
 .jp-treatments-grid {
-  margin-top: 42px;
+  margin-top: 38px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+}
+
+@keyframes jpCardSwapIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .jp-treatment-card {
@@ -71,29 +142,35 @@
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  min-height: 238px;
-  padding: 30px 28px;
+  min-height: 248px;
+  padding: 28px 28px;
   border-radius: 24px;
   overflow: hidden;
   text-decoration: none;
   box-shadow: 0 6px 22px rgba(28, 41, 71, 0.05);
   opacity: 0;
-  transform: translateY(28px) scale(0.975);
+  transform: translateY(24px) scale(0.98);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(0.18s + var(--card-index, 0) * 110ms),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(0.18s + var(--card-index, 0) * 110ms),
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.16s + var(--card-index, 0) * 95ms),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.16s + var(--card-index, 0) * 95ms),
     box-shadow 0.28s ease;
 }
 
 .jp-treatments-section.is-visible .jp-treatment-card {
   opacity: 1;
   transform: translateY(0) scale(1);
+  animation: jpCardSwapIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--card-index, 0) * 70ms) backwards;
 }
 
 .jp-treatments-section.is-visible .jp-treatment-card:hover {
   transform: translateY(-6px) scale(1.008);
   box-shadow: 0 18px 36px rgba(28, 41, 71, 0.13);
   transition-delay: 0s;
+}
+
+.jp-treatment-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(12, 134, 150, 0.45);
 }
 
 /* Soft glossy sheen sweep across the card on hover */
@@ -115,11 +192,6 @@
 
 .jp-treatment-card:hover::after {
   transform: translateX(120%);
-}
-
-.jp-treatment-card:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 159, 179, 0.45);
 }
 
 /* Exact Pastel Gradients Harmonized with Each Studio Asset */
@@ -145,24 +217,46 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
-  max-width: 55%;
+  gap: 18px;
+  max-width: 58%;
 }
 
 .jp-treatment-card-title {
-  font-size: clamp(21px, 1.85vw, 25px);
+  font-size: clamp(20px, 1.8vw, 24px);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.22;
   letter-spacing: -0.02em;
-  color: #11243e;
+  color: #1C2947;
 }
 
-.jp-treatment-card-desc {
-  margin-top: 10px;
+/* Bulleted Specialities List inside each card */
+.jp-treatment-list {
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jp-treatment-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
   font-size: 14.5px;
-  line-height: 1.55;
-  color: #3a4e67;
-  max-width: 260px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #2f435c;
+}
+
+.jp-treatment-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #1C2947;
+  flex-shrink: 0;
+  opacity: 0.72;
 }
 
 .jp-treatment-arrow {
@@ -210,7 +304,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  width: 50%;
+  width: 48%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -222,7 +316,7 @@
 
 .jp-treatment-img {
   width: auto;
-  height: 88%;
+  height: 86%;
   max-width: 96%;
   object-fit: contain;
   display: block;
@@ -235,13 +329,13 @@
 
 /* Per-Card Subject Framing */
 .jp-treatment-media--preventive {
-  width: 52%;
+  width: 50%;
   right: 0;
   align-items: flex-end;
 }
 
 .jp-treatment-media--preventive .jp-treatment-img {
-  height: 108%;
+  height: 106%;
   transform: translateY(10px);
 }
 
@@ -250,23 +344,23 @@
 }
 
 .jp-treatment-media--restorative {
-  width: 48%;
-  right: 8px;
-}
-
-.jp-treatment-media--restorative .jp-treatment-img {
-  height: 86%;
-}
-
-.jp-treatment-media--cosmetic {
-  width: 52%;
+  width: 46%;
   right: 6px;
 }
 
+.jp-treatment-media--restorative .jp-treatment-img {
+  height: 84%;
+}
+
+.jp-treatment-media--cosmetic {
+  width: 50%;
+  right: 4px;
+}
+
 .jp-treatment-media--cosmetic .jp-treatment-img {
-  width: 94%;
+  width: 92%;
   height: auto;
-  max-height: 84%;
+  max-height: 82%;
   transform: translateY(10px);
 }
 
@@ -275,59 +369,80 @@
 }
 
 .jp-treatment-media--replacement {
-  width: 46%;
-  right: 12px;
+  width: 44%;
+  right: 10px;
 }
 
 .jp-treatment-media--replacement .jp-treatment-img {
-  height: 92%;
+  height: 90%;
 }
 
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .jp-treatments-section {
-    padding: 56px 20px 68px;
+    padding: 52px 20px 64px;
   }
 
   .jp-treatments-grid {
     grid-template-columns: 1fr;
     gap: 18px;
-    margin-top: 32px;
+    margin-top: 30px;
   }
 
   .jp-treatment-card {
-    min-height: 220px;
+    min-height: 224px;
   }
 }
 
 @media (max-width: 560px) {
   .jp-treatments-section {
-    padding: 44px 16px 56px;
+    padding: 44px 16px 52px;
   }
 
   .jp-treatments-subtitle {
     font-size: 14px;
   }
 
+  .jp-treatments-tabs {
+    width: 100%;
+    justify-content: center;
+    padding: 5px;
+  }
+
+  .jp-treatments-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
+  .jp-tab-count {
+    display: none;
+  }
+
   .jp-treatment-card {
-    min-height: 196px;
+    min-height: 204px;
     padding: 22px 20px;
     border-radius: 20px;
   }
 
   .jp-treatment-body {
-    max-width: 58%;
+    max-width: 60%;
     gap: 14px;
   }
 
   .jp-treatment-card-title {
-    font-size: 19px;
+    font-size: 18.5px;
   }
 
-  .jp-treatment-card-desc {
-    margin-top: 6px;
+  .jp-treatment-list {
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  .jp-treatment-list-item {
     font-size: 13px;
-    line-height: 1.48;
   }
 
   .jp-treatment-arrow {
@@ -341,11 +456,11 @@
   }
 
   .jp-treatment-media {
-    width: 46%;
+    width: 44%;
   }
 
   .jp-treatment-media--preventive .jp-treatment-img {
-    height: 96%;
+    height: 94%;
   }
 }
 
@@ -353,10 +468,12 @@
   .jp-treatments-eyebrow,
   .jp-treatments-title,
   .jp-treatments-subtitle,
+  .jp-treatments-tabs,
   .jp-treatment-card {
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
   }
 
   .jp-treatment-media {
