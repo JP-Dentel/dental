@@ -1,0 +1,547 @@
+/* ==========================================
+   JP DENTAL CARE
+   KIDS & PEDIATRIC DENTISTRY
+   JP NAVY + JP GREEN ONLY (4x2 U-SHAPE)
+========================================== */
+
+:root {
+  --jp-navy: #17365D;
+  --jp-navy-dark: #102642;
+  --jp-green: #2E8B57;
+  --jp-green-dark: #236d43;
+  --jp-green-light: #eaf6ef;
+  --jp-surface: #f8fafc;
+  --jp-text: #526071;
+  --jp-white: #ffffff;
+}
+
+.kids-services-page {
+  width: 100%;
+  overflow: hidden;
+  background: var(--jp-surface);
+  color: var(--jp-navy);
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.kids-services-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  min-height: 500px;
+  padding: 75px 8%;
+  background:
+    radial-gradient(circle at 8% 15%,
+      rgba(46, 139, 87, 0.14),
+      transparent 34%),
+    linear-gradient(120deg, var(--jp-surface), var(--jp-green-light));
+}
+
+.kids-hero-left {
+  max-width: 600px;
+}
+
+.kids-eyebrow {
+  display: inline-flex;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: var(--jp-green-light);
+  color: var(--jp-green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.kids-services-hero h1 {
+  margin: 22px 0 18px;
+  color: var(--jp-navy);
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.kids-services-hero h1 span {
+  display: block;
+  color: var(--jp-green);
+}
+
+.kids-hero-desc {
+  max-width: 520px;
+  margin-bottom: 28px;
+  color: var(--jp-text);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.kids-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.kids-hero-btn,
+.kids-bottom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 25px;
+  border-radius: 35px;
+  background: var(--jp-green);
+  color: var(--jp-white);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(46, 139, 87, 0.25);
+  transition: 0.3s ease;
+}
+
+.kids-hero-btn:hover,
+.kids-bottom-btn:hover {
+  transform: translateY(-3px);
+  background: var(--jp-navy);
+  box-shadow: 0 12px 25px rgba(23, 54, 93, 0.22);
+}
+
+.kids-switch-link,
+.kids-bottom-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 35px;
+  border: 2px solid var(--jp-navy);
+  background: var(--jp-white);
+  color: var(--jp-navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.kids-switch-link:hover,
+.kids-bottom-secondary:hover {
+  background: var(--jp-green-light);
+  border-color: var(--jp-green);
+  transform: translateY(-2px);
+}
+
+.kids-hero-right {
+  position: relative;
+  height: 360px;
+}
+
+.kids-hero-right::before {
+  position: absolute;
+  content: "";
+  inset: -15px 15px 15px -15px;
+  border: 3px solid var(--jp-green);
+  border-radius: 48% 52% 42% 58%;
+}
+
+.kids-hero-right img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 48% 52% 42% 58%;
+  box-shadow: 0 22px 50px rgba(23, 54, 93, 0.16);
+}
+
+/* ==========================================
+   BREADCRUMB
+========================================== */
+
+.kids-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 8%;
+  background: var(--jp-white);
+  color: var(--jp-text);
+  font-size: 13px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.kids-breadcrumb-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kids-breadcrumb a {
+  color: var(--jp-green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.kids-breadcrumb a:hover {
+  color: var(--jp-navy);
+}
+
+.kids-adult-badge {
+  color: var(--jp-navy) !important;
+  background: var(--jp-green-light);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700 !important;
+}
+
+/* ==========================================
+   SERVICES SECTION
+========================================== */
+
+.kids-services-content {
+  position: relative;
+  padding: 85px 4% 100px;
+  background:
+    radial-gradient(circle at 5% 30%,
+      rgba(23, 54, 93, 0.08),
+      transparent 30%),
+    radial-gradient(circle at 95% 75%,
+      rgba(46, 139, 87, 0.10),
+      transparent 30%),
+    var(--jp-surface);
+}
+
+.kids-section-heading {
+  max-width: 720px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.kids-section-heading>p {
+  color: var(--jp-green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.kids-section-heading h2 {
+  margin: 14px 0 12px;
+  color: var(--jp-navy);
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.kids-section-heading>span {
+  display: block;
+  color: var(--jp-text);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.kids-heading-line {
+  width: 75px;
+  height: 5px;
+  margin: 22px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg,
+      var(--jp-navy),
+      var(--jp-green));
+}
+
+/* ==========================================
+   4x2 U-SHAPE SERVICES GRID (1-4 & 5-8)
+========================================== */
+
+.kids-u-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  column-gap: 24px;
+  row-gap: 72px;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.kids-u-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 415px;
+  padding: 0 14px 172px;
+  color: var(--jp-navy);
+  text-align: center;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 0.35s ease;
+}
+
+/* U BORDER (ODD: JP NAVY, EVEN: JP GREEN) */
+
+.kids-u-border {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  left: 4px;
+  background: var(--jp-white);
+  border-right: 5px solid var(--jp-navy);
+  border-bottom: 5px solid var(--jp-navy);
+  border-left: 5px solid var(--jp-navy);
+  border-radius: 0 0 85px 85px;
+  transition:
+    border-color 0.35s ease,
+    filter 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.kids-u-item:nth-child(even) .kids-u-border {
+  border-right-color: var(--jp-green);
+  border-bottom-color: var(--jp-green);
+  border-left-color: var(--jp-green);
+}
+
+/* SERVICE CONTENT */
+
+.kids-u-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 26px 8px 0;
+}
+
+.kids-u-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border: 2px solid var(--jp-navy);
+  border-radius: 50%;
+  background: var(--jp-white);
+  color: var(--jp-navy);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(23, 54, 93, 0.12);
+}
+
+.kids-u-item:nth-child(even) .kids-u-number {
+  border-color: var(--jp-green);
+  color: var(--jp-green-dark);
+  box-shadow: 0 5px 15px rgba(46, 139, 87, 0.14);
+}
+
+.kids-u-content h3 {
+  max-width: 230px;
+  min-height: 52px;
+  margin: 0 0 10px;
+  color: var(--jp-navy);
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.kids-u-content p {
+  max-width: 240px;
+  min-height: 92px;
+  margin: 0;
+  color: var(--jp-text);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.kids-u-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: var(--jp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.kids-u-item:nth-child(even) .kids-u-link {
+  color: var(--jp-green-dark);
+}
+
+/* ==========================================
+   CIRCULAR PHOTO INSIDE U BORDER
+========================================== */
+
+.kids-u-photo {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  left: 50%;
+  width: 146px;
+  height: 146px;
+  padding: 9px;
+  border: 4px solid var(--jp-white);
+  border-radius: 50%;
+  background: var(--jp-navy);
+  box-shadow:
+    0 0 0 5px rgba(23, 54, 93, 0.22),
+    0 12px 28px rgba(23, 54, 93, 0.20);
+  transform: translateX(-50%);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.kids-u-item:nth-child(even) .kids-u-photo {
+  background: var(--jp-green);
+  box-shadow:
+    0 0 0 5px rgba(46, 139, 87, 0.24),
+    0 12px 28px rgba(46, 139, 87, 0.20);
+}
+
+.kids-u-photo-ring {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  border: 3px solid var(--jp-green);
+  border-radius: 50%;
+  background: var(--jp-white);
+}
+
+.kids-u-item:nth-child(even) .kids-u-photo-ring {
+  border-color: var(--jp-navy);
+}
+
+.kids-u-photo-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid var(--jp-white);
+  border-radius: 50%;
+  background: var(--jp-green-light);
+}
+
+.kids-u-photo-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* HOVER */
+
+.kids-u-item:hover {
+  transform: translateY(-8px);
+}
+
+.kids-u-item:hover .kids-u-border {
+  background: var(--jp-white);
+  filter: drop-shadow(0 10px 14px rgba(23, 54, 93, 0.12));
+}
+
+.kids-u-item:hover .kids-u-photo {
+  transform: translateX(-50%) scale(1.06);
+  box-shadow:
+    0 0 0 7px rgba(23, 54, 93, 0.28),
+    0 18px 35px rgba(23, 54, 93, 0.25);
+}
+
+.kids-u-item:nth-child(even):hover .kids-u-photo {
+  box-shadow:
+    0 0 0 7px rgba(46, 139, 87, 0.30),
+    0 18px 35px rgba(46, 139, 87, 0.25);
+}
+
+.kids-u-item:hover .kids-u-photo-inner img {
+  transform: scale(1.1);
+}
+
+.kids-u-item:hover .kids-u-link {
+  gap: 12px;
+}
+
+/* ==========================================
+   BOTTOM SECTION
+========================================== */
+
+.kids-services-bottom {
+  padding: 80px 8%;
+  text-align: center;
+  background: linear-gradient(120deg, var(--jp-navy), var(--jp-navy-dark));
+  color: var(--jp-white);
+}
+
+.kids-services-bottom>p {
+  color: var(--jp-green-light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.kids-services-bottom h2 {
+  margin: 14px auto;
+  max-width: 680px;
+  color: var(--jp-white);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.kids-services-bottom>span {
+  display: block;
+  max-width: 580px;
+  margin: 0 auto 28px;
+  color: var(--jp-surface);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.kids-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+  .kids-u-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 800px;
+    column-gap: 35px;
+    row-gap: 75px;
+  }
+
+  .kids-services-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .kids-u-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 48px;
+  }
+
+  .kids-u-item {
+    min-height: 365px;
+    padding: 0 5px 135px;
+  }
+
+  .kids-u-photo {
+    bottom: 17px;
+    width: 112px;
+    height: 112px;
+  }
+}

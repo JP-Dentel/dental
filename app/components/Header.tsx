@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -24,12 +25,46 @@ const NAV_ITEMS: NavItem[] = [
   { id: "contact", label: "Contact", href: "/#contact-us" },
 ];
 
-const KIDS_SUB_ITEMS = ALL_SERVICES.filter((s) => s.category === "kids").flatMap(
-  (s) => s.specialities
-);
-const ADULT_SUB_ITEMS = ALL_SERVICES.filter((s) => s.category === "adult").flatMap(
-  (s) => s.specialities
-);
+const KIDS_SUB_ITEMS = ALL_SERVICES.filter(
+  (s) => s.category === "kids"
+).flatMap((s) => s.specialities);
+
+const ADULT_SUB_ITEMS = ALL_SERVICES.filter(
+  (s) => s.category === "adult"
+).flatMap((s) => s.specialities);
+
+// Individual service page routes
+const SERVICE_SLUGS: Record<string, string> = {
+  // Kids services
+  "Pediatric Check-ups & Fluoride Care": "pediatric-checkups-fluoride-care",
+  "Pit & Fissure Sealants": "pit-and-fissure-sealants",
+  "Pediatric Fillings & Crowns": "pediatric-fillings-and-crowns",
+  "Baby Tooth Pulp Therapy (Pulpectomy)": "baby-tooth-pulp-therapy",
+  "Space Maintainers & Growth Guidance": "space-maintainers-growth-guidance",
+  "Habit-Breaking Appliances": "habit-breaking-appliances",
+  "Laser Tongue-Tie & Lip-Tie Release": "laser-tongue-lip-tie-release",
+  "Sedation & Special Needs Dentistry": "sedation-special-needs-dentistry",
+
+  // Adult services
+  "General & Preventive Dentistry": "general-and-preventive-dentistry",
+  "Restorative Dentistry": "restorative-dentistry",
+  "Root Canal Treatment": "root-canal-treatment",
+  "Crowns & Bridges": "crowns-and-bridges",
+  "Orthodontics & Aligners": "orthodontics-and-aligners",
+  "Smile Makeover & Cosmetic Dentistry":
+    "smile-makeover-and-cosmetic-dentistry",
+  "Dental Implants": "dental-implants",
+  "Dentures & Removable Prosthodontics":
+    "dentures-and-removable-prosthodontics",
+};
+
+const getServiceHref = (category: "kids" | "adult", name: string) => {
+  const slug = SERVICE_SLUGS[name];
+
+  return slug
+    ? `/services/${category}/${slug}`
+    : `/services/${category}`;
+};
 
 const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com",
@@ -141,6 +176,7 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -150,8 +186,11 @@ export default function Header() {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
+
     onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -189,6 +228,13 @@ export default function Header() {
       setServicesOpen(false);
       setMobileMenuOpen(false);
     }
+  };
+
+  const closeServicesMenu = () => {
+    setActiveId("services");
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
+    setMobileMenuOpen(false);
   };
 
   return (
@@ -291,15 +337,10 @@ export default function Header() {
                         {/* Kids & Pediatric Category */}
                         <div className="jp-mega-col">
                           <Link
-                            href={`/services?service=${encodeURIComponent(
-                              "Kids & Pediatric Dentistry"
-                            )}`}
+                            href="/services/kids"
                             className="jp-mega-col-head"
                             role="menuitem"
-                            onClick={() => {
-                              setActiveId("services");
-                              setServicesOpen(false);
-                            }}
+                            onClick={closeServicesMenu}
                           >
                             <span className="jp-mega-col-title">
                               Kids &amp; Pediatric Dentistry
@@ -310,13 +351,10 @@ export default function Header() {
                             {KIDS_SUB_ITEMS.map((sub) => (
                               <li key={sub.name}>
                                 <Link
-                                  href={`/services?service=${encodeURIComponent(sub.name)}`}
+                                  href={getServiceHref("kids", sub.name)}
                                   className="jp-mega-link"
                                   role="menuitem"
-                                  onClick={() => {
-                                    setActiveId("services");
-                                    setServicesOpen(false);
-                                  }}
+                                  onClick={closeServicesMenu}
                                 >
                                   <span className="jp-mega-dot" aria-hidden="true" />
                                   <span>{sub.name}</span>
@@ -329,15 +367,10 @@ export default function Header() {
                         {/* Adult & Family Category */}
                         <div className="jp-mega-col">
                           <Link
-                            href={`/services?service=${encodeURIComponent(
-                              "Adult & Family Dentistry"
-                            )}`}
+                            href="/services/adult"
                             className="jp-mega-col-head"
                             role="menuitem"
-                            onClick={() => {
-                              setActiveId("services");
-                              setServicesOpen(false);
-                            }}
+                            onClick={closeServicesMenu}
                           >
                             <span className="jp-mega-col-title">
                               Adult &amp; Family Dentistry
@@ -348,13 +381,10 @@ export default function Header() {
                             {ADULT_SUB_ITEMS.map((sub) => (
                               <li key={sub.name}>
                                 <Link
-                                  href={`/services?service=${encodeURIComponent(sub.name)}`}
+                                  href={getServiceHref("adult", sub.name)}
                                   className="jp-mega-link"
                                   role="menuitem"
-                                  onClick={() => {
-                                    setActiveId("services");
-                                    setServicesOpen(false);
-                                  }}
+                                  onClick={closeServicesMenu}
                                 >
                                   <span className="jp-mega-dot" aria-hidden="true" />
                                   <span>{sub.name}</span>
@@ -383,7 +413,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right Utility Zone: Compact Social Icons + Highlighted Book Appointment CTA */}
+        {/* Right Utility Zone */}
         <div className="jp-right-section">
           <div className="jp-header-socials">
             <SocialIcons />
@@ -457,7 +487,7 @@ export default function Header() {
                 href="/"
                 className="jp-drawer-brand"
                 onClick={() => {
-                  setActiveId("services");
+                  setActiveId("");
                   setMobileMenuOpen(false);
                 }}
               >
@@ -527,21 +557,21 @@ export default function Header() {
                         {mobileServicesOpen && (
                           <div className="jp-drawer-submenu">
                             <div className="jp-drawer-subcat">
-                              <span className="jp-drawer-subcat-title">
+                              <Link
+                                href="/services/kids"
+                                className="jp-drawer-subcat-title"
+                                onClick={closeServicesMenu}
+                              >
                                 Kids &amp; Pediatric Dentistry
-                              </span>
+                              </Link>
+
                               <ul className="jp-drawer-sublist">
                                 {KIDS_SUB_ITEMS.map((sub) => (
                                   <li key={sub.name}>
                                     <Link
-                                      href={`/services?service=${encodeURIComponent(
-                                        sub.name
-                                      )}`}
+                                      href={getServiceHref("kids", sub.name)}
                                       className="jp-drawer-sublink"
-                                      onClick={() => {
-                                        setActiveId("services");
-                                        setMobileMenuOpen(false);
-                                      }}
+                                      onClick={closeServicesMenu}
                                     >
                                       {sub.name}
                                     </Link>
@@ -551,21 +581,21 @@ export default function Header() {
                             </div>
 
                             <div className="jp-drawer-subcat">
-                              <span className="jp-drawer-subcat-title">
+                              <Link
+                                href="/services/adult"
+                                className="jp-drawer-subcat-title"
+                                onClick={closeServicesMenu}
+                              >
                                 Adult &amp; Family Dentistry
-                              </span>
+                              </Link>
+
                               <ul className="jp-drawer-sublist">
                                 {ADULT_SUB_ITEMS.map((sub) => (
                                   <li key={sub.name}>
                                     <Link
-                                      href={`/services?service=${encodeURIComponent(
-                                        sub.name
-                                      )}`}
+                                      href={getServiceHref("adult", sub.name)}
                                       className="jp-drawer-sublink"
-                                      onClick={() => {
-                                        setActiveId("services");
-                                        setMobileMenuOpen(false);
-                                      }}
+                                      onClick={closeServicesMenu}
                                     >
                                       {sub.name}
                                     </Link>
