@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { openAppointmentModal } from "./AppointmentModal";
 
 export default function BookNowPopup() {
   const [isVisible, setIsVisible] = useState(false);
@@ -20,10 +21,7 @@ export default function BookNowPopup() {
 
   const handleBookNow = () => {
     setIsVisible(false);
-
-    document.getElementById("contact-us")?.scrollIntoView({
-      behavior: "smooth",
-    });
+    openAppointmentModal();
   };
 
   if (!isVisible) return null;

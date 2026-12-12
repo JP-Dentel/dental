@@ -14,12 +14,13 @@ export const CLINIC_INFO = {
     "https://www.google.com/maps/search/?api=1&query=11.110743589059243,78.00452567504671",
   timings: "Mon – Sat: 9:30 AM – 8:30 PM",
   emergencyNote: "Same-day emergency toothache & dental trauma priority slots",
-  // Replace with your live clinic phone & WhatsApp numbers when ready
-  phoneDisplay: "Call Clinic Desk",
-  phoneHref: "/#contact-us",
-  whatsappHref: "/#contact-us",
+  // Clinic phone & WhatsApp numbers
+  phoneDisplay: "+91 63813 67380",
+  phoneHref: "tel:+916381367380",
+  whatsappNumber: "916381367380",
+  whatsappHref: "https://wa.me/916381367380",
   doctor: {
-    name: "Chief Dental Surgeon",
+    name: "Dr. Parthipan",
     qualification: "BDS · Family & Pediatric Dentistry",
     councilBadge: "Dental Council Registered",
     experienceBadge: "Family & Pediatric Specialist",

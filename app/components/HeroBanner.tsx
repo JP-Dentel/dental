@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CLINIC_INFO } from "../data/clinic";
+import { openAppointmentModal } from "./AppointmentModal";
 import "./HeroBanner.css";
 
 interface BannerSlide {
@@ -93,12 +94,21 @@ export default function HeroBanner() {
 
             {/* Primary & WhatsApp CTAs */}
             <div className="jp-hero-actions">
-              <Link href="/#contact-us" className="jp-hero-btn-primary">
+              <button
+                type="button"
+                onClick={() => openAppointmentModal()}
+                className="jp-hero-btn-primary"
+              >
                 <span>Book Appointment</span>
-              </Link>
+              </button>
 
-              <Link href={CLINIC_INFO.whatsappHref} className="jp-hero-btn-secondary">
-                <span>WhatsApp Clinic</span>
+              <Link
+                href={CLINIC_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="jp-hero-btn-secondary"
+              >
+                <span>WhatsApp</span>
               </Link>
             </div>
 

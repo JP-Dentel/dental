@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import Reveal from "./Reveal";
 import "./BeforeAfterSection.css";
 
@@ -96,37 +95,8 @@ function SmileComparisonCard({ item }: { item: SmileCase }) {
       </div>
 
       <div className="jp-ba-body">
-        <div className="jp-ba-meta-row">
-          <span className="jp-ba-tag">{item.tag}</span>
-          <span className="jp-ba-duration">{item.duration}</span>
-        </div>
-
         <h3 className="jp-ba-title">{item.title}</h3>
         <p className="jp-ba-desc">{item.description}</p>
-
-        <div className="jp-ba-quick-btns">
-          <button
-            type="button"
-            className={`jp-ba-preset ${position >= 85 ? "is-active" : ""}`}
-            onClick={() => setPosition(92)}
-          >
-            View Before
-          </button>
-          <button
-            type="button"
-            className={`jp-ba-preset ${position > 20 && position < 80 ? "is-active" : ""}`}
-            onClick={() => setPosition(50)}
-          >
-            50 / 50
-          </button>
-          <button
-            type="button"
-            className={`jp-ba-preset ${position <= 15 ? "is-active" : ""}`}
-            onClick={() => setPosition(8)}
-          >
-            View After
-          </button>
-        </div>
       </div>
     </article>
   );
@@ -141,8 +111,10 @@ export default function BeforeAfterSection() {
     >
       <div className="jp-ba-container">
         <Reveal className="jp-ba-header">
-          <span className="jp-sec-eyebrow">SMILE TRANSFORMATIONS</span>
           <h2 id="jp-ba-heading" className="jp-sec-title">
+            <span aria-hidden="true" className="mr-2">
+              ✨
+            </span>
             Before &amp; After Smile Gallery
           </h2>
           <p className="jp-sec-subtitle mx-auto max-w-2xl">
@@ -158,16 +130,6 @@ export default function BeforeAfterSection() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delayMs={160} className="jp-ba-footer">
-          <p className="jp-ba-note">
-            Clinical outcomes vary per individual. Book an examination for a
-            personalized smile assessment.
-          </p>
-          <Link href="/#contact-us" className="jp-ba-cta">
-            Book Smile Assessment →
-          </Link>
-        </Reveal>
       </div>
     </section>
   );

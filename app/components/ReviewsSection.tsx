@@ -164,8 +164,10 @@ export default function ReviewsSection() {
         {/* Header & Rating Summary Row */}
         <div className="jp-reviews-top">
           <div className="jp-reviews-header">
-            <span className="jp-reviews-eyebrow">PATIENT REVIEWS</span>
             <h2 id="jp-reviews-heading" className="jp-reviews-title">
+              <span aria-hidden="true" className="mr-2">
+                ⭐
+              </span>
               Smiles &amp; Stories From Our Happy Families
             </h2>
             <p className="jp-reviews-subtitle">

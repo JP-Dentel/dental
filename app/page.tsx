@@ -7,7 +7,6 @@ import BeforeAfterSection from "./components/BeforeAfterSection";
 import ReviewsSection from "./components/ReviewsSection";
 import ClinicGallery from "./components/ClinicGallery";
 import ParentsGuideSection from "./components/ParentsGuideSection";
-import PricingAndBlogSection from "./components/PricingAndBlogSection";
 import FAQSection from "./components/FAQSection";
 import ContactSection from "./components/ContactSection";
 import BookNowPopup from "./components/BookNowPopup";
@@ -133,24 +132,32 @@ export default function Home() {
       {/* 1. Split Hero Section */}
       <HeroBanner />
 
-      {/* 2. Specialized Care for Every Smile (Kids & Adult Tabs + Popular Treatment Links) */}
-      <TreatmentsSection />
-
-      {/* 3. Meet Our Doctor (Vision/Mission linked to /about) */}
+      {/* 2. Meet Our Doctor (Clean White Background) */}
       <DoctorSection />
 
-      {/* 4. Interactive Before & After Smile Gallery */}
+      {/* 3. Explore Our Dental Clinic (Centered Placeholders + Full-Width Scroll) */}
+      <ClinicGallery />
+
+      {/* 4. Specialized Care for Every Smile (Kids & Adult Tabs + Popular Treatment Links) */}
+      <TreatmentsSection />
+
+      {/* 5. Interactive Before & After Smile Gallery */}
       <BeforeAfterSection />
 
-      {/* 5. Merged Why Choose Us & Modern Technology */}
+      {/* 6. Simple Steps for a Lifetime of Healthy Smiles */}
+      <ParentsGuideSection />
+
+      {/* 7. Why Families Trust JP Dental Care */}
       <section
         id="why-us"
         className="w-full scroll-mt-24 bg-[#f4f9fb] px-5 py-16"
       >
         <div className="mx-auto w-full max-w-[1180px]">
           <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="jp-sec-eyebrow">WHY CHOOSE US &amp; TECHNOLOGY</span>
             <h2 className="jp-sec-title">
+              <span aria-hidden="true" className="mr-2">
+                💚
+              </span>
               Why Families Trust {CLINIC_INFO.name}
             </h2>
             <p className="jp-sec-subtitle">
@@ -165,7 +172,7 @@ export default function Home() {
               {WHY_AND_TECH_POINTS.map((item, idx) => (
                 <Reveal key={item.icon} delayMs={idx * 80}>
                   <article className="group flex h-full flex-col rounded-[22px] border border-[#1C2947]/8 bg-white p-6 shadow-[0_8px_24px_rgba(28,41,71,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#648430]/35 hover:shadow-[0_14px_30px_rgba(28,41,71,0.1)]">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#eef5e4] text-[#648430] transition-all duration-300 group-hover:bg-[#1C2947] group-hover:text-white">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#648430] text-white shadow-sm transition-all duration-300 group-hover:bg-[#1C2947]">
                       {item.icon === "care" && (
                         <svg
                           viewBox="0 0 24 24"
@@ -280,22 +287,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Google Verified Patient Reviews */}
+      {/* 8. Google Verified Patient Reviews */}
       <ReviewsSection />
 
-      {/* 7. Clinic Tour Photo Slider */}
-      <ClinicGallery />
-
-      {/* 8. Interactive 3-Step Dental Care Tips */}
-      <ParentsGuideSection />
-
-      {/* 9. Transparent Pricing, EMI & 3 Dental Health Blog Articles */}
-      <PricingAndBlogSection />
-
-      {/* 10. FAQ Section */}
+      {/* 9. FAQ Section */}
       <FAQSection />
 
-      {/* 11. Contact + Map + Quick Appointment Form + Footer */}
+      {/* 10. Contact + Map + Quick Appointment Form + Footer */}
       <ContactSection />
 
       {/* Appointment Popup */}

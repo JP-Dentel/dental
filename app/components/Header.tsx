@@ -5,6 +5,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ALL_SERVICES } from "../data/services";
+import { openAppointmentModal } from "./AppointmentModal";
 import "./Header.css";
 
 interface NavItem {
@@ -14,16 +15,140 @@ interface NavItem {
   hasDropdown?: boolean;
 }
 
+interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+  hasDropdown?: boolean;
+  tone: "violet" | "teal" | "green" | "navy" | "orange" | "gold" | "coral";
+}
+
 const NAV_ITEMS: NavItem[] = [
-  { id: "services", label: "Services", href: "/#services", hasDropdown: true },
-  { id: "about", label: "About", href: "/about" },
-  { id: "why-us", label: "Why Us", href: "/#why-us" },
-  { id: "doctor", label: "Doctor", href: "/#doctors" },
-  { id: "gallery", label: "Gallery", href: "/#gallery" },
-  { id: "blog", label: "Blog", href: "/#blog" },
-  { id: "review", label: "Review", href: "/#review" },
-  { id: "contact", label: "Contact", href: "/#contact-us" },
+  { id: "services", label: "Services", href: "/#services", hasDropdown: true, tone: "violet" },
+  { id: "about", label: "About", href: "/about", tone: "teal" },
+  { id: "why-us", label: "Why Us", href: "/#why-us", tone: "green" },
+  { id: "doctor", label: "Doctor", href: "/#doctors", tone: "navy" },
+  { id: "gallery", label: "Gallery", href: "/#gallery", tone: "orange" },
+  { id: "review", label: "Review", href: "/#review", tone: "gold" },
+  { id: "contact", label: "Contact", href: "/#contact-us", tone: "coral" },
 ];
+
+const MEGA_DOT_TONES = [
+  "violet",
+  "orange",
+  "green",
+  "teal",
+  "gold",
+  "navy",
+  "rose",
+  "teal",
+] as const;
+
+function ServiceSubIcon({ index }: { index: number }) {
+  switch (index % 8) {
+    case 0:
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L4 5.5v6c0 5.2 3.4 9.9 8 11.2 4.6-1.3 8-6 8-11.2v-6L12 2zm-1 13l-3-3 1.4-1.4 1.6 1.6 3.8-3.8L16.2 9.8 11 15z" />
+        </svg>
+      );
+    case 1:
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7.5 3C5 3 3.5 5.1 3.8 8c.3 2.7 1.1 5 1.8 7.8.5 2 1 4.2 2.2 4.2 1 0 1.6-1.9 2.2-3.6.5-1.3 1-1.9 2-1.9s1.5.6 2 1.9c.6 1.7 1.2 3.6 2.2 3.6 1.2 0 1.7-2.2 2.2-4.2.7-2.8 1.5-5.1 1.8-7.8C20.5 5.1 19 3 16.5 3c-1.5 0-2.9.8-4.5.8S9 3 7.5 3z" />
+        </svg>
+      );
+    case 2:
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 5.4L19.5 9.5l-5.4 2.1L12 17l-2.1-5.4L4.5 9.5l5.4-2.1L12 2z" />
+        </svg>
+      );
+    case 3:
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      );
+    case 4:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="7" width="18" height="10" rx="4" />
+          <path d="M8 7v10M12 7v10M16 7v10" />
+        </svg>
+      );
+    case 5:
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3.5 7.5a1.3 1.3 0 1 1-1.3 1.3 1.3 1.3 0 0 1 1.3-1.3zm7 0a1.3 1.3 0 1 1-1.3 1.3 1.3 1.3 0 0 1 1.3-1.3zm-3.5 7.7a6 6 0 0 1-5.1-2.9l1.6-1a4.1 4.1 0 0 0 7 0l1.6 1a6 6 0 0 1-5.1 2.9z" />
+        </svg>
+      );
+    case 6:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 4l5 5-10 10H5v-5L15 4z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" />
+          <path d="M9.5 11.5h5M12 9v5" />
+        </svg>
+      );
+  }
+}
+
+function NavIcon({ id }: { id: string }) {
+  switch (id) {
+    case "services":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z" />
+        </svg>
+      );
+    case "about":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 16v-4M12 8h.01" />
+        </svg>
+      );
+    case "why-us":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 7-3.6A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10Z" />
+        </svg>
+      );
+    case "doctor":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+      );
+    case "gallery":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <circle cx="8.5" cy="9.5" r="1.5" />
+          <path d="m21 15-4.5-4.5L7 20" />
+        </svg>
+      );
+    case "review":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.3l6-.9L12 3z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z" />
+        </svg>
+      );
+  }
+}
 
 const KIDS_SUB_ITEMS = ALL_SERVICES.filter(
   (s) => s.category === "kids"
@@ -70,7 +195,7 @@ const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com",
   youtube: "https://www.youtube.com",
   facebook: "https://www.facebook.com",
-  whatsapp: "https://www.whatsapp.com",
+  whatsapp: "https://wa.me/916381367380",
 };
 
 function SocialIcons() {
@@ -173,6 +298,26 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const openServicesMenu = () => {
+    clearCloseTimer();
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServicesMenu = () => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setServicesOpen(false);
+    }, 180);
+  };
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
@@ -214,6 +359,7 @@ export default function Header() {
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      clearCloseTimer();
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
@@ -231,6 +377,7 @@ export default function Header() {
   };
 
   const closeServicesMenu = () => {
+    clearCloseTimer();
     setActiveId("services");
     setServicesOpen(false);
     setMobileServicesOpen(false);
@@ -247,32 +394,6 @@ export default function Header() {
           onClick={() => setActiveId("")}
           aria-label="JP Dental Care Home"
         >
-          <svg
-            className="jp-brand-curve-svg"
-            viewBox="0 0 360 90"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient
-                id="jpBrandBg"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#16213a" />
-                <stop offset="62%" stopColor="#1C2947" />
-                <stop offset="100%" stopColor="#24355b" />
-              </linearGradient>
-            </defs>
-
-            <path
-              d="M 0 0 L 260 0 C 316 0, 294 90, 354 90 L 0 90 Z"
-              fill="url(#jpBrandBg)"
-            />
-          </svg>
-
           <div className="jp-logos-dock">
             <div className="jp-logo-slot">
               <Image
@@ -299,8 +420,8 @@ export default function Header() {
                   key={item.id}
                   className="jp-nav-dropdown-wrap"
                   ref={dropdownRef}
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
+                  onMouseEnter={openServicesMenu}
+                  onMouseLeave={scheduleCloseServicesMenu}
                 >
                   <button
                     type="button"
@@ -310,7 +431,10 @@ export default function Header() {
                     aria-haspopup="true"
                   >
                     <span className="jp-nav-label">
-                      {item.label}
+                      <span className={`jp-nav-icon jp-nav-icon--${item.tone}`}>
+                        <NavIcon id={item.id} />
+                      </span>
+                      <span>{item.label}</span>
 
                       <svg
                         className={`jp-chevron ${servicesOpen ? "is-open" : ""}`}
@@ -332,23 +456,20 @@ export default function Header() {
                       className="jp-mega-menu"
                       role="menu"
                       aria-label="Dental Services Categories"
+                      onMouseEnter={openServicesMenu}
+                      onMouseLeave={scheduleCloseServicesMenu}
                     >
                       <div className="jp-mega-grid">
                         {/* Kids & Pediatric Category */}
                         <div className="jp-mega-col">
-                          <Link
-                            href="/services/kids"
-                            className="jp-mega-col-head"
-                            role="menuitem"
-                            onClick={closeServicesMenu}
-                          >
+                          <div className="jp-mega-col-head">
                             <span className="jp-mega-col-title">
                               Kids &amp; Pediatric Dentistry
                             </span>
-                          </Link>
+                          </div>
 
                           <ul className="jp-mega-list">
-                            {KIDS_SUB_ITEMS.map((sub) => (
+                            {KIDS_SUB_ITEMS.map((sub, idx) => (
                               <li key={sub.name}>
                                 <Link
                                   href={getServiceHref("kids", sub.name)}
@@ -356,7 +477,14 @@ export default function Header() {
                                   role="menuitem"
                                   onClick={closeServicesMenu}
                                 >
-                                  <span className="jp-mega-dot" aria-hidden="true" />
+                                  <span
+                                    className={`jp-mega-icon-box jp-mega-icon--${
+                                      MEGA_DOT_TONES[idx % MEGA_DOT_TONES.length]
+                                    }`}
+                                    aria-hidden="true"
+                                  >
+                                    <ServiceSubIcon index={idx} />
+                                  </span>
                                   <span>{sub.name}</span>
                                 </Link>
                               </li>
@@ -366,19 +494,14 @@ export default function Header() {
 
                         {/* Adult & Family Category */}
                         <div className="jp-mega-col">
-                          <Link
-                            href="/services/adult"
-                            className="jp-mega-col-head"
-                            role="menuitem"
-                            onClick={closeServicesMenu}
-                          >
+                          <div className="jp-mega-col-head">
                             <span className="jp-mega-col-title">
                               Adult &amp; Family Dentistry
                             </span>
-                          </Link>
+                          </div>
 
                           <ul className="jp-mega-list">
-                            {ADULT_SUB_ITEMS.map((sub) => (
+                            {ADULT_SUB_ITEMS.map((sub, idx) => (
                               <li key={sub.name}>
                                 <Link
                                   href={getServiceHref("adult", sub.name)}
@@ -386,7 +509,14 @@ export default function Header() {
                                   role="menuitem"
                                   onClick={closeServicesMenu}
                                 >
-                                  <span className="jp-mega-dot" aria-hidden="true" />
+                                  <span
+                                    className={`jp-mega-icon-box jp-mega-icon--${
+                                      MEGA_DOT_TONES[(idx + 2) % MEGA_DOT_TONES.length]
+                                    }`}
+                                    aria-hidden="true"
+                                  >
+                                    <ServiceSubIcon index={idx + 2} />
+                                  </span>
                                   <span>{sub.name}</span>
                                 </Link>
                               </li>
@@ -407,7 +537,12 @@ export default function Header() {
                 className={`jp-nav-item ${isActive ? "is-active" : ""}`}
                 onClick={() => handleNavClick(item)}
               >
-                <span className="jp-nav-label">{item.label}</span>
+                <span className="jp-nav-label">
+                  <span className={`jp-nav-icon jp-nav-icon--${item.tone}`}>
+                    <NavIcon id={item.id} />
+                  </span>
+                  <span>{item.label}</span>
+                </span>
               </Link>
             );
           })}
@@ -419,10 +554,14 @@ export default function Header() {
             <SocialIcons />
           </div>
 
-          <Link
-            href="/#contact-us"
+          <button
+            type="button"
             className="jp-cta-btn"
-            onClick={() => setActiveId("contact")}
+            onClick={() => {
+              setActiveId("contact");
+              closeServicesMenu();
+              openAppointmentModal();
+            }}
           >
             <svg
               className="jp-cta-icon"
@@ -439,7 +578,7 @@ export default function Header() {
               <path d="M8 13.5h2M12 13.5h2M16 13.5h.01M8 17h2M12 17h2" />
             </svg>
             <span>Book Appointment</span>
-          </Link>
+          </button>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -630,13 +769,16 @@ export default function Header() {
             <div className="jp-mobile-actions">
               <SocialIcons />
 
-              <Link
-                href="/#contact-us"
+              <button
+                type="button"
                 className="jp-cta-btn jp-mobile-cta"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openAppointmentModal();
+                }}
               >
                 Book Appointment
-              </Link>
+              </button>
             </div>
           </aside>
         </>

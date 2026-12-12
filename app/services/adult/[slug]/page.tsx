@@ -1,295 +1,366 @@
-import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import "./page.css";
+import ServiceDetailView, {
+  ServiceDetailFallback,
+  type ServiceDetailData,
+} from "../../ServiceDetailView";
 
-const ADULT_SERVICES = [
+interface AdultServiceEntry extends ServiceDetailData {
+  slug: string;
+}
+
+const ADULT_SERVICES: AdultServiceEntry[] = [
   {
     slug: "general-and-preventive-dentistry",
+    categoryLabel: "Adult & Family Dentistry",
     title: "General & Preventive Dentistry",
     intro:
-      "Supporting healthy smiles through regular dental examinations, preventive care and personalized oral hygiene guidance.",
+      "Supporting lifelong oral wellness through routine dental examinations, ultrasonic scaling, and tailored hygiene plans.",
     overview:
-      "General and preventive dentistry is the foundation of lifelong oral health. Regular dental visits allow your dentist to understand your unique needs, identify any concerns early and recommend the most suitable care — keeping your smile healthy for years to come.",
-    overviewImage: "/assets/treatments/preventive-care.png",
-    heroImage: "/assets/clinic-1.jpg",
-    whoTitle: "Who can benefit?",
+      "Preventive check-ups detect small enamel wear or early gum inflammation long before discomfort begins, preserving strong natural teeth for decades.",
+    reassuranceNote:
+      "Every appointment includes transparent feedback and gentle home-care advice customized to your daily routine.",
+    whoTitle: "Who Can Benefit?",
     whoIntro:
-      "Preventive care is for everyone. Regular check-ups benefit patients at every stage of adult life.",
+      "Routine preventive visits keep adults, parents, and seniors comfortable and cavity-free year-round.",
     who: [
-      "Adults seeking routine dental check-ups and professional cleaning.",
-      "People who want personalized guidance on daily oral hygiene.",
-      "Patients who need ongoing monitoring of their overall oral health.",
+      "Adults seeking thorough 6-month check-ups and ultrasonic cleaning.",
+      "Patients looking for personalized gum care and stain removal.",
+      "Families prioritizing preventive dentistry over emergency repairs.",
     ],
     steps: [
       {
-        title: "Dental Examination",
+        title: "Comprehensive Exam",
         detail:
-          "Your dentist reviews your dental history and carefully examines your teeth, gums and overall oral condition.",
+          "Reviewing dental history and examining teeth, gums, and existing fillings comfortably.",
       },
       {
-        title: "Oral Hygiene Guidance",
+        title: "Ultrasonic Cleaning",
         detail:
-          "You receive practical, personalized advice on brushing techniques, flossing and everyday dental care habits.",
+          "Gentle scaling and polishing to lift plaque, tartar, and everyday surface stains.",
       },
       {
-        title: "Personalized Care Plan",
+        title: "Preventive Care Plan",
         detail:
-          "Your dentist discusses suitable preventive measures and any further care or follow-up you may benefit from.",
+          "Clear guidance on brushing tools, flossing, and timely follow-up intervals.",
       },
     ],
-    noteEmoji: "🦷",
+    benefits: [
+      "Keeps gums healthy and prevents bad breath and tartar buildup.",
+      "Detects early hairline cracks or cavities conservatively.",
+      "Supports bright, clean natural enamel.",
+      "Predictable, stress-free preventive maintenance.",
+    ],
+    image: "/assets/treatments/adult-1-preventive.jpg",
+    imageAlt: "Smiling Indian woman consulting gently during routine checkup",
   },
   {
     slug: "restorative-dentistry",
+    categoryLabel: "Adult & Family Dentistry",
     title: "Restorative Dentistry",
     intro:
-      "Restoring damaged teeth and supporting everyday comfort through carefully planned, patient-focused dental treatments.",
+      "Repairing decayed, chipped, or worn teeth comfortably with natural shade-matched composite restorations.",
     overview:
-      "Restorative dentistry focuses on repairing teeth affected by decay, damage or wear. Your dentist will assess each tooth thoroughly and discuss the most suitable treatment options — helping you regain function, comfort and confidence in your smile.",
-    overviewImage: "/assets/treatments/restorative-care.png",
-    heroImage: "/assets/clinic-4.jpg",
-    whoTitle: "Who can benefit?",
+      "Conservative restorative dentistry rebuilds damaged tooth structure while preserving maximum healthy enamel, restoring effortless biting and seamless aesthetics.",
+    reassuranceNote:
+      "Every filling is color-matched carefully to blend invisibly with surrounding natural teeth.",
+    whoTitle: "Who Can Benefit?",
     whoIntro:
-      "Restorative treatment is recommended when a tooth's structure or function needs to be repaired or supported.",
+      "Recommended whenever cavities, minor fractures, or old worn fillings need clean renewal.",
     who: [
-      "People with decayed, fractured or damaged teeth.",
-      "Patients with heavily worn or structurally weakened teeth.",
-      "Anyone advised by their dentist to have a tooth restored.",
+      "Patients with early cavities, chipped edges, or tooth sensitivity.",
+      "Adults replacing darkened or worn metal fillings cleanly.",
+      "Anyone advised to reinforce structurally weakened teeth early.",
     ],
     steps: [
       {
-        title: "Dental Assessment",
+        title: "Tooth Evaluation",
         detail:
-          "Your dentist examines the affected tooth and determines the nature and extent of the concern.",
+          "Inspecting depth of decay or fracture and checking surrounding enamel.",
       },
       {
-        title: "Treatment Discussion",
+        title: "Shade & Option Review",
         detail:
-          "Suitable restorative options are clearly explained so you can make an informed decision about your care.",
+          "Matching exact natural enamel shade and walking through the repair plan.",
       },
       {
-        title: "Tooth Restoration",
+        title: "Precision Restoration",
         detail:
-          "The chosen treatment is carried out with precision to restore the tooth's function, structure and appearance.",
+          "Layering durable tooth-colored resin and polishing cleanly for natural bite.",
       },
     ],
-    noteEmoji: "✦",
+    benefits: [
+      "Blends seamlessly with surrounding natural tooth enamel.",
+      "Minimally invasive — preserves healthy tooth walls.",
+      "Typically completed comfortably in a single appointment.",
+      "Restores smooth chewing and sensitivity relief.",
+    ],
+    image: "/assets/treatments/adult-2-restorative.jpg",
+    imageAlt: "Confident Indian man smiling warmly with restored natural teeth",
   },
   {
     slug: "root-canal-treatment",
+    categoryLabel: "Adult & Family Dentistry",
     title: "Root Canal Treatment",
     intro:
-      "A precise, tooth-preserving treatment for teeth affected by infection or inflammation deep inside the tooth.",
+      "Gentle, precise endodontic therapy that relieves deep toothache calmly and saves your natural tooth.",
     overview:
-      "Root canal treatment is recommended when the soft tissue inside a tooth becomes inflamed or infected. With modern techniques and local anaesthesia, the procedure is carried out carefully to remove the affected tissue, clean the canal and seal the tooth — preserving it for the long term.",
-    overviewImage: "/assets/clinic-2.jpg",
-    heroImage: "/assets/clinic-3.jpg",
-    whoTitle: "Who may need this treatment?",
+      "When deep decay or trauma reaches a tooth's inner nerve, modern rotary root canal therapy cleans and seals the canal comfortably under targeted local anaesthesia — avoiding tooth extraction.",
+    reassuranceNote:
+      "Modern rotary instruments and soothing anaesthesia make root canals calm, quick, and virtually pain-free.",
+    whoTitle: "Who May Need This Treatment?",
     whoIntro:
-      "Your dentist will recommend root canal treatment after a thorough clinical assessment and, where appropriate, dental X-rays.",
+      "Recommended after careful clinical testing and X-ray assessment when pulp inflammation is present.",
     who: [
-      "Patients with deep tooth decay that has reached the inner pulp.",
-      "People experiencing persistent toothache or sensitivity.",
-      "Patients whose dental examination indicates pulp involvement or infection.",
+      "Patients with lingering hot/cold sensitivity or throbbing toothache.",
+      "Teeth with deep cavities approaching or involving the inner nerve.",
+      "Teeth needing strong foundation before placing a protective ceramic crown.",
     ],
     steps: [
       {
-        title: "Tooth Examination",
+        title: "Digital Diagnosis",
         detail:
-          "The dentist carefully assesses the tooth and may take dental X-rays to understand the extent of the concern.",
+          "Careful tooth testing and low-dose digital imaging to map root canals accurately.",
       },
       {
-        title: "Root Canal Procedure",
+        title: "Comfortable Cleaning",
         detail:
-          "The affected tissue is removed, the root canal is cleaned and shaped, then sealed to prevent re-infection.",
+          "Removing inflamed nerve tissue and disinfecting canals cleanly with rotary files.",
       },
       {
-        title: "Final Restoration",
+        title: "Sealing & Crown Shield",
         detail:
-          "A crown or suitable restoration is recommended to protect and strengthen the treated tooth.",
+          "Biocompatible sealing followed by a custom protective crown for long-term strength.",
       },
     ],
-    noteEmoji: "🌿",
+    benefits: [
+      "Stops severe toothache calmly while keeping your own natural tooth.",
+      "Prevents surrounding teeth from shifting after extraction.",
+      "High precision rotary endodontics completed in 1–2 visits.",
+      "Full chewing strength restored once crowned.",
+    ],
+    image: "/assets/treatments/adult-3-root-canal.jpg",
+    imageAlt: "Indian adult patient relaxed while dentist explains root canal care",
   },
   {
     slug: "crowns-and-bridges",
+    categoryLabel: "Adult & Family Dentistry",
     title: "Crowns & Bridges",
     intro:
-      "Custom-made restorations designed to protect weakened teeth and confidently replace missing ones.",
+      "Custom shade-matched zirconia and ceramic restorations designed to strengthen weak teeth or bridge missing gaps.",
     overview:
-      "Dental crowns are tooth-shaped caps that cover and protect a damaged or weakened tooth, restoring its shape, strength and appearance. Bridges replace one or more missing teeth by anchoring an artificial tooth to adjacent teeth or implant supports, completing your smile with a natural result.",
-    overviewImage: "/assets/treatments/tooth-replacement.png",
-    heroImage: "/assets/clinic-5.jpg",
-    whoTitle: "Who can benefit?",
+      "Crowns encase weakened or root-canal-treated teeth for lasting chewing protection, while dental bridges span spaces smoothly to restore balanced bite symmetry.",
+    reassuranceNote:
+      "Every restoration is customized for natural translucency, smooth margins, and effortless bite feel.",
+    whoTitle: "Who Can Benefit?",
     whoIntro:
-      "Crowns and bridges are versatile restorations suited to a wide range of dental needs.",
+      "Versatile fixed options tailored for cracked teeth, post-root-canal teeth, or missing teeth.",
     who: [
-      "People with weakened, heavily restored or fractured teeth.",
-      "Patients who need protection following root canal treatment or significant decay.",
-      "People exploring fixed options for replacing one or more missing teeth.",
+      "Patients protecting teeth after root canal therapy or large fillings.",
+      "Individuals with fractured cusps needing structural reinforcement.",
+      "Adults seeking fixed, natural-looking replacement for one or more missing teeth.",
     ],
     steps: [
       {
-        title: "Consultation & Assessment",
+        title: "Assessment & Shade Check",
         detail:
-          "Your dentist examines the tooth or gap and discusses the most suitable restoration option for your needs.",
+          "Evaluating tooth support and selecting ceramic shades matching your smile.",
       },
       {
-        title: "Treatment Planning",
+        title: "Precision Impressions",
         detail:
-          "The tooth is prepared and impressions are taken. A custom restoration is fabricated to match your smile.",
+          "Shaping gently and capturing exact bite impressions for custom fabrication.",
       },
       {
-        title: "Restoration Placement",
+        title: "Custom Bonding",
         detail:
-          "The crown or bridge is carefully fitted, adjusted for comfort and checked to ensure a natural bite.",
+          "Checking fit, comfort, and bite balance carefully before permanent cementation.",
       },
     ],
-    noteEmoji: "✦",
+    benefits: [
+      "Metal-free zirconia and ceramic clarity with natural lustre.",
+      "Shields root-canal teeth from future vertical cracks.",
+      "Restores confident chewing and clear speech.",
+      "Fixed comfort that stays cleanly in place.",
+    ],
+    image: "/assets/treatments/adult-4-crowns.jpg",
+    imageAlt: "Poised Indian woman smiling with natural ceramic crowns",
   },
   {
     slug: "orthodontics-and-aligners",
+    categoryLabel: "Adult & Family Dentistry",
     title: "Orthodontics & Aligners",
     intro:
-      "Modern orthodontic solutions that gently guide teeth into their correct positions for a healthier, more aligned smile.",
+      "Discreet removable clear aligners and modern braces tailored smoothly to straighten crowded smiles and align bites.",
     overview:
-      "Orthodontic care corrects tooth positioning and bite concerns through carefully planned treatment. Depending on your clinical needs, your dentist or orthodontist may recommend traditional braces or modern clear aligners — both offering effective, discreet results with minimal impact on daily life.",
-    overviewImage: "/assets/clinic-2.jpg",
-    heroImage: "/assets/banner-1.jpg",
-    whoTitle: "Who can benefit?",
+      "Orthodontic care gradually moves teeth into healthy alignment, improving both facial harmony and long-term gum cleansability using either clear removable aligners or precision brackets.",
+    reassuranceNote:
+      "Every plan maps expected tooth movement milestones clearly before starting.",
+    whoTitle: "Who Can Benefit?",
     whoIntro:
-      "Orthodontic treatment can benefit adults of all ages with a range of alignment and bite concerns.",
+      "Modern alignment options suit teenagers, working professionals, and adults comfortably.",
     who: [
-      "People with crowded, spaced or unevenly positioned teeth.",
-      "Patients with bite concerns such as overbite, underbite or crossbite.",
-      "Adults interested in discreet orthodontic options including clear aligners.",
+      "Patients with crowded front teeth, spacing gaps, or rotations.",
+      "Teens and adults seeking bite alignment (overbite or crossbite).",
+      "Working adults preferring virtually invisible removable aligners.",
     ],
     steps: [
       {
-        title: "Alignment Assessment",
+        title: "Smile & Bite Evaluation",
         detail:
-          "The dental team evaluates your tooth positions, bite relationship and overall orthodontic needs.",
+          "Assessing crowding, jaw alignment, and facial smile balance.",
       },
       {
-        title: "Treatment Planning",
+        title: "Customized Alignment Plan",
         detail:
-          "Suitable orthodontic options, expected timelines and each stage of treatment are clearly discussed.",
+          "Choosing between discreet clear aligners or braces with realistic timelines.",
       },
       {
-        title: "Progress Reviews",
+        title: "Steady Progress Checks",
         detail:
-          "Regular appointments monitor tooth movement, make necessary adjustments and track your progress.",
+          "Periodic comfortable adjustments and retainers to lock in straight smiles.",
       },
     ],
-    noteEmoji: "😊",
+    benefits: [
+      "Virtually invisible aligner options removable for meals and brushing.",
+      "Corrects both smile aesthetics and functional bite wear.",
+      "Makes crowded teeth much easier to keep cavity-free.",
+      "Planned gently around adult and teen schedules.",
+    ],
+    image: "/assets/treatments/adult-5-aligners.jpg",
+    imageAlt: "Smiling Indian woman holding clear orthodontic aligner",
   },
   {
     slug: "smile-makeover-and-cosmetic-dentistry",
+    categoryLabel: "Adult & Family Dentistry",
     title: "Smile Makeover & Cosmetic Dentistry",
     intro:
-      "Personalized cosmetic treatments designed to enhance the appearance of your smile with elegance and precision.",
+      "Conservative teeth brightening, gap closure bonding, and custom veneers designed for balanced natural radiance.",
     overview:
-      "Cosmetic dentistry brings together a range of carefully selected treatments to improve the colour, shape, symmetry and overall appearance of your teeth. Each smile makeover is planned around your individual oral health, aesthetic goals and clinical suitability — delivering natural, lasting results.",
-    overviewImage: "/assets/treatments/cosmetic-dentistry.png",
-    heroImage: "/assets/clinic-3.jpg",
-    whoTitle: "Who can benefit?",
+      "Cosmetic dentistry harmonizes tooth shade, proportions, and edge symmetry using enamel-conscious methods that look naturally bright without appearing artificial.",
+    reassuranceNote:
+      "We tailor subtle conservative enhancements around healthy teeth and natural facial features.",
+    whoTitle: "Who Can Benefit?",
     whoIntro:
-      "Cosmetic dental treatments are suitable for adults whose oral health is in good condition and who wish to improve their smile.",
+      "Ideal for adults looking to refresh stained, gapped, chipped, or uneven front teeth.",
     who: [
-      "People concerned about tooth discolouration or uneven shading.",
-      "Patients exploring options for chipped, worn or uneven teeth.",
-      "Adults interested in discussing a full smile makeover assessment.",
+      "Patients wanting safe in-clinic brightening for yellowed enamel.",
+      "Individuals seeking quick gap closure or worn-edge reshaping.",
+      "Adults preparing for weddings, milestones, or a confident smile refresh.",
     ],
     steps: [
       {
-        title: "Smile Consultation",
+        title: "Aesthetic Consultation",
         detail:
-          "Your dentist listens carefully to your concerns and carries out a thorough examination of your oral health.",
+          "Discussing your smile preferences and checking enamel and gum readiness.",
       },
       {
-        title: "Treatment Options",
+        title: "Shade & Shape Design",
         detail:
-          "Available cosmetic treatments are explained along with their suitability, expected outcomes and limitations.",
+          "Reviewing conservative bonding, whitening, or veneer combinations.",
       },
       {
-        title: "Personalized Treatment Plan",
+        title: "Refined Smile Finish",
         detail:
-          "A tailored plan is prepared based on your clinical assessment, aesthetic goals and personal preferences.",
+          "Completing gentle brightening or artistic composite shaping smoothly.",
       },
     ],
-    noteEmoji: "✨",
+    benefits: [
+      "Natural-looking brightness tailored to complement your complexion.",
+      "Conservative composite options often complete in a single visit.",
+      "Preserves natural enamel health as priority.",
+      "Boosts everyday confidence effortlessly.",
+    ],
+    image: "/assets/before-after/case1-after.jpg",
+    imageAlt: "Bright natural smile after cosmetic brightening and gap closure",
   },
   {
     slug: "dental-implants",
+    categoryLabel: "Adult & Family Dentistry",
     title: "Dental Implants",
     intro:
-      "A long-term tooth-replacement solution that closely replicates the look, feel and function of natural teeth.",
+      "Fixed, biocompatible tooth replacements engineered to look, feel, and bite just like natural teeth.",
     overview:
-      "Dental implants are titanium fixtures placed into the jawbone to support a custom-made crown, bridge or denture. After a thorough assessment of your oral health and bone structure, your dentist will advise whether implant treatment is suitable and walk you through every step of the journey.",
-    overviewImage: "/assets/clinic-4.jpg",
-    heroImage: "/assets/clinic-5.jpg",
-    whoTitle: "Who may be suitable?",
+      "Dental implants act as sturdy artificial roots anchoring lifelike ceramic crowns independently without trimming neighboring healthy teeth while supporting natural jawbone density.",
+    reassuranceNote:
+      "Full clinical and bone health imaging guides every single implant plan safely.",
+    whoTitle: "Who May Be Suitable?",
     whoIntro:
-      "Implant suitability depends on several clinical factors. Your dentist will carry out a full assessment before advising on the best approach.",
+      "Suitability is confirmed carefully through bone evaluation and overall health review.",
     who: [
-      "Adults with one or more missing teeth who are looking for a fixed solution.",
-      "Patients with sufficient jawbone density or who may be suitable for bone grafting.",
-      "People in good general health who want a long-term tooth-replacement option.",
+      "Adults seeking a fixed permanent replacement for single or multiple missing teeth.",
+      "Patients wanting strong natural chewing force without loose partials.",
+      "Individuals wishing to preserve jawbone contour and adjacent teeth.",
     ],
     steps: [
       {
-        title: "Implant Consultation",
+        title: "Implant Evaluation",
         detail:
-          "Your dentist evaluates your oral health, reviews your bone structure and discusses your tooth-replacement goals.",
+          "Reviewing bone density, gum health, and restoration goals clearly.",
       },
       {
-        title: "Personalized Planning",
+        title: "Precision Placement Plan",
         detail:
-          "A detailed treatment plan is prepared, taking into account all relevant clinical factors and your preferences.",
+          "Mapping ideal positioning gently for stable long-term integration.",
       },
       {
-        title: "Healing & Follow-Up",
+        title: "Healing & Final Crown",
         detail:
-          "Healing progress is carefully monitored through scheduled reviews before the final restoration is placed.",
+          "Monitoring peaceful bone healing before fitting your custom ceramic tooth.",
       },
     ],
-    noteEmoji: "🌟",
+    benefits: [
+      "Leaves neighboring healthy teeth completely untouched.",
+      "Feels fixed, stable, and indistinguishable during meals.",
+      "Helps prevent gradual jawbone shrinkage at missing sites.",
+      "Built for long-term durability with standard brushing care.",
+    ],
+    image: "/assets/treatments/tooth-replacement.png",
+    imageAlt: "Modern dental implant crown restoration preview",
   },
   {
     slug: "dentures-and-removable-prosthodontics",
+    categoryLabel: "Adult & Family Dentistry",
     title: "Dentures & Removable Prosthodontics",
     intro:
-      "Comfortable, well-fitted removable prosthetic options that restore everyday oral function and confidence.",
+      "Lightweight, precision-contoured full and partial dentures crafted for comfortable meals, speech, and senior smiles.",
     overview:
-      "Dentures are custom-made removable appliances used to replace some or all missing teeth in an arch. Modern dentures are designed to fit securely, look natural and support daily oral function. The type and design that suits you best will be determined through a careful clinical assessment.",
-    overviewImage: "/assets/treatments/tooth-replacement.png",
-    heroImage: "/assets/clinic-2.jpg",
-    whoTitle: "Who can benefit?",
+      "Modern removable dentures combine natural tooth aesthetics with gentle gum-adapted acrylic or flexible bases so seniors and multi-tooth patients eat and converse comfortably.",
+    reassuranceNote:
+      "Follow-up comfort checks ensure soft tissue adaptation without sore spots.",
+    whoTitle: "Who Can Benefit?",
     whoIntro:
-      "Dentures provide a practical, non-surgical option for people missing multiple or all teeth.",
+      "Practical, non-surgical tooth replacement options designed for everyday senior comfort.",
     who: [
-      "People missing several teeth across one or both arches.",
-      "Patients who need complete replacement of all teeth in an arch.",
-      "Adults exploring comfortable removable tooth-replacement solutions.",
+      "Patients missing several back or front teeth across an arch.",
+      "Seniors seeking well-cushioned, stable full upper or lower dentures.",
+      "Adults needing comfortable transitional or flexible partial prosthetics.",
     ],
     steps: [
       {
-        title: "Oral Assessment",
+        title: "Arch & Tissue Exam",
         detail:
-          "Your dentist examines your mouth, reviews your oral health and discusses your tooth-replacement needs.",
+          "Inspecting gum contours and reviewing daily comfort priorities.",
       },
       {
-        title: "Denture Planning",
+        title: "Custom Impressions",
         detail:
-          "Measurements and impressions are taken to design a denture that fits well and matches your natural appearance.",
+          "Taking accurate bite records and natural tooth shade measurements.",
       },
       {
-        title: "Fitting & Review",
+        title: "Fitting & Adjustments",
         detail:
-          "The denture is fitted and reviewed at follow-up appointments, with adjustments made as needed for comfort.",
+          "Fine-tuning bite balance and follow-up comfort adjustments calmly.",
       },
     ],
-    noteEmoji: "🦷",
+    benefits: [
+      "Restores clear speech and comfortable everyday dining.",
+      "Lightweight, smooth-edged bases shaped for gentle gum support.",
+      "Natural-shade teeth arranged for balanced facial fullness.",
+      "Easy daily cleaning and supportive follow-up care.",
+    ],
+    image: "/assets/clinic-4.jpg",
+    imageAlt: "Sterile modern dental treatment suite for restorative care",
   },
 ];
 
@@ -297,7 +368,7 @@ export function generateStaticParams() {
   return ADULT_SERVICES.map((service) => ({ slug: service.slug }));
 }
 
-export default async function AdultServiceDetailPage({
+async function AdultServiceContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -307,134 +378,17 @@ export default async function AdultServiceDetailPage({
 
   if (!service) notFound();
 
+  return <ServiceDetailView service={service} />;
+}
+
+export default function AdultServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   return (
-    <main className="adult-detail-page">
-
-      {/* ── Hero ── */}
-      <section className="adult-detail-hero">
-        <div className="adult-detail-hero-text">
-          <p className="adult-detail-eyebrow">Adult &amp; Family Dentistry</p>
-          <h1>{service.title}</h1>
-          <p className="adult-detail-intro">{service.intro}</p>
-          <Link href="/#contact-us" className="adult-hero-cta-link">
-            Book a Consultation
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"
-              strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </Link>
-        </div>
-        <div className="adult-detail-hero-image">
-          <img src={service.heroImage} alt={service.title} />
-        </div>
-      </section>
-
-      {/* ── Breadcrumb ── */}
-      <nav className="adult-detail-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <Link href="/services/adult">Adult &amp; Family Dentistry</Link>
-        <span>/</span>
-        <span>{service.title}</span>
-      </nav>
-
-      {/* ── Overview ── */}
-      <section className="adult-detail-overview">
-        <div className="adult-detail-overview-text">
-          <span className="adult-detail-label">Overview</span>
-          <h2>Understanding {service.title}</h2>
-          <p>{service.overview}</p>
-        </div>
-        <div className="adult-detail-overview-visual">
-          <img src={service.overviewImage} alt={`${service.title} treatment`} />
-        </div>
-      </section>
-
-      {/* ── Who benefits ── */}
-      <section className="adult-detail-who-section">
-        <div className="adult-detail-who-inner">
-          <div className="adult-detail-who-text">
-            <span className="adult-detail-label">Patient Guide</span>
-            <h2>{service.whoTitle}</h2>
-            <p>{service.whoIntro}</p>
-          </div>
-          <ul className="adult-detail-who-list">
-            {service.who.map((item) => (
-              <li key={item}>
-                <span className="adult-who-tick" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" strokeWidth="3" strokeLinecap="round"
-                    strokeLinejoin="round">
-                    <path d="M20 6L9 17l-5-5"/>
-                  </svg>
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── Steps ── */}
-      <section className="adult-detail-steps-section">
-        <div className="adult-detail-steps-inner">
-          <div className="adult-detail-steps-heading">
-            <span className="adult-detail-label">Your Dental Visit</span>
-            <h2>What to expect</h2>
-          </div>
-          <div className="adult-detail-steps-grid">
-            {service.steps.map((step, index) => (
-              <div className="adult-detail-step-card" key={step.title}>
-                <div className="adult-step-number">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Note / CTA ── */}
-      <section className="adult-detail-note-section">
-        <div className="adult-detail-note-text">
-          <span className="adult-detail-label">Your Next Step</span>
-          <h2>
-            Your smile deserves <em>thoughtful care</em>
-          </h2>
-          <p>
-            Every smile is different. Our team is here to listen, assess your
-            needs and guide you towards the most suitable treatment — at a pace
-            that feels right for you.
-          </p>
-          <Link href="/#contact-us" className="adult-note-cta">
-            Book an Appointment
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"
-              strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </Link>
-        </div>
-        <div className="adult-detail-note-deco" aria-hidden="true">
-          {service.noteEmoji}
-        </div>
-      </section>
-
-      {/* ── Back link ── */}
-      <div className="adult-detail-back">
-        <Link href="/services/adult">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"
-            strokeLinejoin="round" aria-hidden="true">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-          Back to Adult &amp; Family Dentistry
-        </Link>
-      </div>
-
-    </main>
+    <Suspense fallback={<ServiceDetailFallback />}>
+      <AdultServiceContent params={params} />
+    </Suspense>
   );
 }

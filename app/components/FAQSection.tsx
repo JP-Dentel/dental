@@ -41,8 +41,10 @@ export default function FAQSection() {
     >
       <div className="mx-auto max-w-[820px]">
         <Reveal className="mb-10 text-center">
-          <span className="jp-sec-eyebrow">QUICK ANSWERS FOR PARENTS</span>
           <h2 className="jp-sec-title">
+            <span aria-hidden="true" className="mr-2">
+              ❓
+            </span>
             Kids &amp; Pediatric Dental FAQs
           </h2>
           <p className="jp-sec-subtitle mx-auto max-w-2xl">

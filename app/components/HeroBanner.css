@@ -103,11 +103,14 @@
   justify-content: center;
   padding: 12px 24px;
   border-radius: 9999px;
+  border: none;
   background: linear-gradient(135deg, #e8622c 0%, #d94f1c 100%);
   color: #ffffff;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
   box-shadow: 0 6px 18px rgba(217, 79, 28, 0.28);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }

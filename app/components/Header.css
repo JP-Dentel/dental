@@ -18,12 +18,10 @@
   min-height: 78px;
   margin: 0;
   border-radius: 0;
-  background: linear-gradient(90deg, #f8fafc 0%, rgba(255, 255, 255, 0.96) 50%, #eef2f8 100%);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  box-shadow:
-    0 4px 16px rgba(28, 41, 71, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  border-bottom: 2px solid #1C2947;
+  box-shadow: 0 4px 18px rgba(28, 41, 71, 0.06);
+  border-bottom: none;
   overflow: visible;
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
@@ -31,56 +29,36 @@
 .jp-header-wrapper.is-scrolled .jp-header-bar {
   background: rgba(255, 255, 255, 0.98);
   box-shadow:
-    0 12px 30px rgba(28, 41, 71, 0.13),
-    0 3px 10px rgba(28, 41, 71, 0.07);
+    0 12px 30px rgba(28, 41, 71, 0.11),
+    0 3px 10px rgba(28, 41, 71, 0.05);
 }
 
-/* Left Sweeping Curved Dark Navy Brand Panel (#1C2947) */
+/* Clean Left Brand Logo */
 .jp-brand-panel {
   position: relative;
   display: flex;
   align-items: center;
   flex-shrink: 0;
   align-self: stretch;
-  padding: 6px 72px 6px 16px;
+  padding: 6px 12px 6px 24px;
   background: transparent;
   border-radius: 0;
   text-decoration: none;
   overflow: visible;
-  transition: filter 0.2s ease;
 }
 
-.jp-brand-panel:hover {
-  filter: brightness(1.04);
-}
-
-.jp-brand-curve-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  display: block;
-}
-
-/* Crisp White Dock inside the Navy Panel with Enlarged Logo */
 .jp-logos-dock {
   position: relative;
-  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   min-width: 138px;
   height: 64px;
-  padding: 0 16px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.99);
-  box-shadow:
-    0 4px 14px rgba(13, 21, 38, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  overflow: hidden;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .jp-logo-slot {
@@ -99,27 +77,24 @@
   display: block;
   transform: scale(1.14);
   transform-origin: center center;
-  transition: transform 0.25s ease;
 }
 
-.jp-brand-panel:hover .jp-logo-img {
-  transform: scale(1.18);
-}
-
-/* Center Navigation (Clean Text-Only Menu List with Balanced Spacing) */
+/* Center Navigation */
 .jp-nav {
   display: flex;
   align-items: center;
+  align-self: stretch;
   justify-content: center;
-  gap: 8px;
-  padding: 0 14px;
+  gap: 4px;
+  padding: 0 10px;
   flex: 1;
 }
 
 .jp-nav-dropdown-wrap {
-  position: relative;
+  position: static;
   display: flex;
   align-items: center;
+  align-self: stretch;
 }
 
 .jp-nav-item {
@@ -150,30 +125,42 @@
 
 .jp-nav-item.is-active {
   color: #648430;
-}
-
-.jp-nav-item.is-active::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 30px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: #648430;
+  background: rgba(100, 132, 48, 0.08);
 }
 
 .jp-nav-label {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 14.5px;
+  gap: 7px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.012em;
+  letter-spacing: 0.01em;
   line-height: 1.25;
   white-space: nowrap;
 }
+
+.jp-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.jp-nav-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jp-nav-icon--violet { color: #7c3aed; }
+.jp-nav-icon--teal { color: #0c9aa6; }
+.jp-nav-icon--green { color: #648430; }
+.jp-nav-icon--navy { color: #1C2947; }
+.jp-nav-icon--orange { color: #e8622c; }
+.jp-nav-icon--gold { color: #d97706; }
+.jp-nav-icon--coral { color: #f97316; }
 
 .jp-chevron {
   width: 12px;
@@ -199,32 +186,33 @@
 
 .jp-mega-menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% - 2px);
   left: 50%;
   transform: translateX(-50%);
+  width: min(94vw, 1020px);
   padding-top: 12px;
   z-index: 70;
   animation: jpMegaFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .jp-mega-grid {
-  width: 620px;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  padding: 16px;
-  border-radius: 18px;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 20px;
   background: #ffffff;
   border: 1px solid rgba(28, 41, 71, 0.12);
   box-shadow:
-    0 20px 44px rgba(28, 41, 71, 0.16),
+    0 22px 48px rgba(28, 41, 71, 0.16),
     0 4px 12px rgba(28, 41, 71, 0.06);
 }
 
 .jp-mega-col {
   display: flex;
   flex-direction: column;
-  padding: 14px 14px 12px;
+  padding: 16px;
   border-radius: 14px;
   background: #f8fbfd;
   border: 1px solid rgba(28, 41, 71, 0.07);
@@ -239,32 +227,28 @@
 }
 
 .jp-mega-col-title {
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
   color: #111111;
-  transition: color 0.16s ease;
-}
-
-.jp-mega-col-head:hover .jp-mega-col-title {
-  color: #648430;
 }
 
 .jp-mega-list {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
 }
 
 .jp-mega-link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5.5px 8px;
-  border-radius: 8px;
-  font-size: 12.5px;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 13px;
   font-weight: 600;
   color: #2c3e55;
   text-decoration: none;
@@ -277,13 +261,28 @@
   transform: translateX(2px);
 }
 
-.jp-mega-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #648430;
+.jp-mega-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   flex-shrink: 0;
 }
+
+.jp-mega-icon-box svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jp-mega-icon--violet { background: #f2edff; color: #7c3aed; }
+.jp-mega-icon--orange { background: #fdf0ea; color: #e8622c; }
+.jp-mega-icon--green { background: #eef5e4; color: #648430; }
+.jp-mega-icon--teal { background: #e6f7f9; color: #0c9aa6; }
+.jp-mega-icon--gold { background: #fef5e2; color: #d97706; }
+.jp-mega-icon--navy { background: #edf2f8; color: #1C2947; }
+.jp-mega-icon--rose { background: #fdeef3; color: #ec4899; }
 
 /* Right Utility Section: Compact Social Icons + Highlighted Book Appointment CTA */
 .jp-right-section {
@@ -354,10 +353,12 @@
   border-radius: 9999px;
   background: linear-gradient(135deg, #e8622c 0%, #d94f1c 100%);
   color: #ffffff;
+  font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     0 6px 18px rgba(217, 79, 28, 0.28),
@@ -592,12 +593,12 @@
 /* Responsive Breakpoints */
 @media (max-width: 1400px) {
   .jp-nav {
-    gap: 4px;
-    padding: 0 10px;
+    gap: 2px;
+    padding: 0 6px;
   }
 
   .jp-nav-item {
-    padding: 8px 10px;
+    padding: 8px 8px;
   }
 
   .jp-nav-label {
@@ -643,13 +644,13 @@
   }
 
   .jp-brand-panel {
-    padding: 6px 64px 6px 12px;
+    padding: 6px 10px 6px 16px;
   }
 
   .jp-logos-dock {
-    min-width: 124px;
+    min-width: 120px;
     height: 58px;
-    padding: 0 12px;
+    padding: 0;
   }
 
   .jp-logo-img {
@@ -671,14 +672,13 @@
   }
 
   .jp-brand-panel {
-    padding: 5px 48px 5px 10px;
+    padding: 5px 8px 5px 14px;
   }
 
   .jp-logos-dock {
     min-width: 110px;
     height: 51px;
-    padding: 0 10px;
-    border-radius: 9px;
+    padding: 0;
   }
 
   .jp-logo-img {

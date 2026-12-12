@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookAppointmentButton from "../../components/BookAppointmentButton";
 import "./page.css";
 
 const ADULT_SERVICES = [
@@ -181,9 +182,9 @@ export default function AdultServicesPage() {
             right for you.
           </p>
 
-          <Link href="/#contact-us" className="adult-appt-cta">
+          <BookAppointmentButton className="adult-appt-cta">
             Book an Appointment <ArrowRight />
-          </Link>
+          </BookAppointmentButton>
         </div>
 
         <div className="adult-appt-image">

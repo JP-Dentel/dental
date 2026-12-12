@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookAppointmentButton from "../../components/BookAppointmentButton";
 import "./page.css";
 
 const KIDS_SERVICES = [
@@ -186,9 +187,9 @@ export default function KidsServicesPage() {
         </span>
 
         <div className="kids-bottom-actions">
-          <Link href="/#contact-us" className="kids-bottom-btn">
+          <BookAppointmentButton className="kids-bottom-btn">
             Book an Appointment <ArrowRight />
-          </Link>
+          </BookAppointmentButton>
           <Link href="/services/adult" className="kids-bottom-secondary">
             Explore Adult &amp; Family Dentistry <ArrowRight />
           </Link>

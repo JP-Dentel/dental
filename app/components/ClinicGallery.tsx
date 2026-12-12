@@ -4,9 +4,12 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Reveal from "./Reveal";
 
-const clinicPhotos = [
+const FEATURED_KIDS_ZONES = [
   { src: "/assets/clinic-1.jpg", title: "Kid-Friendly Lounge" },
   { src: "/assets/clinic-2.jpg", title: "Pediatric Play Zone" },
+];
+
+const SCROLL_PHOTOS = [
   { src: "/assets/clinic-3.jpg", title: "Reception & Waiting Area" },
   { src: "/assets/clinic-4.jpg", title: "Sterile Treatment Room" },
   { src: "/assets/clinic-5.jpg", title: "Pediatric Dental Suite" },
@@ -48,59 +51,61 @@ export default function ClinicGallery() {
     return () => cancelAnimationFrame(frameId);
   }, []);
 
-  const moveGallery = (direction: "left" | "right") => {
-    const gallery = galleryRef.current;
-    if (!gallery) return;
-
-    gallery.scrollBy({
-      left: direction === "right" ? 350 : -350,
-      behavior: "smooth",
-    });
-  };
-
-  const repeatedPhotos = [...clinicPhotos, ...clinicPhotos];
+  // Even multiple of 2 halves so scrollWidth / 2 loops seamlessly across wide viewports
+  const repeatedPhotos = [
+    ...SCROLL_PHOTOS,
+    ...SCROLL_PHOTOS,
+    ...SCROLL_PHOTOS,
+    ...SCROLL_PHOTOS,
+  ];
 
   return (
     <section
       id="gallery"
-      className="w-full scroll-mt-24 bg-[#ffffff] px-5 py-16"
+      className="w-full scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#ede7fc] via-[#e4dbfa] to-[#dad0f8] py-10"
     >
-      <div className="mx-auto max-w-[1180px]">
+      <div className="mx-auto max-w-[1180px] px-5">
         {/* Gallery Heading */}
-        <Reveal className="mb-8 text-center">
-          <span className="jp-sec-eyebrow">OUR CLINIC</span>
-          <h2 className="jp-sec-title">Explore Our Dental Clinic</h2>
+        <Reveal className="mb-6 text-center">
+          <h2 className="jp-sec-title">
+            <span aria-hidden="true" className="mr-2">
+              🏥
+            </span>
+            Explore Our Dental Clinic
+          </h2>
           <p className="jp-sec-subtitle mx-auto max-w-2xl">
             Take a look inside our clinic and the calm, hygienic environment we
             have created for children and families.
           </p>
         </Reveal>
 
-        {/* Navigation Arrows */}
-        <div className="mb-5 flex justify-end gap-3">
-          <button
-            type="button"
-            onClick={() => moveGallery("left")}
-            aria-label="Previous clinic photos"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1C2947] text-xl text-white transition hover:bg-[#648430]"
-          >
-            ‹
-          </button>
+        {/* Centered Permanent 2 Featured Kids Lounge & Play Zone Photos (No bottom labels) */}
+        <Reveal variant="up" delayMs={70}>
+          <div className="mx-auto mb-7 grid max-w-[940px] grid-cols-1 gap-5 sm:grid-cols-2">
+            {FEATURED_KIDS_ZONES.map((space) => (
+              <article
+                key={space.src}
+                className="overflow-hidden rounded-[10px] border border-[#1C2947]/10 bg-white shadow-[0_10px_28px_rgba(28,41,71,0.07)]"
+              >
+                <div className="relative h-[215px] w-full overflow-hidden bg-[#e8f5f7] sm:h-[235px]">
+                  <Image
+                    src={space.src}
+                    alt={space.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 460px"
+                    className="object-cover"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
+      </div>
 
-          <button
-            type="button"
-            onClick={() => moveGallery("right")}
-            aria-label="Next clinic photos"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1C2947] text-xl text-white transition hover:bg-[#648430]"
-          >
-            ›
-          </button>
-        </div>
-
-        {/* Automatic Sliding Gallery */}
-        <Reveal variant="up" delayMs={100}>
-          <div
-            ref={galleryRef}
+      {/* Full-Width Automatic Sliding Gallery */}
+      <Reveal variant="up" delayMs={120}>
+        <div
+          ref={galleryRef}
             onMouseEnter={() => (pausedRef.current = true)}
             onMouseLeave={() => (pausedRef.current = false)}
             onTouchStart={() => (pausedRef.current = true)}
@@ -110,7 +115,7 @@ export default function ClinicGallery() {
                 positionRef.current = -galleryRef.current.scrollLeft;
               }
             }}
-            className="flex cursor-grab select-none gap-5 overflow-x-auto pb-4 active:cursor-grabbing"
+            className="flex w-full cursor-grab select-none gap-5 overflow-x-auto px-4 pb-2 active:cursor-grabbing sm:px-6"
             style={{
               scrollbarWidth: "none",
               WebkitOverflowScrolling: "touch",
@@ -120,29 +125,27 @@ export default function ClinicGallery() {
             {repeatedPhotos.map((photo, index) => (
               <article
                 key={`${photo.src}-${index}`}
-                className="group w-[85%] shrink-0 overflow-hidden rounded-2xl border border-[#1C2947]/10 bg-[#f4f9fb] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:w-[48%] lg:w-[32%]"
+                className="w-[310px] shrink-0 overflow-hidden rounded-[10px] border border-[#1C2947]/10 bg-white shadow-sm sm:w-[350px]"
               >
-                <div className="aspect-[3/2] overflow-hidden bg-[#e8f5f7]">
+                <div className="relative h-[200px] w-full overflow-hidden bg-[#e8f5f7] sm:h-[215px]">
                   <Image
                     src={photo.src}
                     alt={photo.title}
-                    width={900}
-                    height={600}
+                    fill
+                    sizes="360px"
                     draggable={false}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover"
                   />
                 </div>
-
-                <div className="p-4">
-                  <h3 className="text-base font-bold text-[#111111]">
+                <div className="px-4 py-2.5">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     {photo.title}
                   </h3>
                 </div>
               </article>
             ))}
           </div>
-        </Reveal>
-      </div>
+      </Reveal>
     </section>
   );
 }

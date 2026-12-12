@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CLINIC_INFO } from "../data/clinic";
+import BookAppointmentButton from "../components/BookAppointmentButton";
 
 export const metadata: Metadata = {
   title: `Treatments & Services | ${CLINIC_INFO.name}`,
@@ -85,12 +86,11 @@ export default function ServicesUnderConstructionPage({
         </Suspense>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-          <Link
-            href="/#contact-us"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e8622c] to-[#d94f1c] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_rgba(232,98,44,0.28)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto"
+          <BookAppointmentButton
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e8622c] to-[#d94f1c] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_rgba(232,98,44,0.28)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto"
           >
             Book Appointment →
-          </Link>
+          </BookAppointmentButton>
 
           <Link
             href="/#services"
