@@ -231,14 +231,14 @@
   height: 22px;
   margin-top: 2px;
   border-radius: 50%;
-  background: #648430;
+  background: #e8622c;
   color: #ffffff;
   font-size: 12px;
   font-weight: 900;
   flex-shrink: 0;
 }
 
-/* Open Borderless Step-by-Step Timeline */
+/* Treatment Journey Step Cards */
 .jp-sd-center-head {
   text-align: center;
   max-width: 660px;
@@ -254,7 +254,8 @@
 .jp-sd-steps {
   position: relative;
   display: grid;
-  gap: 28px;
+  gap: 24px;
+  align-items: stretch;
 }
 
 .jp-sd-steps.is-three {
@@ -266,20 +267,62 @@
 }
 
 .jp-sd-steps-line {
-  position: absolute;
-  top: 24px;
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: rgba(28, 41, 71, 0.14);
-  z-index: 0;
+  display: none;
+}
+
+.jp-sd-step:nth-child(4n + 1) {
+  --step-color: #079ca5;
+  --step-bg: #eaf9fa;
+  --step-shadow: rgba(7, 156, 165, 0.2);
+}
+
+.jp-sd-step:nth-child(4n + 2) {
+  --step-color: #7d9e38;
+  --step-bg: #f3f8e9;
+  --step-shadow: rgba(125, 158, 56, 0.2);
+}
+
+.jp-sd-step:nth-child(4n + 3) {
+  --step-color: #d5a12b;
+  --step-bg: #fff8e7;
+  --step-shadow: rgba(213, 161, 43, 0.22);
+}
+
+.jp-sd-step:nth-child(4n + 4) {
+  --step-color: #9270c7;
+  --step-bg: #f5efff;
+  --step-shadow: rgba(146, 112, 199, 0.22);
 }
 
 .jp-sd-step {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding: 26px 20px 22px;
   text-align: center;
-  padding: 0 8px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--step-bg) 0%, #ffffff 78%, var(--step-bg) 100%);
+  border: 1px solid rgba(28, 41, 71, 0.07);
+  border-top: 4px solid var(--step-color);
+  box-shadow: 0 10px 26px rgba(28, 41, 71, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.jp-sd-step::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 9999px;
+  background: var(--step-color);
+  opacity: 0.85;
+  flex-shrink: 0;
+  transition: width 0.35s ease, opacity 0.35s ease;
 }
 
 .jp-sd-step-num {
@@ -287,15 +330,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  background: #1C2947;
+  background: var(--step-color);
   color: #ffffff;
   font-family: var(--font-heading), var(--font-body), sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  box-shadow: 0 0 0 6px #f4f9fb;
+  font-size: 15.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px var(--step-shadow), 0 0 0 5px #ffffff;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .jp-sd-step h3 {
@@ -303,14 +348,72 @@
   font-family: var(--font-heading), var(--font-body), sans-serif;
   font-size: 17.5px;
   font-weight: 600;
+  line-height: 1.3;
   color: #111111;
 }
 
 .jp-sd-step p {
-  margin: 8px 0 0;
+  margin: 10px 0 18px;
   font-size: 14px;
   line-height: 1.6;
   color: #4b5563;
+}
+
+.jp-pediatric-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 16px rgba(28, 41, 71, 0.08);
+}
+
+.jp-pediatric-photo {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+@media (hover: hover) {
+  .jp-sd-step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px var(--step-shadow);
+  }
+
+  .jp-sd-step:hover .jp-sd-step-num {
+    transform: scale(1.06);
+  }
+
+  .jp-sd-step:hover .jp-pediatric-photo {
+    transform: scale(1.05);
+  }
+
+  .jp-sd-step:hover::after {
+    width: 72px;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-sd-step,
+  .jp-sd-step::after,
+  .jp-sd-step-num,
+  .jp-pediatric-photo {
+    transition: none;
+  }
+
+  .jp-sd-step:hover,
+  .jp-sd-step:hover .jp-sd-step-num,
+  .jp-sd-step:hover .jp-pediatric-photo {
+    transform: none;
+  }
+
+  .jp-sd-step:hover::after {
+    width: 52px;
+  }
 }
 
 /* Highlights + Hairline FAQs */
@@ -436,21 +539,24 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
+@media (max-width: 1024px) {
+  .jp-sd-steps.is-four,
+  .jp-sd-steps.is-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
 @media (max-width: 960px) {
+
   .jp-sd-hero-grid,
   .jp-sd-split-open {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .jp-sd-steps.is-four,
-  .jp-sd-steps.is-three,
   .jp-sd-benefits-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .jp-sd-steps-line {
-    display: none;
   }
 
   .jp-sd-benefit-item:nth-child(2n) {
@@ -469,6 +575,14 @@
     grid-template-columns: 1fr;
   }
 
+  .jp-sd-steps {
+    gap: 16px;
+  }
+
+  .jp-sd-step {
+    padding: 24px 18px 20px;
+  }
+
   .jp-sd-benefit-item {
     border-right: none;
     border-bottom: 1px solid rgba(28, 41, 71, 0.1);
@@ -481,5 +595,285 @@
 
   .jp-sd-cta-bar {
     padding: 26px 22px;
+  }
+}
+
+/* /* Full Width Pediatric FAQ Section */
+
+.jp-sd-faq-wrap:has(.jp-faq-image-layout) {
+  width: 100%;
+  max-width: none;
+}
+
+.jp-sd-faq-wrap:has(.jp-faq-image-layout) > h2 {
+  margin-bottom: 28px;
+}
+
+.jp-faq-image-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: stretch;
+  width: 100%;
+  gap: 40px;
+}
+
+.jp-faq-image-layout > * {
+  min-width: 0;
+}
+
+/* Full Cover Image */
+
+.jp-faq-kids-image {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.jp-faq-kids-photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* FAQ Alignment */
+
+.jp-faq-image-layout .jp-sd-faq-list {
+  width: 100%;
+  max-width: none;
+  align-self: center;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .jp-faq-image-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .jp-faq-kids-image {
+    min-height: 280px;
+  }
+}
+
+/* ==========================================
+   JP DENTAL - PREMIUM PEDIATRIC HIGHLIGHTS
+========================================== */
+
+.jp-kids-highlights .jp-sd-benefits-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  border: none;
+  margin-top: 28px;
+}
+
+/* Hospital Logo Colours */
+
+.jp-kids-highlights .jp-sd-benefit-item:nth-child(4n + 1) {
+  --highlight-color: #0e8e97;
+  --highlight-bg: #e7f5f4;
+}
+
+.jp-kids-highlights .jp-sd-benefit-item:nth-child(4n + 2) {
+  --highlight-color: #75913c;
+  --highlight-bg: #edf4e2;
+}
+
+.jp-kids-highlights .jp-sd-benefit-item:nth-child(4n + 3) {
+  --highlight-color: #c49b19;
+  --highlight-bg: #fff6d9;
+}
+
+.jp-kids-highlights .jp-sd-benefit-item:nth-child(4n + 4) {
+  --highlight-color: #9d7bb4;
+  --highlight-bg: #f3eaf8;
+}
+
+/* Premium Cards */
+
+.jp-kids-highlights .jp-sd-benefits-row
+.jp-sd-benefit-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  min-width: 0;
+  min-height: 250px;
+  padding: 28px 22px;
+
+  background: var(--highlight-bg);
+  border: 1px solid rgba(28, 41, 71, 0.06);
+  border-bottom: 4px solid var(--highlight-color);
+  border-radius: 20px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Decorative Circles */
+
+.jp-kids-highlights .jp-sd-benefit-item::before {
+  content: "";
+  position: absolute;
+  top: -55px;
+  right: -45px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--highlight-color);
+  opacity: 0.08;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.jp-kids-highlights .jp-sd-benefit-item::after {
+  content: "";
+  position: absolute;
+  bottom: -45px;
+  left: -45px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--highlight-color);
+  opacity: 0.06;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Card Numbers */
+
+.jp-kids-highlights .jp-sd-benefit-idx {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  margin: 0;
+  color: var(--highlight-color);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Dental Illustration */
+
+.jp-kids-highlight-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 120px;
+  margin-bottom: 18px;
+}
+
+/* Smiling Tooth */
+
+.jp-kids-tooth-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  background: #ffffff;
+  border-radius: 50%;
+  color: var(--highlight-color);
+  box-shadow: 0 8px 24px rgba(28, 41, 71, 0.05);
+  transition: transform 0.35s ease;
+}
+
+.jp-kids-tooth-circle svg {
+  width: 60px;
+  height: 60px;
+}
+
+/* Sparkle Effects */
+
+.jp-kids-sparkle {
+  position: absolute;
+  color: var(--highlight-color);
+  opacity: 0.65;
+  line-height: 1;
+}
+
+.jp-kids-sparkle.sparkle-one {
+  top: 20px;
+  left: 10%;
+  font-size: 24px;
+}
+
+.jp-kids-sparkle.sparkle-two {
+  bottom: 18px;
+  right: 10%;
+  font-size: 20px;
+}
+
+/* Existing Content */
+
+.jp-kids-highlights .jp-sd-benefit-item p {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  line-height: 1.7;
+  color: #1c2947;
+}
+
+/* Hover Animation */
+
+@media (hover: hover) {
+  .jp-kids-highlights .jp-sd-benefit-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(28, 41, 71, 0.08);
+  }
+
+  .jp-kids-highlights
+  .jp-sd-benefit-item:hover
+  .jp-kids-tooth-circle {
+    transform: scale(1.08) rotate(-5deg);
+  }
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 1024px) {
+  .jp-kids-highlights .jp-sd-benefits-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 540px) {
+  .jp-kids-highlights .jp-sd-benefits-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .jp-kids-highlights .jp-sd-benefit-item {
+    min-height: 220px;
+    padding: 24px 20px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-kids-highlights .jp-sd-benefit-item,
+  .jp-kids-tooth-circle {
+    transition: none;
+  }
+
+  .jp-kids-highlights .jp-sd-benefit-item:hover,
+  .jp-kids-highlights
+  .jp-sd-benefit-item:hover
+  .jp-kids-tooth-circle {
+    transform: none;
   }
 }
