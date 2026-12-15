@@ -1,0 +1,380 @@
+.jp-why-section {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 24% 28%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.22) 38%,
+      transparent 68%
+    ),
+    radial-gradient(
+      circle at 76% 48%,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.16) 40%,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #e5f5ea 0%,
+      #d6eedf 50%,
+      #cbe8d6 100%
+    );
+  box-shadow:
+    inset 0 28px 56px rgba(255, 255, 255, 0.65),
+    inset 0 -24px 48px rgba(255, 255, 255, 0.5),
+    0 0 36px rgba(255, 255, 255, 0.65);
+  padding: 76px 24px 92px;
+  overflow: hidden;
+  scroll-margin-top: 84px;
+}
+
+.jp-why-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.jp-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: 48px;
+}
+
+/* Left Column: Heading & Timeline */
+.jp-why-left {
+  position: relative;
+  z-index: 2;
+}
+
+.jp-why-heading {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #0b3944;
+  text-transform: uppercase;
+  margin: 0 0 36px;
+}
+
+.jp-why-timeline {
+  position: relative;
+  --why-gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--why-gap);
+}
+
+.jp-why-item {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vertical line segment connecting each checkmark center to the next (never dangling past item 4) */
+.jp-why-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  bottom: calc(-1 * var(--why-gap) - 18px);
+  width: 1.75px;
+  background: #3d8eb6;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.jp-why-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.jp-why-check-circle {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid #0b3944;
+  background: #ddf2e5;
+  color: #0b3944;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.jp-why-check-circle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.jp-why-item:hover .jp-why-check-circle {
+  background: #0b3944;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.jp-why-item-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-why-item-title {
+  margin: 0;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: clamp(19px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0b2d38;
+}
+
+.jp-why-item-desc {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #1c4452;
+  max-width: 520px;
+}
+
+/* Right Column: Circular Magnifying-Glass Photo Frame */
+.jp-why-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jp-magnifier-wrap {
+  position: relative;
+  width: clamp(310px, 34vw, 430px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Metallic Chrome Outer Bezel */
+.jp-magnifier-ring {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 13px;
+  background: conic-gradient(
+    from 215deg,
+    #f8fafc 0deg,
+    #cbd5e1 42deg,
+    #475569 92deg,
+    #e2e8f0 140deg,
+    #ffffff 178deg,
+    #64748b 228deg,
+    #334155 268deg,
+    #cbd5e1 312deg,
+    #f8fafc 360deg
+  );
+  box-shadow:
+    0 24px 52px rgba(11, 57, 68, 0.24),
+    0 10px 22px rgba(15, 23, 42, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.45);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp-magnifier-wrap:hover .jp-magnifier-ring {
+  transform: scale(1.018);
+}
+
+.jp-magnifier-bezel-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(145deg, #334155 0%, #94a3b8 50%, #1e293b 100%);
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.55);
+}
+
+.jp-magnifier-lens {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8f5f7;
+  box-shadow:
+    inset 0 6px 18px rgba(15, 23, 42, 0.25),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.jp-magnifier-photo {
+  object-fit: cover;
+  object-position: 56% 48%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp-magnifier-wrap:hover .jp-magnifier-photo {
+  transform: scale(1.045);
+}
+
+/* Subtle Optical Glass Glare */
+.jp-magnifier-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 28% 22%,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+/* Angled Metallic Magnifying-Glass Handle */
+.jp-magnifier-handle {
+  position: absolute;
+  left: 81%;
+  top: 81%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  transform-origin: 0 50%;
+  transform: translate(0, -50%) rotate(43deg);
+  pointer-events: none;
+  filter: drop-shadow(0 14px 18px rgba(11, 57, 68, 0.28));
+}
+
+.jp-magnifier-neck {
+  display: block;
+  width: 44px;
+  height: 24px;
+  margin-left: -14px;
+  border-radius: 2px 4px 4px 2px;
+  background: linear-gradient(
+    180deg,
+    #64748b 0%,
+    #f1f5f9 28%,
+    #ffffff 46%,
+    #94a3b8 74%,
+    #334155 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.5);
+}
+
+.jp-magnifier-grip {
+  display: block;
+  width: 112px;
+  height: 36px;
+  margin-left: -2px;
+  border-radius: 7px 14px 14px 7px;
+  background:
+    repeating-linear-gradient(
+      60deg,
+      rgba(15, 23, 42, 0.14) 0px,
+      rgba(15, 23, 42, 0.14) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(
+      180deg,
+      #475569 0%,
+      #cbd5e1 24%,
+      #f8fafc 45%,
+      #94a3b8 72%,
+      #1e293b 100%
+    );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.45);
+}
+
+/* Tablet Breakpoint */
+@media (max-width: 1024px) {
+  .jp-why-section {
+    padding: 64px 22px 76px;
+  }
+
+  .jp-why-grid {
+    gap: 32px;
+  }
+
+  .jp-magnifier-wrap {
+    width: clamp(280px, 36vw, 350px);
+  }
+
+  .jp-magnifier-neck {
+    width: 34px;
+    height: 20px;
+  }
+
+  .jp-magnifier-grip {
+    width: 86px;
+    height: 30px;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 860px) {
+  .jp-why-section {
+    padding: 52px 18px 68px;
+  }
+
+  .jp-why-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .jp-why-heading {
+    margin-bottom: 28px;
+  }
+
+  .jp-why-timeline {
+    --why-gap: 22px;
+  }
+
+  .jp-why-right {
+    padding-bottom: 44px;
+  }
+
+  .jp-magnifier-wrap {
+    width: min(72vw, 290px);
+    margin-right: 34px;
+  }
+
+  .jp-magnifier-ring {
+    padding: 10px;
+  }
+
+  .jp-magnifier-neck {
+    width: 28px;
+    height: 18px;
+  }
+
+  .jp-magnifier-grip {
+    width: 68px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-why-check-circle,
+  .jp-magnifier-ring,
+  .jp-magnifier-photo {
+    transition: none;
+  }
+}

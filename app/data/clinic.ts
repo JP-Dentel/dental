@@ -16,6 +16,7 @@ export const CLINIC_INFO = {
   emergencyNote: "Same-day emergency toothache & dental trauma priority slots",
   // Replace with your live clinic phone & WhatsApp numbers when ready
   phoneDisplay: "Call Clinic Desk",
+  whatsappNumber: "916381367380",
   phoneHref: "/#contact-us",
   whatsappHref: "/#contact-us",
   doctor: {

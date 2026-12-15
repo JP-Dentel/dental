@@ -492,7 +492,7 @@ export default function Header() {
                 }}
               >
                 <Image
-                  src="/assets/logo.jpg"
+                  src="/assets/2.png"
                   alt="JP Dental Care"
                   width={150}
                   height={44}

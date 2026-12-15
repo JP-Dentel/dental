@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -14,6 +15,9 @@ interface PatientReview {
   quote: string;
   avatarTone: "navy" | "teal" | "mint" | "violet";
 }
+
+const GOOGLE_REVIEW_URL =
+  "https://www.google.com/maps/place/JP+Dental+Care/@11.1107436,78.0045257,17z/data=!4m8!3m7!1s0x3babd5991136ad13:0x17b24edccd9a891e!8m2!3d11.1107436!4d78.0071006!9m1!1b1!16s%2Fg%2F11z_w8409y?entry=ttu";
 
 const REVIEWS: PatientReview[] = [
   {
@@ -168,12 +172,14 @@ export default function ReviewsSection() {
             <h2 id="jp-reviews-heading" className="jp-reviews-title">
               Smiles &amp; Stories From Our Happy Families
             </h2>
+
             <p className="jp-reviews-subtitle">
               Hear why parents, children, and multi-generational families trust
               JP Dental Care for calm, gentle dentistry.
             </p>
           </div>
 
+          {/* Google Review Summary */}
           <div className="jp-reviews-summary-card">
             <div className="jp-reviews-google-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" className="jp-reviews-google-icon">
@@ -195,14 +201,18 @@ export default function ReviewsSection() {
                 />
               </svg>
             </div>
+
             <div className="jp-reviews-score-block">
-              <div className="jp-reviews-score-row">
-                <span className="jp-reviews-score-num">4.9</span>
-                <StarRow rating={5} />
-              </div>
-              <span className="jp-reviews-score-caption">
-                Verified Parent &amp; Patient Feedback
-              </span>
+              {/* Write a Review Button Only */}
+              <a
+                href={GOOGLE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="jp-google-write-review"
+              >
+                Write a Review
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -250,9 +260,11 @@ export default function ReviewsSection() {
                     >
                       {review.initials}
                     </div>
+
                     <div className="jp-review-author">
                       <div className="jp-review-name-row">
                         <h3 className="jp-review-name">{review.name}</h3>
+
                         <span
                           className="jp-review-verified"
                           title="Verified Patient"
@@ -267,6 +279,7 @@ export default function ReviewsSection() {
                           </svg>
                         </span>
                       </div>
+
                       <span className="jp-review-meta">
                         {review.relation} · {review.date}
                       </span>
@@ -310,9 +323,7 @@ export default function ReviewsSection() {
                   role="tab"
                   aria-selected={safeIndex === idx}
                   aria-label={`Show reviews starting at card ${idx + 1}`}
-                  className={`jp-reviews-dot ${
-                    safeIndex === idx ? "is-active" : ""
-                  }`}
+                  className={`jp-reviews-dot ${safeIndex === idx ? "is-active" : ""}`}
                   onClick={() => setSlideIndex(idx)}
                 />
               ))}

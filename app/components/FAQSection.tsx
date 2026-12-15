@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -37,7 +38,7 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="relative w-full scroll-mt-24 overflow-hidden bg-[#ffffff] px-5 py-16"
+      className="relative w-full scroll-mt-24 overflow-hidden bg-[#fffaf8] px-5 py-16"
     >
       <div className="mx-auto max-w-[820px]">
         <Reveal className="mb-10 text-center">
@@ -45,6 +46,7 @@ export default function FAQSection() {
           <h2 className="jp-sec-title">
             Kids &amp; Pediatric Dental FAQs
           </h2>
+
           <p className="jp-sec-subtitle mx-auto max-w-2xl">
             Everything parents need to know about gentle, fear-free pediatric
             dental care, cavity prevention, and healthy growing smiles for your
@@ -60,11 +62,10 @@ export default function FAQSection() {
               return (
                 <article
                   key={item.question}
-                  className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
-                    isOpen
-                      ? "border-[#648430] shadow-[0_12px_28px_rgba(100,132,48,0.12)]"
-                      : "border-[#1C2947]/10 shadow-sm hover:-translate-y-0.5 hover:shadow-md"
-                  }`}
+                  className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${isOpen
+                      ? "border-[#E78A9B] shadow-[0_12px_30px_rgba(213,112,135,0.16)]"
+                      : "border-[#F1DDE0] shadow-[0_4px_14px_rgba(36,51,77,0.05)] hover:-translate-y-0.5 hover:border-[#E9B7C1] hover:shadow-[0_8px_20px_rgba(36,51,77,0.09)]"
+                    }`}
                 >
                   <button
                     type="button"
@@ -74,40 +75,40 @@ export default function FAQSection() {
                   >
                     <span className="flex items-center gap-4">
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${
-                          isOpen
-                            ? "bg-[#648430] text-white"
-                            : "bg-[#eef5e4] text-[#648430]"
-                        }`}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${isOpen
+                            ? "bg-[#D96F89] text-white"
+                            : "bg-[#FFF0F2] text-[#C65E78]"
+                          }`}
                       >
                         0{index + 1}
                       </span>
 
-                      <span className="text-[15.5px] font-bold leading-6 text-[#111111]">
+                      <span
+                        className={`text-[15.5px] font-bold leading-6 ${isOpen ? "text-[#C65E78]" : "text-[#24334D]"
+                          }`}
+                      >
                         {item.question}
                       </span>
                     </span>
 
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg font-bold transition-all duration-300 ${
-                        isOpen
-                          ? "rotate-45 bg-[#1C2947] text-white"
-                          : "bg-[#f4f9fb] text-[#111111]"
-                      }`}
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg font-bold transition-all duration-300 ${isOpen
+                          ? "rotate-45 bg-[#24334D] text-white"
+                          : "bg-[#FFF0F2] text-[#C65E78]"
+                        }`}
                     >
                       +
                     </span>
                   </button>
 
                   <div
-                    className={`grid transition-all duration-400 ease-in-out ${
-                      isOpen
+                    className={`grid transition-all duration-400 ease-in-out ${isOpen
                         ? "grid-rows-[1fr] opacity-100"
                         : "grid-rows-[0fr] opacity-0"
-                    }`}
+                      }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="border-t border-[#1C2947]/8 px-6 pb-5 pt-4 pl-[72px] text-[14.5px] leading-7 text-[#4f647a]">
+                      <p className="border-t border-[#F4E3E6] px-6 pb-5 pt-4 pl-[72px] text-[14.5px] leading-7 text-[#64748B]">
                         {item.answer}
                       </p>
                     </div>
