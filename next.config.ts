@@ -1,15 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  experimental: {
-    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
-  },
+  output: "export",
+
   images: {
+    unoptimized: true,
     qualities: [75, 95, 100],
   },
+
   turbopack: {
     rules: {
       "*.css": {

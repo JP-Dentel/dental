@@ -1,8 +1,10 @@
+
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CLINIC_INFO } from "../data/clinic";
 import BookAppointmentButton from "../components/BookAppointmentButton";
+import SelectedServiceContent from "./SelectedServiceContent";
 
 export const metadata: Metadata = {
   title: `Treatments & Services | ${CLINIC_INFO.name}`,
@@ -16,52 +18,27 @@ function ServiceDetailsFallback() {
       <h1 className="mt-5 text-[28px] font-extrabold leading-tight tracking-tight text-[#111111] sm:text-[34px]">
         Our Dental Services
       </h1>
+
       <p className="mx-auto mt-4 max-w-lg text-[15.5px] leading-7 text-[#4f647a]">
         We&apos;re currently preparing detailed treatment guides for{" "}
         <span className="font-semibold text-[#1C2947]">
           Our Dental Services
         </span>
         . Meanwhile, all consultations and clinical treatments are open at{" "}
-        <span className="font-semibold text-[#111111]">{CLINIC_INFO.name}</span>
+        <span className="font-semibold text-[#111111]">
+          {CLINIC_INFO.name}
+        </span>
         , {CLINIC_INFO.city}.
       </p>
     </>
   );
 }
 
-async function SelectedServiceContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string }>;
-}) {
-  const { service } = await searchParams;
-  const selectedService = service?.trim() || "Our Dental Services";
-
-  return (
-    <>
-      <h1 className="mt-5 text-[28px] font-extrabold leading-tight tracking-tight text-[#111111] sm:text-[34px]">
-        {selectedService}
-      </h1>
-
-      <p className="mx-auto mt-4 max-w-lg text-[15.5px] leading-7 text-[#4f647a]">
-        We&apos;re currently preparing detailed treatment guides for{" "}
-        <span className="font-semibold text-[#1C2947]">{selectedService}</span>.
-        Meanwhile, all consultations and clinical treatments are open at{" "}
-        <span className="font-semibold text-[#111111]">{CLINIC_INFO.name}</span>
-        , {CLINIC_INFO.city}.
-      </p>
-    </>
-  );
-}
-
-export default function ServicesUnderConstructionPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string }>;
-}) {
+export default function ServicesUnderConstructionPage() {
   return (
     <main className="flex min-h-[75vh] w-full flex-1 items-center justify-center bg-gradient-to-b from-[#f6f9fb] via-[#ffffff] to-[#eef5e4]/40 px-5 py-20">
       <div className="w-full max-w-[680px] rounded-[28px] border border-[#1C2947]/10 bg-white p-8 text-center shadow-[0_20px_50px_rgba(28,41,71,0.08)] sm:p-12">
+
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eef5e4] text-[#648430] shadow-inner">
           <svg
             viewBox="0 0 24 24"
@@ -82,10 +59,11 @@ export default function ServicesUnderConstructionPage({
         </span>
 
         <Suspense fallback={<ServiceDetailsFallback />}>
-          <SelectedServiceContent searchParams={searchParams} />
+          <SelectedServiceContent />
         </Suspense>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+
           <BookAppointmentButton
             className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e8622c] to-[#d94f1c] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_rgba(232,98,44,0.28)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto"
           >
@@ -98,6 +76,7 @@ export default function ServicesUnderConstructionPage({
           >
             ← Back to Home
           </Link>
+
         </div>
       </div>
     </main>
