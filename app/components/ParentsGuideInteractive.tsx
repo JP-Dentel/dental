@@ -11,6 +11,8 @@ interface ParentGuideItem {
   description: string;
   background: string;
   image: string;
+  isPhoto?: boolean;
+  objectPosition?: string;
 }
 
 const PARENT_GUIDE: ParentGuideItem[] = [
@@ -21,8 +23,9 @@ const PARENT_GUIDE: ParentGuideItem[] = [
     tip: "2 mins twice a day",
     description:
       "Turn morning and bedtime brushing into a cheerful family routine using a soft pediatric toothbrush.",
-    background: "#B5EAE2",
-    image: "/assets/healthy-smiles/daily-oral-care.webp",
+    background: "transparent",
+    image: "/assets/healthy-smiles/daily-oral-care-photo.webp",
+    isPhoto: true,
   },
   {
     id: "regular-checkups",
@@ -31,8 +34,9 @@ const PARENT_GUIDE: ParentGuideItem[] = [
     tip: "Every 6 months",
     description:
       "Routine six-month visits help monitor tooth eruption early and keep children completely comfortable at the clinic.",
-    background: "#E5DDF5",
-    image: "/assets/healthy-smiles/regular-dental-checkups.webp",
+    background: "transparent",
+    image: "/assets/healthy-smiles/regular-checkups-photo.webp",
+    isPhoto: true,
   },
   {
     id: "healthy-food",
@@ -41,8 +45,10 @@ const PARENT_GUIDE: ParentGuideItem[] = [
     tip: "Smile-friendly nutrition",
     description:
       "Encourage crunchy fruits, water after snacks, and balanced meals to build strong, cavity-resistant enamel.",
-    background: "#DCEBFA",
-    image: "/assets/healthy-smiles/healthy-food-habits.webp",
+    background: "transparent",
+    image: "/assets/healthy-smiles/healthy-food-habits-photo.webp",
+    isPhoto: true,
+    objectPosition: "48% center",
   },
 ];
 
@@ -70,6 +76,13 @@ export default function ParentsGuideInteractive({
       id="parents-guide"
       className={`parents-guide-section scroll-mt-24 ${fontClassName}`}
       aria-labelledby="parents-guide-title"
+      style={{
+        paddingTop: "28px",
+        paddingBottom: "22px",
+        marginTop: 0,
+        marginBottom: 0,
+        scrollMarginTop: "110px",
+      }}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") {
           event.preventDefault();
@@ -82,16 +95,34 @@ export default function ParentsGuideInteractive({
     >
       <div className="parents-guide-inner">
 
-        {/* Corrected Section Heading */}
-
-        <header className="parents-guide-heading">
-          <h2 id="parents-guide-title">
-
+        {/* Section Heading */}
+        <header
+          className="parents-guide-heading"
+          style={{
+            width: "100%",
+            maxWidth: "100%",
+            marginTop: 0,
+            marginBottom: "18px",
+            paddingBottom: 0,
+            textAlign: "center",
+          }}
+        >
+          <h2
+            id="parents-guide-title"
+            style={{
+              marginTop: 0,
+              marginBottom: 0,
+              lineHeight: 1.3,
+              fontStyle: "normal",
+            }}
+          >
             <span
               aria-hidden="true"
-              style={{ marginRight: "12px" }}
+              style={{
+                marginRight: "12px",
+              }}
             >
-              🦷
+              ❤️
             </span>
 
             Simple Steps for a Lifetime of{" "}
@@ -104,81 +135,125 @@ export default function ParentsGuideInteractive({
             >
               Healthy Smiles
             </span>
-
           </h2>
 
-          <p>
+          {/* Section Description */}
+          <p
+            style={{
+              width: "100%",
+              maxWidth: "1100px",
+              margin: "10px auto 0",
+              padding: 0,
+              textAlign: "center",
+              lineHeight: 1.6,
+              textWrap: "balance",
+            }}
+          >
             Practical everyday habits that keep your child&apos;s
             teeth strong and every dental visit stress-free.
           </p>
         </header>
 
-        <div className="pg-experience">
+        {/* Main Layout */}
+        <div
+          className="pg-experience"
+          style={{
+            marginTop: 0,
+            marginBottom: 0,
+            paddingTop: 0,
+            paddingBottom: 0,
+            alignItems: "start",
+          }}
+        >
 
           {/* Left Side Image */}
-
-          <div className="pg-visual-column">
-
+          <div
+            className="pg-visual-column"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              gap: 0,
+              marginTop: 0,
+              marginBottom: 0,
+              paddingTop: 0,
+              paddingBottom: 0,
+              minHeight: 0,
+            }}
+          >
+            {/* Arch Shaped Image */}
             <div
-              className="pg-arch"
+              className={`pg-arch${
+                currentStep.isPhoto ? " pg-arch--photo" : ""
+              }`}
               style={{
+                position: "relative",
                 backgroundColor: currentStep.background,
+                marginTop: 0,
+                marginBottom: 0,
+                overflow: "hidden",
               }}
-              aria-live="polite"
             >
-              <Image
-                key={currentStep.id}
-                src={currentStep.image}
-                alt={currentStep.title}
-                width={350}
-                height={350}
-                className="pg-illustration-float pg-step-image"
-              />
+              {currentStep.isPhoto ? (
+                <Image
+                  key={currentStep.id}
+                  src={currentStep.image}
+                  alt={currentStep.title}
+                  fill
+                  sizes="(max-width: 680px) 100vw, 440px"
+                  className="pg-step-photo object-cover"
+                  style={{
+                    objectPosition:
+                      currentStep.objectPosition || "center",
+                  }}
+                  priority
+                />
+              ) : (
+                <Image
+                  key={currentStep.id}
+                  src={currentStep.image}
+                  alt={currentStep.title}
+                  width={350}
+                  height={350}
+                  className="pg-illustration-float pg-step-image"
+                />
+              )}
             </div>
 
-            {/* Step Title */}
-
+            {/* Centered Step Title Without Arrows */}
             <h3
               className="pg-visual-title"
-              key={currentStep.id}
+              aria-live="polite"
+              aria-atomic="true"
+              style={{
+                display: "block",
+                position: "static",
+                width: "100%",
+                textAlign: "center",
+                margin: "8px 0 0",
+                padding: 0,
+                fontSize: "clamp(20px, 1.8vw, 28px)",
+                fontWeight: 700,
+                lineHeight: 1.2,
+                color: "#1C2947",
+              }}
             >
               {stepNumber}. {currentStep.shortTitle}
             </h3>
-
-            {/* Navigation Buttons */}
-
-            <div className="pg-controls">
-
-              <button
-                className="pg-nav-button"
-                type="button"
-                aria-label="Previous healthy smile step"
-                onClick={() => navigateStep(-1)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-              </button>
-
-              <button
-                className="pg-nav-button"
-                type="button"
-                aria-label="Next healthy smile step"
-                onClick={() => navigateStep(1)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </button>
-
-            </div>
           </div>
 
           {/* Right Side Accordion */}
-
           <div
             className="pg-accordion"
+            role="group"
             aria-label="Healthy smile habits"
+            style={{
+              marginTop: 0,
+              marginBottom: 0,
+              paddingTop: 0,
+              paddingBottom: 0,
+            }}
           >
             {PARENT_GUIDE.map((item, index) => {
               const isActive = index === activeStep;
@@ -193,9 +268,8 @@ export default function ParentsGuideInteractive({
                   className="pg-accordion-item"
                   key={item.id}
                 >
-
+                  {/* Accordion Heading */}
                   <h3 className="pg-accordion-heading">
-
                     <button
                       id={`${item.id}-button`}
                       className="pg-accordion-trigger"
@@ -204,51 +278,51 @@ export default function ParentsGuideInteractive({
                       aria-controls={`${item.id}-panel`}
                       onClick={() => setActiveStep(index)}
                     >
-
+                      {/* Step Number */}
                       <span className="pg-accordion-number">
                         {number}
                       </span>
 
+                      {/* Step Name */}
                       <span>{item.title}</span>
 
+                      {/* Plus and Minus Indicator */}
                       <span
                         className="pg-accordion-indicator"
                         aria-hidden="true"
                       >
                         {isActive ? "−" : "+"}
                       </span>
-
                     </button>
-
                   </h3>
 
-                  {isActive && (
-                    <div
-                      id={`${item.id}-panel`}
-                      className="pg-accordion-panel"
-                      role="region"
-                      aria-labelledby={`${item.id}-button`}
-                    >
+                  {/* Accordion Description */}
+                  <div
+                    id={`${item.id}-panel`}
+                    className="pg-accordion-panel"
+                    role="region"
+                    aria-labelledby={`${item.id}-button`}
+                    hidden={!isActive}
+                    style={
+                      !isActive
+                        ? { display: "none" }
+                        : undefined
+                    }
+                  >
+                    <p className="pg-description">
+                      {item.description}
+                    </p>
 
-                      <p
-                        className="pg-description"
-                        key={item.id}
-                      >
-                        {item.description}
-                      </p>
+                    {/* Highlighted Tip */}
+                    <p className="pg-highlight">
+                      <span
+                        className="pg-highlight-dot"
+                        aria-hidden="true"
+                      />
 
-                      <p className="pg-highlight">
-                        <span
-                          className="pg-highlight-dot"
-                          aria-hidden="true"
-                        />
-
-                        {item.tip}
-                      </p>
-
-                    </div>
-                  )}
-
+                      {item.tip}
+                    </p>
+                  </div>
                 </article>
               );
             })}

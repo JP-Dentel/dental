@@ -287,3 +287,109 @@
     right: 10px;
   }
 }
+/* ==========================================
+   Desktop Full Screen Hero Banner
+   ========================================== */
+
+@media (min-width: 1024px) {
+
+  #home.jp-hero-section {
+    position: relative;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  /* Full Available Screen Height */
+
+  #home .jp-hero-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: auto !important;
+
+    min-height: calc(
+      100vh - var(--hero-top-offset, 100px)
+    ) !important;
+
+    min-height: calc(
+      100dvh - var(--hero-top-offset, 100px)
+    ) !important;
+
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  /* Banner Slides */
+
+  #home .jp-hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    overflow: hidden;
+  }
+
+  /* Full Screen Banner Image */
+
+  #home .jp-hero-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  /* Gradient Overlay */
+
+  #home .jp-hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Vertically Centered Content */
+
+  #home .jp-hero-content-wrap {
+    position: relative !important;
+    inset: auto !important;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+    box-sizing: border-box;
+    z-index: 2;
+  }
+
+  #home .jp-hero-content {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Center Navigation Arrows */
+
+  #home .jp-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+
+  #home .jp-hero-arrow:hover {
+    transform: translateY(-50%) scale(1.08);
+  }
+}

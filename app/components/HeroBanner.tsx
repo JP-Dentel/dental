@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+} from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 import { CLINIC_INFO } from "../data/clinic";
@@ -37,17 +43,68 @@ export default function HeroBanner() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % SLIDES.length);
+  const heroRef = useRef<HTMLElement>(null);
+
+  /* Automatic Desktop Height Calculation */
+
+  useEffect(() => {
+    const hero = heroRef.current;
+
+    if (!hero) return;
+
+    const updateHeroHeight = () => {
+      const topOffset =
+        hero.getBoundingClientRect().top + window.scrollY;
+
+      hero.style.setProperty(
+        "--hero-top-offset",
+        `${Math.max(0, topOffset)}px`
+      );
+    };
+
+    updateHeroHeight();
+
+    window.addEventListener("resize", updateHeroHeight);
+    window.addEventListener("load", updateHeroHeight);
+
+    const header = document.querySelector("header");
+
+    const observer = new ResizeObserver(updateHeroHeight);
+
+    if (header) {
+      observer.observe(header);
+    }
+
+    return () => {
+      window.removeEventListener("resize", updateHeroHeight);
+      window.removeEventListener("load", updateHeroHeight);
+      observer.disconnect();
+    };
   }, []);
 
-  const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  /* Next Slide */
+
+  const nextSlide = useCallback(() => {
+    setCurrentIndex(
+      (prev) => (prev + 1) % SLIDES.length
+    );
   }, []);
+
+  /* Previous Slide */
+
+  const prevSlide = useCallback(() => {
+    setCurrentIndex(
+      (prev) => (prev - 1 + SLIDES.length) % SLIDES.length
+    );
+  }, []);
+
+  /* Automatic Sliding */
 
   useEffect(() => {
     if (isPaused) return;
+
     const timer = setInterval(nextSlide, 5500);
+
     return () => clearInterval(timer);
   }, [isPaused, nextSlide]);
 
@@ -55,6 +112,7 @@ export default function HeroBanner() {
 
   return (
     <section
+      ref={heroRef}
       id="home"
       className="jp-hero-section"
       aria-label="JP Dental Care Highlights"
@@ -62,11 +120,15 @@ export default function HeroBanner() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="jp-hero-stage">
-        {/* Panoramic 4K Banner Images */}
+
+        {/* Banner Images */}
+
         {SLIDES.map((slide, index) => (
           <div
             key={slide.id}
-            className={`jp-hero-slide ${index === currentIndex ? "is-active" : ""}`}
+            className={`jp-hero-slide ${
+              index === currentIndex ? "is-active" : ""
+            }`}
             aria-hidden={index !== currentIndex}
           >
             <Image
@@ -82,17 +144,34 @@ export default function HeroBanner() {
           </div>
         ))}
 
-        {/* Warm Left Gradient Overlay */}
-        <div className="jp-hero-overlay" aria-hidden="true" />
+        {/* Warm Gradient Overlay */}
 
-        {/* Upgraded Hero Content over Panoramic Banner */}
+        <div
+          className="jp-hero-overlay"
+          aria-hidden="true"
+        />
+
+        {/* Hero Content */}
+
         <div className="jp-hero-content-wrap">
-          <div className="jp-hero-content" key={activeSlide.id}>
-            <h1 className="jp-hero-title">{activeSlide.title}</h1>
+          <div
+            className="jp-hero-content"
+            key={activeSlide.id}
+          >
+            {/* Heading */}
 
-            <p className="jp-hero-desc">{activeSlide.description}</p>
+            <h1 className="jp-hero-title">
+              {activeSlide.title}
+            </h1>
 
-            {/* Primary & WhatsApp CTAs */}
+            {/* Description */}
+
+            <p className="jp-hero-desc">
+              {activeSlide.description}
+            </p>
+
+            {/* Appointment and WhatsApp Buttons */}
+
             <div className="jp-hero-actions">
               <button
                 type="button"
@@ -112,14 +191,22 @@ export default function HeroBanner() {
               </Link>
             </div>
 
-            {/* Compact Trust Strip */}
+            {/* Trust Strip */}
+
             <div className="jp-hero-trust-strip">
               <span className="jp-hero-trust-item">
-                <span className="jp-hero-trust-dot" aria-hidden="true" />
+                <span
+                  className="jp-hero-trust-dot"
+                  aria-hidden="true"
+                />
                 Kids &amp; Adult Specialists
               </span>
+
               <span className="jp-hero-trust-item">
-                <span className="jp-hero-trust-dot" aria-hidden="true" />
+                <span
+                  className="jp-hero-trust-dot"
+                  aria-hidden="true"
+                />
                 Sterile Modern Suites
               </span>
             </div>
@@ -127,6 +214,7 @@ export default function HeroBanner() {
         </div>
 
         {/* Previous Arrow */}
+
         <button
           type="button"
           className="jp-hero-arrow jp-hero-arrow-prev"
@@ -147,6 +235,7 @@ export default function HeroBanner() {
         </button>
 
         {/* Next Arrow */}
+
         <button
           type="button"
           className="jp-hero-arrow jp-hero-arrow-next"

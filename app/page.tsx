@@ -13,32 +13,143 @@ import BookNowPopup from "./components/BookNowPopup";
 import Reveal from "./components/Reveal";
 import { CLINIC_INFO } from "./data/clinic";
 
-const WHY_AND_TECH_POINTS = [
+type WhyTrustIcon = "care" | "child" | "technology" | "smile";
+
+interface WhyTrustPoint {
+  icon: WhyTrustIcon;
+  title: string;
+  description: string;
+  cardBgClass: string;
+  titleColorClass: string;
+  descColorClass: string;
+  iconColorClass: string;
+  curveColorClass: string;
+}
+
+const WHY_AND_TECH_POINTS: WhyTrustPoint[] = [
   {
     icon: "care",
     title: "Gentle, Comfort-Focused Care",
     description:
       "Unhurried appointments with calm communication so children and anxious adults feel completely relaxed.",
+    cardBgClass: "bg-[#14213D]",
+    titleColorClass: "text-white",
+    descColorClass: "text-white/90",
+    iconColorClass: "text-[#74E8C4]",
+    curveColorClass: "text-white/[0.08]",
   },
   {
     icon: "child",
     title: "Dedicated Kids & Family Suites",
     description:
       "Warm pediatric consultation spaces and a welcoming lounge built for infants, children, and seniors.",
+    cardBgClass: "bg-[#DDF5EB]",
+    titleColorClass: "text-[#14213D]",
+    descColorClass: "text-[#1C2947]/90",
+    iconColorClass: "text-[#0D7A6F]",
+    curveColorClass: "text-[#0D7A6F]/[0.12]",
   },
   {
     icon: "technology",
     title: "Modern Equipment & Sterilization",
     description:
       "Rotary endodontics, soft-tissue lasers, and hospital-grade sterilization protocols for precise care.",
+    cardBgClass: "bg-[#FFECDC]",
+    titleColorClass: "text-[#14213D]",
+    descColorClass: "text-[#1C2947]/90",
+    iconColorClass: "text-[#F45B20]",
+    curveColorClass: "text-[#F45B20]/[0.12]",
   },
   {
     icon: "smile",
     title: "Transparent Treatment Guidance",
     description:
       "Clear explanation of diagnosis, options, and fees upfront before starting any dental procedure.",
+    cardBgClass: "bg-[#E0E9FF]",
+    titleColorClass: "text-[#14213D]",
+    descColorClass: "text-[#1C2947]/90",
+    iconColorClass: "text-[#1D4ED8]",
+    curveColorClass: "text-[#1D4ED8]/[0.12]",
   },
 ];
+
+function renderWhyTrustIcon(icon: WhyTrustIcon) {
+  switch (icon) {
+    case "care":
+      return (
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-11 w-11"
+          aria-hidden="true"
+        >
+          <path d="M26 22.5c-3.8-2.6-6.5-5.3-6.5-8.2a3.8 3.8 0 0 1 6.5-2.6 3.8 3.8 0 0 1 6.5 2.6c0 2.9-2.7 5.6-6.5 8.2Z" />
+          <path d="M7 33v7h5l13-1.5c2.2-.3 4.2-1.2 5.9-2.6l8-6.4a2.3 2.3 0 0 0-3-3.5l-6.4 4.8" />
+          <path d="M7 33l6.5-5.2c1.8-1.4 4.2-1.9 6.4-1.3l6.6 1.8a2.2 2.2 0 0 1-1.1 4.2l-5.9-1.1" />
+        </svg>
+      );
+    case "child":
+      return (
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-11 w-11"
+          aria-hidden="true"
+        >
+          <circle cx="15" cy="14" r="4.5" />
+          <path d="M6.5 31v-2.5a7.5 7.5 0 0 1 11.8-6.1" />
+          <circle cx="33" cy="14" r="4.5" />
+          <path d="M29.7 22.4a7.5 7.5 0 0 1 11.8 6.1V31" />
+          <circle cx="24" cy="24" r="4" />
+          <path d="M16.5 39v-2a7.5 7.5 0 0 1 15 0v2" />
+        </svg>
+      );
+    case "technology":
+      return (
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-11 w-11"
+          aria-hidden="true"
+        >
+          <path d="M18 14.5c3.4-2.2 8.2-1.2 9.4 3.2 1.2 4.3 0 10.2-1.8 15.3-1 2.9-2.2 5-3.8 5-1.7 0-2.2-4-3.8-4s-2.1 4-3.8 4c-1.6 0-2.8-2.1-3.8-5-1.8-5.1-3-11-1.8-15.3 1.2-4.4 6-5.4 9.4-3.2Z" />
+          <path d="M35 8l1 3.2 3.2 1-3.2 1-1 3.2-1-3.2-3.2-1 3.2-1L35 8Z" />
+          <path d="M41.5 18l.7 2.2 2.2.7-2.2.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7.7-2.2Z" />
+        </svg>
+      );
+    case "smile":
+      return (
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-11 w-11"
+          aria-hidden="true"
+        >
+          <path d="M20 11c-6.6 0-12 4.3-12 9.5 0 2.7 1.4 5.1 3.7 6.8l-1.4 4.7 5.2-2.4c1.4.4 2.9.6 4.5.6 6.6 0 12-4.3 12-9.5S26.6 11 20 11Z" />
+          <path d="M31.6 18.2c4.8 1.2 8.4 4.7 8.4 8.8 0 2.2-1.1 4.2-2.9 5.6l1.1 3.9-4.3-2c-1.1.3-2.3.5-3.6.5-4.3 0-8-2.1-9.6-5.1" />
+          <circle cx="15" cy="20.5" r="1.3" fill="currentColor" stroke="none" />
+          <circle cx="20" cy="20.5" r="1.3" fill="currentColor" stroke="none" />
+          <circle cx="25" cy="20.5" r="1.3" fill="currentColor" stroke="none" />
+        </svg>
+      );
+  }
+}
 
 const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
@@ -150,139 +261,116 @@ export default function Home() {
       {/* 7. Why Families Trust JP Dental Care */}
       <section
         id="why-us"
-        className="w-full scroll-mt-24 bg-[#f4f9fb] px-5 py-16"
+        className="w-full scroll-mt-24 bg-[#EDF6FC] px-5 py-14 md:py-16"
       >
         <div className="mx-auto w-full max-w-[1180px]">
-          <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-10 max-w-3xl text-center">
             <h2 className="jp-sec-title">
               <span aria-hidden="true" className="mr-2">
                 💚
               </span>
-              Why Families Trust {CLINIC_INFO.name}
+              <span className="text-[#1C2947]">Why Families Trust</span>{" "}
+              <span className="text-[#000000]">{CLINIC_INFO.name}</span>
             </h2>
-            <p className="jp-sec-subtitle">
+            <p className="jp-sec-subtitle mx-auto max-w-3xl">
               Modern clinical equipment paired with gentle, family-centered care
               in a clean, reassuring environment.
             </p>
           </Reveal>
 
-          <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-            {/* 4 Key Pillars */}
-            <div className="grid gap-5 sm:grid-cols-2">
-              {WHY_AND_TECH_POINTS.map((item, idx) => (
-                <Reveal key={item.icon} delayMs={idx * 80}>
-                  <article className="group flex h-full flex-col rounded-[22px] border border-[#1C2947]/8 bg-white p-6 shadow-[0_8px_24px_rgba(28,41,71,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#648430]/35 hover:shadow-[0_14px_30px_rgba(28,41,71,0.1)]">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#648430] text-white shadow-sm transition-all duration-300 group-hover:bg-[#1C2947]">
-                      {item.icon === "care" && (
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="h-6 w-6"
-                          aria-hidden="true"
-                        >
-                          <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" />
-                          <path d="m8.5 12 2.2 2.2 4.8-4.8" />
-                        </svg>
-                      )}
-                      {item.icon === "child" && (
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="h-6 w-6"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12" cy="8" r="5" />
-                          <path d="M9.5 9h.01M14.5 9h.01" />
-                          <path d="M9.5 12c1.5 1.5 3.5 1.5 5 0" />
-                          <path d="M5 21v-2a7 7 0 0 1 14 0v2Z" />
-                        </svg>
-                      )}
-                      {item.icon === "technology" && (
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="h-6 w-6"
-                          aria-hidden="true"
-                        >
-                          <rect x="3" y="4" width="18" height="13" rx="2" />
-                          <path d="M8 21h8M12 17v4" />
-                          <path d="M7 10h2l1.5 3 2.5-6 1.5 3H17" />
-                        </svg>
-                      )}
-                      {item.icon === "smile" && (
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="h-6 w-6"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12" cy="12" r="9" />
-                          <path d="M8 14s1.5 3 4 3 4-3 4-3" />
-                          <path d="M9 9h.01M15 9h.01" />
-                        </svg>
-                      )}
-                    </div>
+          <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-[38%_minmax(0,1fr)_minmax(0,1fr)] lg:auto-rows-fr">
+            {/* Featured Modern Equipment Suite Card (Left Column, Spans 2 Rows on Desktop) */}
+            <Reveal
+              variant="left"
+              className="h-full sm:col-span-2 lg:col-span-1 lg:row-span-2"
+            >
+              <div className="group relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#14213D] sm:min-h-[380px] lg:min-h-0">
+                <Image
+                  src="/assets/clinic-4.jpg"
+                  alt="Modern sterilized dental treatment suite at JP Dental Care"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 38vw"
+                  className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
 
-                    <h3 className="mt-4 text-lg font-extrabold leading-snug text-[#111111]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-6 text-[#4b5563]">
-                      {item.description}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(20, 33, 61, 0) 44%, rgba(20, 33, 61, 0.72) 70%, rgba(20, 33, 61, 0.96) 100%)",
+                  }}
+                />
 
-            {/* Featured Modern Equipment Suite Photo */}
-            <Reveal variant="right" delayMs={120}>
-              <div className="group relative overflow-hidden rounded-[26px] border border-[#1C2947]/10 bg-white shadow-[0_14px_34px_rgba(28,41,71,0.08)]">
-                <div className="relative aspect-[4/3.6] overflow-hidden bg-[#e8f5f7]">
-                  <Image
-                    src="/assets/clinic-4.jpg"
-                    alt="Modern sterilized dental treatment suite at JP Dental Care"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#648430]">
-                    STERILE CLINICAL SUITE
-                  </span>
-                  <h3 className="mt-1.5 text-xl font-extrabold text-[#111111]">
+                <div className="relative z-10 flex flex-col items-start p-6 sm:p-7">
+                  <h3 className="max-w-[280px] font-heading text-[22px] font-bold leading-[1.2] text-white sm:text-[24px]">
                     Modern Dental Equipment &amp; Hygiene
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-[#4b5563]">
-                    Designed to deliver accurate, calm, and infection-controlled
-                    dental care for children and adults.
-                  </p>
+
                   <Link
                     href="/#contact-us"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#1C2947] hover:text-[#e8622c]"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#F45B20] px-5 py-2.5 text-[14px] font-bold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#df4d15] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <span>Schedule a Clinic Visit</span>
-                    <span aria-hidden="true">→</span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-3.5 w-3.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M4.5 11.5 11.5 4.5" />
+                      <path d="M5.5 4.5h6v6" />
+                    </svg>
                   </Link>
                 </div>
               </div>
             </Reveal>
+
+            {/* 4 Key Feature Cards (2x2 Grid on Right Side) */}
+            {WHY_AND_TECH_POINTS.map((item, idx) => (
+              <Reveal key={item.icon} delayMs={idx * 70} className="h-full">
+                <article
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-[24px] p-6 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${item.cardBgClass}`}
+                >
+                  {/* Top-Right Decorative Smile Curve */}
+                  <svg
+                    viewBox="0 0 180 110"
+                    fill="none"
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-2 -right-2 h-[104px] w-[168px] ${item.curveColorClass}`}
+                  >
+                    <path
+                      d="M14 8C44 92 132 92 172 12"
+                      stroke="currentColor"
+                      strokeWidth="18"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+
+                  <div
+                    className={`relative z-10 inline-flex w-fit origin-left transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${item.iconColorClass}`}
+                  >
+                    {renderWhyTrustIcon(item.icon)}
+                  </div>
+
+                  <h3
+                    className={`relative z-10 mt-5 font-heading text-[20px] font-semibold leading-[1.25] sm:text-[21px] ${item.titleColorClass}`}
+                  >
+                    {item.title}
+                  </h3>
+
+                  <p
+                    className={`relative z-10 mt-2.5 text-[15px] leading-[1.58] ${item.descColorClass}`}
+                  >
+                    {item.description}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

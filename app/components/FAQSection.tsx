@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 
-/* Original FAQ Content */
+/* FAQ Content */
 
 const FAQ_ITEMS = [
   {
@@ -48,7 +48,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-/* Destination Positions */
+/* Illustration Positions */
 
 const POSITIONS = [
   { x: 70, y: 105 },
@@ -61,7 +61,7 @@ const POSITIONS = [
 const ROAD_PATH =
   "M70 105C140 105 155 55 225 55S310 105 380 105S465 55 535 55S620 105 690 105";
 
-/* Reusable Smiling Tooth */
+/* Smiling Tooth Illustration */
 
 function Tooth() {
   return (
@@ -108,9 +108,6 @@ function Tooth() {
 function DentalIllustration({ index }: { index: number }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true">
-
-      {/* 01 - First Visit */}
-
       {index === 0 && (
         <>
           <Tooth />
@@ -133,8 +130,6 @@ function DentalIllustration({ index }: { index: number }) {
         </>
       )}
 
-      {/* 02 - Brave Smiles */}
-
       {index === 1 && (
         <>
           <Tooth />
@@ -147,8 +142,6 @@ function DentalIllustration({ index }: { index: number }) {
           />
         </>
       )}
-
-      {/* 03 - Baby Teeth */}
 
       {index === 2 && (
         <>
@@ -167,8 +160,6 @@ function DentalIllustration({ index }: { index: number }) {
         </>
       )}
 
-      {/* 04 - Cavity Heroes */}
-
       {index === 3 && (
         <>
           <path
@@ -181,8 +172,6 @@ function DentalIllustration({ index }: { index: number }) {
           </g>
         </>
       )}
-
-      {/* 05 - Smile Growth */}
 
       {index === 4 && (
         <>
@@ -218,23 +207,315 @@ function DentalIllustration({ index }: { index: number }) {
 export default function FAQSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const trackRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
   const pathRef = useRef<SVGPathElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
+
   const progressRef = useRef(0);
+
+  const rangeRef = useRef({
+    start: 0,
+    stride: 1,
+  });
 
   const currentItem = FAQ_ITEMS[activeIndex];
 
-  /* Previous and Next Navigation */
+  /* Select FAQ Step */
 
-  function navigate(direction: number) {
-    setActiveIndex(
-      (current) =>
-        (current + direction + FAQ_ITEMS.length) %
-        FAQ_ITEMS.length
+  function selectStep(index: number) {
+    const { start, stride } = rangeRef.current;
+
+    const next = Math.max(
+      0,
+      Math.min(FAQ_ITEMS.length - 1, index)
     );
+
+    setActiveIndex(next);
+
+    window.scrollTo({
+      top: start + (next + 0.5) * stride,
+      behavior: "instant",
+    });
   }
 
-  /* Smooth Movement Along the Curved Road */
+  /* Scroll Based Navigation */
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const panel = panelRef.current;
+
+    if (!track || !panel) return;
+
+    let frame = 0;
+
+    function sync() {
+      frame = 0;
+
+      const { start, stride } = rangeRef.current;
+
+      const index = Math.floor(
+        (window.scrollY - start) / stride
+      );
+
+      setActiveIndex(
+        Math.max(
+          0,
+          Math.min(FAQ_ITEMS.length - 1, index)
+        )
+      );
+    }
+
+    function schedule() {
+      if (!frame) {
+        frame = requestAnimationFrame(sync);
+      }
+    }
+
+    const measure = () => {
+      const height = window.innerHeight;
+
+      const isMobile = window.innerWidth <= 768;
+
+      const header = document.querySelector("header");
+
+      const headerHeight =
+        header && !track.contains(header)
+          ? Math.ceil(
+              header.getBoundingClientRect().height
+            )
+          : 100;
+
+      const top = Math.min(
+        headerHeight,
+        height - panel.offsetHeight
+      );
+
+      /* Reduced Mobile Scroll Distance */
+
+      const stride = isMobile
+        ? 60
+        : Math.round(Math.max(240, height * 0.55));
+
+      track.style.setProperty(
+        "--faq-top",
+        `${top}px`
+      );
+
+      /* Reduced Mobile Scroll Spacer */
+
+      track.style.setProperty(
+        "--faq-run",
+        `${
+          stride *
+          (isMobile
+            ? FAQ_ITEMS.length - 0.5
+            : FAQ_ITEMS.length)
+        }px`
+      );
+
+      rangeRef.current = {
+        start:
+          track.getBoundingClientRect().top +
+          window.scrollY -
+          top,
+        stride,
+      };
+
+      schedule();
+    };
+
+    /* Mouse Scroll Control */
+
+    let lastWheel = -Infinity;
+    let lastDirection = 0;
+    let distance = 0;
+    let moved = false;
+    let movedAt = -Infinity;
+
+    /* Mobile Touch Control */
+
+    let touchY = 0;
+    let touchX = 0;
+    let touchMoved = false;
+
+    function canAdvance(direction: number) {
+      const { start, stride } = rangeRef.current;
+
+      const offset = window.scrollY - start;
+
+      if (
+        offset < -1 ||
+        offset > stride * FAQ_ITEMS.length + 1
+      ) {
+        return false;
+      }
+
+      return direction > 0
+        ? offset < (FAQ_ITEMS.length - 1) * stride
+        : offset >= stride;
+    }
+
+    function advance(direction: number) {
+      const { start, stride } = rangeRef.current;
+
+      const index = Math.max(
+        0,
+        Math.min(
+          FAQ_ITEMS.length - 1,
+          Math.floor(
+            (window.scrollY - start) / stride
+          )
+        )
+      );
+
+      selectStep(index + direction);
+    }
+
+    /* Desktop Mouse Wheel */
+
+    function wheel(event: WheelEvent) {
+      if (
+        event.ctrlKey ||
+        event.shiftKey ||
+        !event.cancelable ||
+        Math.abs(event.deltaX) >= Math.abs(event.deltaY)
+      ) {
+        return;
+      }
+
+      const direction = Math.sign(event.deltaY);
+      const now = performance.now();
+
+      if (
+        now - lastWheel > 180 ||
+        direction !== lastDirection ||
+        (moved && now - movedAt > 600)
+      ) {
+        moved = false;
+        distance = 0;
+      }
+
+      lastWheel = now;
+      lastDirection = direction;
+
+      if (moved) {
+        event.preventDefault();
+        return;
+      }
+
+      if (!canAdvance(direction)) return;
+
+      event.preventDefault();
+
+      distance +=
+        Math.abs(event.deltaY) *
+        (event.deltaMode === 0 ? 1 : 32);
+
+      if (distance >= 24) {
+        movedAt = now;
+        moved = true;
+        advance(direction);
+      }
+    }
+
+    /* Mobile Swipe Start */
+
+    function touchStart(event: TouchEvent) {
+      touchMoved = false;
+
+      touchX = event.touches[0].clientX;
+      touchY = event.touches[0].clientY;
+    }
+
+    /* Mobile Swipe Navigation */
+
+    function touchMove(event: TouchEvent) {
+      if (
+        event.touches.length !== 1 ||
+        !event.cancelable
+      ) {
+        return;
+      }
+
+      const dy =
+        touchY - event.touches[0].clientY;
+
+      if (touchMoved) {
+        event.preventDefault();
+        return;
+      }
+
+      if (
+        Math.abs(dy) <=
+        Math.abs(touchX - event.touches[0].clientX)
+      ) {
+        return;
+      }
+
+      const direction = Math.sign(dy);
+
+      if (!canAdvance(direction)) return;
+
+      event.preventDefault();
+
+      if (Math.abs(dy) >= 32) {
+        touchMoved = true;
+        advance(direction);
+      }
+    }
+
+    track.addEventListener("wheel", wheel, {
+      passive: false,
+    });
+
+    track.addEventListener("touchstart", touchStart, {
+      passive: true,
+    });
+
+    track.addEventListener("touchmove", touchMove, {
+      passive: false,
+    });
+
+    measure();
+
+    const observer = new ResizeObserver(measure);
+
+    observer.observe(panel);
+    observer.observe(document.body);
+
+    window.addEventListener("scroll", schedule, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+
+    return () => {
+      track.removeEventListener("wheel", wheel);
+
+      track.removeEventListener(
+        "touchstart",
+        touchStart
+      );
+
+      track.removeEventListener(
+        "touchmove",
+        touchMove
+      );
+
+      observer.disconnect();
+
+      cancelAnimationFrame(frame);
+
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+    };
+  }, []);
+
+  /* Moving Selection Ring Animation */
 
   useEffect(() => {
     const path = pathRef.current;
@@ -243,16 +524,19 @@ export default function FAQSection() {
     if (!path || !ring) return;
 
     const start = progressRef.current;
-    const target = activeIndex / (FAQ_ITEMS.length - 1);
+
+    const target =
+      activeIndex / (FAQ_ITEMS.length - 1);
 
     const totalLength = path.getTotalLength();
+
     const startTime = performance.now();
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const duration = reducedMotion ? 0 : 650;
+    const duration = reducedMotion ? 0 : 300;
 
     let animationFrame = 0;
 
@@ -260,7 +544,10 @@ export default function FAQSection() {
       const progress =
         duration === 0
           ? 1
-          : Math.min((now - startTime) / duration, 1);
+          : Math.min(
+              (now - startTime) / duration,
+              1
+            );
 
       const eased = 1 - Math.pow(1 - progress, 3);
 
@@ -277,680 +564,629 @@ export default function FAQSection() {
       ring!.setAttribute("cy", String(point.y));
 
       if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate);
+        animationFrame =
+          requestAnimationFrame(animate);
       }
     }
 
     animationFrame = requestAnimationFrame(animate);
 
-    return () => cancelAnimationFrame(animationFrame);
+    return () =>
+      cancelAnimationFrame(animationFrame);
   }, [activeIndex]);
 
   return (
-    <section
-      id="faq"
-      className="jp-kids-faq"
-      aria-labelledby="faq-title"
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          navigate(-1);
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          navigate(1);
-        }
-      }}
+    <div
+      ref={trackRef}
+      className="jp-faq-track"
     >
-      <div className="jp-faq-container">
+      <section
+        ref={panelRef}
+        id="faq"
+        className="jp-kids-faq"
+        aria-labelledby="faq-title"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            selectStep(activeIndex - 1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            selectStep(activeIndex + 1);
+          }
+        }}
+      >
+        <div className="jp-faq-container">
 
-        {/* Original Website Heading Font */}
+          {/* Main Heading */}
 
-        <Reveal className="jp-faq-heading">
-
-          <h2 id="faq-title" className="jp-sec-title">
-            <span
-              aria-hidden="true"
-              className="jp-faq-heading-emoji"
+          <Reveal className="jp-faq-heading">
+            <h2
+              id="faq-title"
+              className="jp-sec-title"
             >
-              🦷
-            </span>{" "}
-            Kids &amp; Pediatric Dental FAQs
-          </h2>
-
-          <p className="jp-sec-subtitle">
-            Everything parents need to know about gentle,
-            fear-free pediatric dental care, cavity
-            prevention, and healthy growing smiles for your
-            little ones.
-          </p>
-
-        </Reveal>
-
-        {/* Curved Adventure Path */}
-
-        <Reveal delayMs={100}>
-          <div className="jp-faq-journey">
-
-            <svg
-              className="jp-faq-road"
-              viewBox="0 0 760 195"
-              aria-hidden="true"
-            >
-              {/* Mint Green Road */}
-
-              <path
-                ref={pathRef}
-                d={ROAD_PATH}
-                fill="none"
-                stroke="#CFE9DF"
-                strokeWidth="22"
-                strokeLinecap="round"
-              />
-
-              {/* White Dashed Line */}
-
-              <path
-                d={ROAD_PATH}
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="2"
-                strokeDasharray="6 8"
-              />
-
-              {/* Moving Selection Indicator */}
-
-              <circle
-                ref={ringRef}
-                cx="70"
-                cy="105"
-                r="44"
-                fill="none"
-                stroke="#0E8E97"
-                strokeWidth="1.7"
-                strokeDasharray="4 4"
-                className="jp-faq-selection-ring"
-              />
-
-            </svg>
-
-            {/* Clickable Dental Destinations */}
-
-            {FAQ_ITEMS.map((item, index) => (
-              <button
-                key={item.topic}
-                type="button"
-                className={`jp-faq-station ${
-                  activeIndex === index
-                    ? "jp-faq-station-active"
-                    : ""
-                }`}
-                style={{
-                  left: `${POSITIONS[index].x / 760 * 100}%`,
-                  top: `${POSITIONS[index].y / 195 * 100}%`,
-                }}
-                aria-label={`Stop ${index + 1}: ${item.topic}`}
-                aria-pressed={activeIndex === index}
-                aria-controls="jp-faq-answer-panel"
-                onClick={() => setActiveIndex(index)}
+              <span
+                aria-hidden="true"
+                className="jp-faq-heading-emoji"
               >
-                <span
-                  className="jp-faq-station-image"
+                🦷
+              </span>{" "}
+
+              Kids &amp; Pediatric Dental FAQs
+            </h2>
+
+            <p className="jp-sec-subtitle">
+              Everything parents need to know about gentle,
+              fear-free pediatric dental care, cavity
+              prevention, and healthy growing smiles for
+              your little ones.
+            </p>
+          </Reveal>
+
+          {/* Curved Adventure Path */}
+
+          <Reveal delayMs={100}>
+            <div className="jp-faq-journey">
+              <svg
+                className="jp-faq-road"
+                viewBox="0 0 760 195"
+                aria-hidden="true"
+              >
+                <path
+                  ref={pathRef}
+                  d={ROAD_PATH}
+                  fill="none"
+                  stroke="#CFE9DF"
+                  strokeWidth="22"
+                  strokeLinecap="round"
+                />
+
+                <path
+                  d={ROAD_PATH}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2"
+                  strokeDasharray="6 8"
+                />
+
+                <circle
+                  ref={ringRef}
+                  cx="70"
+                  cy="105"
+                  r="44"
+                  fill="none"
+                  stroke="#0E8E97"
+                  strokeWidth="2"
+                  strokeDasharray="4 4"
+                  className="jp-faq-selection-ring"
+                />
+              </svg>
+
+              {/* Clickable Illustrations */}
+
+              {FAQ_ITEMS.map((item, index) => (
+                <button
+                  key={item.topic}
+                  type="button"
+                  className={`jp-faq-station ${
+                    activeIndex === index
+                      ? "jp-faq-station-active"
+                      : ""
+                  }`}
                   style={{
-                    backgroundColor: item.color,
+                    left: `${
+                      (POSITIONS[index].x / 760) * 100
+                    }%`,
+                    top: `${
+                      (POSITIONS[index].y / 195) * 100
+                    }%`,
                   }}
+                  aria-label={item.topic}
+                  aria-pressed={activeIndex === index}
+                  aria-controls="jp-faq-answer-panel"
+                  onClick={() => selectStep(index)}
                 >
-                  <DentalIllustration index={index} />
-                </span>
+                  <span
+                    className="jp-faq-station-image"
+                    style={{
+                      backgroundColor: item.color,
+                    }}
+                  >
+                    <DentalIllustration index={index} />
+                  </span>
 
-                <span className="jp-faq-station-number">
-                  {index + 1}
-                </span>
+                  <span className="jp-faq-station-label">
+                    {item.topic}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </Reveal>
 
-                <span className="jp-faq-station-label">
-                  {item.topic}
-                </span>
-
-              </button>
-            ))}
-
-          </div>
-        </Reveal>
-
-        {/* Dynamic Question and Answer */}
-
-        <div
-          id="jp-faq-answer-panel"
-          className="jp-faq-answer-area"
-          aria-live="polite"
-        >
-
-          {/* Changing Bottom Illustration */}
+          {/* Dynamic Question and Answer */}
 
           <div
-            key={`mascot-${activeIndex}`}
-            className="jp-faq-mascot"
-            style={{
-              backgroundColor: currentItem.color,
-            }}
+            id="jp-faq-answer-panel"
+            className="jp-faq-answer-area"
+            aria-live="polite"
+            aria-atomic="true"
           >
-            <DentalIllustration index={activeIndex} />
+            <div
+              key={`mascot-${activeIndex}`}
+              className="jp-faq-mascot"
+              style={{
+                backgroundColor: currentItem.color,
+              }}
+            >
+              <DentalIllustration
+                index={activeIndex}
+              />
+            </div>
+
+            <div
+              key={`answer-${activeIndex}`}
+              className="jp-faq-answer-content"
+            >
+              <p className="jp-faq-stop-label">
+                STOP {activeIndex + 1} —{" "}
+                {currentItem.topic.toUpperCase()}
+              </p>
+
+              <h3 className="jp-sec-title jp-faq-question">
+                {currentItem.question}
+              </h3>
+
+              <p className="jp-faq-answer">
+                {currentItem.answer}
+              </p>
+            </div>
           </div>
 
-          {/* Original Question and Answer */}
+          {/* Footer Without Navigation Arrows */}
 
-          <div
-            key={`answer-${activeIndex}`}
-            className="jp-faq-answer-content"
-          >
-            <p className="jp-faq-stop-label">
-              STOP {activeIndex + 1} —{" "}
-              {currentItem.topic.toUpperCase()}
-            </p>
-
-            {/* Updated Question Heading Font */}
-
-            <h3 className="jp-sec-title jp-faq-question">
-              {currentItem.question}
-            </h3>
-
-            <p className="jp-faq-answer">
-              {currentItem.answer}
-            </p>
-
+          <div className="jp-faq-navigation">
+            <span>Little Smile Adventure</span>
           </div>
         </div>
 
-        {/* Navigation Buttons */}
+        <style>{`
 
-        <div className="jp-faq-navigation">
+          /* Scroll Track */
 
-          <button
-            className="jp-faq-arrow"
-            type="button"
-            aria-label="Previous question"
-            onClick={() => navigate(-1)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          <span>Little Smile Adventure</span>
-
-          <button
-            className="jp-faq-arrow"
-            type="button"
-            aria-label="Next question"
-            onClick={() => navigate(1)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-
-        </div>
-      </div>
-
-      {/* Component-Specific CSS */}
-
-      <style>{`
-
-        /* Main Section */
-
-        #faq.jp-kids-faq {
-          width: 100%;
-          background: #FFFFFF;
-          color: #202B49;
-          font-family: inherit;
-          padding: 28px 5%;
-          scroll-margin-top: 100px;
-          border: none;
-          box-shadow: none;
-          box-sizing: border-box;
-        }
-
-        #faq.jp-kids-faq *,
-        #faq.jp-kids-faq *::before,
-        #faq.jp-kids-faq *::after {
-          box-sizing: border-box;
-        }
-
-        #faq .jp-faq-container {
-          max-width: 1200px;
-          width: 100%;
-          margin: 0 auto;
-        }
-
-        #faq button {
-          font-family: inherit;
-        }
-
-        /* Main Heading - Original Website Typography */
-
-        #faq .jp-faq-heading {
-          text-align: center;
-          margin-bottom: 16px;
-        }
-
-        #faq .jp-faq-heading h2 {
-          margin: 0 0 12px;
-          text-align: center;
-        }
-
-        /* Heading Emoji */
-
-        #faq .jp-faq-heading-emoji {
-          display: inline-block;
-          margin-inline-end: 0.15em;
-          vertical-align: -0.05em;
-        }
-
-        #faq .jp-faq-heading p {
-          max-width: 850px;
-          margin: 0 auto;
-          font-size: 15px;
-          line-height: 1.8;
-          color: #526477;
-        }
-
-        /* Adventure Road */
-
-        #faq .jp-faq-journey {
-          position: relative;
-          width: 100%;
-          max-width: 1100px;
-          aspect-ratio: 760 / 195;
-          margin: 20px auto 12px;
-          background: transparent;
-          border: none;
-          box-shadow: none;
-        }
-
-        #faq .jp-faq-road {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          overflow: visible;
-          background: transparent;
-        }
-
-        #faq .jp-faq-selection-ring {
-          pointer-events: none;
-        }
-
-        /* Interactive Dental Illustrations */
-
-        #faq .jp-faq-station {
-          position: absolute;
-          width: 9.5%;
-          aspect-ratio: 1;
-          padding: 0;
-          transform: translate(-50%, -50%);
-          background: transparent;
-          border: none;
-          border-radius: 50%;
-          cursor: pointer;
-          z-index: 2;
-          transition: scale 0.3s ease;
-        }
-
-        #faq .jp-faq-station:hover {
-          scale: 1.08;
-        }
-
-        #faq .jp-faq-station:focus-visible {
-          outline: 2px solid #0E8E97;
-          outline-offset: 5px;
-        }
-
-        #faq .jp-faq-station-image {
-          width: 100%;
-          height: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border: 3px solid #FFFFFF;
-          padding: 5px;
-          border-radius: 50%;
-          transition: transform 0.3s ease;
-        }
-
-        #faq .jp-faq-station-image svg {
-          width: 100%;
-          height: 100%;
-          display: block;
-        }
-
-        #faq .jp-faq-station-active
-        .jp-faq-station-image {
-          transform: scale(1.04);
-        }
-
-        /* Destination Number */
-
-        #faq .jp-faq-station-number {
-          position: absolute;
-          right: -5%;
-          top: -4%;
-          width: 28%;
-          aspect-ratio: 1;
-          display: grid;
-          place-items: center;
-          border-radius: 50%;
-          color: #FFFFFF;
-          background: #202B49;
-          font-size: 12px;
-          font-weight: 600;
-        }
-
-        /* Destination Label */
-
-        #faq .jp-faq-station-label {
-          position: absolute;
-          top: 122%;
-          left: 50%;
-          transform: translateX(-50%);
-          white-space: nowrap;
-          font-size: 15px;
-          font-weight: 600;
-          color: #202B49;
-          transition: color 0.3s ease;
-        }
-
-        #faq .jp-faq-station-active
-        .jp-faq-station-label {
-          color: #0E8E97;
-        }
-
-        /* Bottom Question and Answer Layout */
-
-        #faq .jp-faq-answer-area {
-          display: grid;
-          grid-template-columns: 150px minmax(0, 1fr);
-          align-items: center;
-          gap: 30px;
-          min-height: 195px;
-          padding: 22px 15px 15px;
-          background: transparent;
-          border-top: 1px solid #CFE9DF;
-        }
-
-        /* Dynamic Bottom Image */
-
-        #faq .jp-faq-mascot {
-          width: 140px;
-          height: 140px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border-radius: 50%;
-          padding: 20px;
-          animation:
-            jpFaqMascotFloat 3.5s ease-in-out infinite;
-        }
-
-        #faq .jp-faq-mascot svg {
-          display: block;
-          width: 100%;
-          height: 100%;
-        }
-
-        /* Question and Answer */
-
-        #faq .jp-faq-answer-content {
-          animation: jpFaqAnswerReveal 0.4s ease both;
-        }
-
-        #faq .jp-faq-stop-label {
-          color: #0E8E97;
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 1px;
-          margin: 0 0 10px;
-        }
-
-        /* UPDATED: SAME FONT AS MAIN HEADING */
-
-        #faq .jp-faq-question {
-          font-size: clamp(18px, 1.8vw, 24px);
-          line-height: 1.5;
-          margin: 0 0 12px;
-          text-align: left;
-        }
-
-        /* Original Answer Font */
-
-        #faq .jp-faq-answer {
-          color: #526477;
-          font-size: 15px;
-          font-weight: 400;
-          line-height: 1.8;
-          margin: 0;
-        }
-
-        /* Navigation */
-
-        #faq .jp-faq-navigation {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-top: 10px;
-        }
-
-        #faq .jp-faq-navigation span {
-          color: #526477;
-          font-size: 13px;
-          font-weight: 500;
-        }
-
-        #faq .jp-faq-arrow {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 42px;
-          height: 42px;
-          border: 1px solid #B8D8D4;
-          border-radius: 50%;
-          background: #FFFFFF;
-          color: #202B49;
-          cursor: pointer;
-          transition: all 0.25s ease;
-        }
-
-        #faq .jp-faq-arrow svg {
-          width: 20px;
-          height: 20px;
-          fill: none;
-          stroke: currentColor;
-          stroke-width: 1.8;
-          stroke-linecap: round;
-          stroke-linejoin: round;
-        }
-
-        #faq .jp-faq-arrow:hover {
-          background: #0E8E97;
-          color: #FFFFFF;
-          border-color: #0E8E97;
-        }
-
-        #faq .jp-faq-arrow:focus-visible {
-          outline: 2px solid #0E8E97;
-          outline-offset: 4px;
-        }
-
-        /* Animations */
-
-        @keyframes jpFaqMascotFloat {
-          0%, 100% {
-            transform: translateY(0);
+          .jp-faq-track {
+            position: relative;
+            width: 100%;
+            flex: none;
+            background: #FFFFFF;
           }
 
-          50% {
-            transform: translateY(-6px);
-          }
-        }
-
-        @keyframes jpFaqAnswerReveal {
-          from {
-            opacity: 0;
-            transform: translateY(6px);
+          .jp-faq-track::after {
+            content: "";
+            display: block;
+            height: var(--faq-run, 0px);
           }
 
-          to {
-            opacity: 1;
-            transform: translateY(0);
+          /* Sticky FAQ Section */
+
+          .jp-faq-track > #faq {
+            position: sticky;
+            top: var(--faq-top, 100px);
           }
-        }
-
-        /* Desktop - Single Screen Layout */
-
-        @media (min-width: 1024px) {
 
           #faq.jp-kids-faq {
-            min-height: calc(100dvh - 100px);
-            display: flex;
-            align-items: center;
+            width: 100%;
+            background: #FFFFFF;
+            color: #202B49;
+            font-family: inherit;
+            padding: 28px 5%;
+            scroll-margin-top: 100px;
+            border: none;
+            box-shadow: none;
+            box-sizing: border-box;
+          }
+
+          #faq.jp-kids-faq *,
+          #faq.jp-kids-faq *::before,
+          #faq.jp-kids-faq *::after {
+            box-sizing: border-box;
           }
 
           #faq .jp-faq-container {
+            max-width: 1200px;
             width: 100%;
-          }
-        }
-
-        /* Compact Laptop Layout */
-
-        @media (min-width: 1024px)
-        and (max-height: 800px) {
-
-          #faq.jp-kids-faq {
-            padding-top: 16px;
-            padding-bottom: 16px;
+            margin: 0 auto;
           }
 
-          #faq .jp-faq-journey {
-            max-width: 900px;
-            margin-top: 12px;
+          #faq button {
+            font-family: inherit;
           }
 
-          #faq .jp-faq-answer-area {
-            min-height: 175px;
-            padding-top: 16px;
+          /* Heading */
+
+          #faq .jp-faq-heading {
+            text-align: center;
+            margin-bottom: 16px;
           }
 
-          #faq .jp-faq-mascot {
-            width: 115px;
-            height: 115px;
-          }
-        }
-
-        /* Tablet Responsive */
-
-        @media (max-width: 768px) {
-
-          #faq.jp-kids-faq {
-            padding: 25px 4%;
-          }
-
-          #faq .jp-faq-heading p {
-            font-size: 13px;
-          }
-
-          #faq .jp-faq-station-label {
-            font-size: 11px;
-          }
-
-          #faq .jp-faq-station-number {
-            font-size: 9px;
-          }
-
-          #faq .jp-faq-answer-area {
-            grid-template-columns: 100px minmax(0, 1fr);
-            gap: 18px;
-          }
-
-          #faq .jp-faq-mascot {
-            width: 95px;
-            height: 95px;
-            padding: 12px;
-          }
-
-          #faq .jp-faq-answer {
-            font-size: 14px;
-          }
-        }
-
-        /* Mobile Responsive */
-
-        @media (max-width: 480px) {
-
-          #faq .jp-faq-journey {
-            margin: 18px auto 15px;
-          }
-
-          #faq .jp-faq-station-image {
-            padding: 1px;
-            border-width: 2px;
-          }
-
-          #faq .jp-faq-station-label {
-            font-size: 9px;
-            white-space: normal;
-            min-width: 52px;
+          #faq .jp-faq-heading h2 {
+            margin: 0 0 12px;
             text-align: center;
           }
 
-          #faq .jp-faq-station-number {
-            font-size: 8px;
+          #faq .jp-faq-heading-emoji {
+            display: inline-block;
+            margin-inline-end: 0.15em;
+            vertical-align: middle;
           }
+
+          #faq .jp-faq-heading p {
+            max-width: 850px;
+            margin: 0 auto;
+            line-height: 1.7;
+            text-align: center;
+          }
+
+          /* Curved Dental Road */
+
+          #faq .jp-faq-journey {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 760 / 195;
+            margin: 20px auto 12px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+          }
+
+          #faq .jp-faq-road {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            background: transparent;
+          }
+
+          #faq .jp-faq-selection-ring {
+            pointer-events: none;
+          }
+
+          /* Dental Illustration Buttons */
+
+          #faq .jp-faq-station {
+            position: absolute;
+            width: 10%;
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 2;
+          }
+
+          #faq .jp-faq-station:focus-visible {
+            outline: 2px solid #0E8E97;
+            outline-offset: 5px;
+            border-radius: 50%;
+          }
+
+          #faq .jp-faq-station-image {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #FFFFFF;
+            padding: 5px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+          }
+
+          #faq .jp-faq-station-image svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+          }
+
+          #faq .jp-faq-station:hover
+          .jp-faq-station-image {
+            transform: scale(1.06);
+          }
+
+          #faq .jp-faq-station-active
+          .jp-faq-station-image {
+            transform: scale(1.04);
+          }
+
+          /* Illustration Labels */
+
+          #faq .jp-faq-station-label {
+            position: absolute;
+            top: 122%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 15px;
+            font-weight: 600;
+            color: #202B49;
+            transition: color 0.3s ease;
+          }
+
+          #faq .jp-faq-station-active
+          .jp-faq-station-label {
+            color: #0E8E97;
+          }
+
+          /* Question and Answer */
 
           #faq .jp-faq-answer-area {
-            grid-template-columns: 75px minmax(0, 1fr);
-            gap: 12px;
-            padding-left: 0;
-            padding-right: 0;
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr);
+            align-items: center;
+            gap: 30px;
+            min-height: 195px;
+            padding: 22px 15px 15px;
+            background: transparent;
+            border-top: 1px solid #CFE9DF;
           }
+
+          /* Bottom Illustration */
 
           #faq .jp-faq-mascot {
-            width: 70px;
-            height: 70px;
-            padding: 8px;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            padding: 20px;
+            animation:
+              jpFaqMascotFloat 3.5s ease-in-out infinite;
           }
 
-          #faq .jp-faq-question {
-            font-size: 16px;
+          #faq .jp-faq-mascot svg {
+            width: 100%;
+            height: 100%;
+            display: block;
           }
 
-          #faq .jp-faq-answer {
-            font-size: 13px;
+          /* Answer Content */
+
+          #faq .jp-faq-answer-content {
+            animation: jpFaqAnswerReveal 0.4s ease both;
           }
 
           #faq .jp-faq-stop-label {
-            font-size: 10px;
+            color: #0E8E97;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.5;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin: 0 0 10px;
+          }
+
+          #faq .jp-faq-question {
+            font-size: clamp(18px, 1.8vw, 24px);
+            line-height: 1.5;
+            margin: 0 0 12px;
+            text-align: left;
+          }
+
+          #faq .jp-faq-answer {
+            color: #526477;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.8;
+            margin: 0;
+          }
+
+          /* Footer Without Arrows */
+
+          #faq .jp-faq-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 10px;
           }
 
           #faq .jp-faq-navigation span {
-            font-size: 11px;
-          }
-        }
-
-        /* Reduced Motion Accessibility */
-
-        @media (prefers-reduced-motion: reduce) {
-
-          #faq .jp-faq-mascot,
-          #faq .jp-faq-answer-content {
-            animation: none;
+            color: #526477;
+            font-size: 13px;
+            font-weight: 500;
           }
 
-          #faq .jp-faq-station,
-          #faq .jp-faq-station-image,
-          #faq .jp-faq-arrow {
-            transition: none;
-          }
-        }
+          /* Animations */
 
-      `}</style>
-    </section>
+          @keyframes jpFaqMascotFloat {
+            0%, 100% {
+              transform: translateY(0);
+            }
+
+            50% {
+              transform: translateY(-6px);
+            }
+          }
+
+          @keyframes jpFaqAnswerReveal {
+            from {
+              opacity: 0;
+              transform: translateY(12px);
+            }
+
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          /* Desktop Layout */
+
+          @media (min-width: 1024px) {
+
+            #faq.jp-kids-faq {
+              min-height: calc(100dvh - 100px);
+              display: flex;
+              align-items: center;
+            }
+
+            #faq .jp-faq-container {
+              width: 100%;
+            }
+          }
+
+          /* Laptop Layout */
+
+          @media (min-width: 1024px)
+          and (max-height: 800px) {
+
+            #faq.jp-kids-faq {
+              padding-top: 16px;
+              padding-bottom: 16px;
+            }
+
+            #faq .jp-faq-journey {
+              max-width: 900px;
+              margin-top: 12px;
+            }
+
+            #faq .jp-faq-answer-area {
+              min-height: 175px;
+              padding-top: 16px;
+            }
+
+            #faq .jp-faq-mascot {
+              width: 115px;
+              height: 115px;
+            }
+          }
+
+          /* Tablet Layout */
+
+          @media (max-width: 768px) {
+
+            #faq.jp-kids-faq {
+              height: auto;
+              min-height: 0;
+              padding: 25px 4% 15px;
+              margin-bottom: 0;
+            }
+
+            #faq .jp-faq-heading p {
+              font-size: 13px;
+            }
+
+            #faq .jp-faq-station-label {
+              font-size: 11px;
+            }
+
+            #faq .jp-faq-answer-area {
+              grid-template-columns: 100px minmax(0, 1fr);
+              gap: 18px;
+              min-height: 0;
+            }
+
+            #faq .jp-faq-mascot {
+              width: 95px;
+              height: 95px;
+              padding: 12px;
+            }
+
+            #faq .jp-faq-answer {
+              font-size: 14px;
+            }
+
+            #faq .jp-faq-navigation {
+              padding-top: 8px;
+              margin-bottom: 0;
+            }
+          }
+
+          /* Mobile Layout */
+
+          @media (max-width: 480px) {
+
+            #faq.jp-kids-faq {
+              height: auto;
+              min-height: 0;
+              padding-bottom: 15px;
+            }
+
+            #faq .jp-faq-journey {
+              margin: 18px auto 25px;
+            }
+
+            #faq .jp-faq-station-image {
+              padding: 1px;
+              border-width: 2px;
+            }
+
+            #faq .jp-faq-station-label {
+              font-size: 9px;
+              white-space: normal;
+              min-width: 52px;
+              text-align: center;
+            }
+
+            #faq .jp-faq-answer-area {
+              grid-template-columns: 75px minmax(0, 1fr);
+              gap: 12px;
+              min-height: 0;
+              padding-left: 0;
+              padding-right: 0;
+            }
+
+            #faq .jp-faq-mascot {
+              width: 70px;
+              height: 70px;
+              padding: 8px;
+            }
+
+            #faq .jp-faq-question {
+              font-size: 16px;
+            }
+
+            #faq .jp-faq-answer {
+              font-size: 13px;
+            }
+
+            #faq .jp-faq-stop-label {
+              font-size: 10px;
+            }
+
+            #faq .jp-faq-navigation {
+              padding-top: 8px;
+              margin-bottom: 0;
+            }
+
+            #faq .jp-faq-navigation span {
+              font-size: 11px;
+            }
+          }
+
+          /* Reduced Motion */
+
+          @media (prefers-reduced-motion: reduce) {
+
+            #faq .jp-faq-mascot,
+            #faq .jp-faq-answer-content {
+              animation: none;
+            }
+
+            #faq .jp-faq-station,
+            #faq .jp-faq-station-image {
+              transition: none;
+            }
+          }
+
+        `}</style>
+      </section>
+    </div>
   );
 }
