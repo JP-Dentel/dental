@@ -1450,3 +1450,43 @@ header .jp-social-link svg {
 /* =========================================
    END OF JP DENTAL CARE GLOBAL CSS
 ========================================= */
+/* Mobile Width Correction */
+
+@media (max-width: 768px) {
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  main,
+  header,
+  main > section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
+  }
+
+}
