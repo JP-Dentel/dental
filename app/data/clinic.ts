@@ -20,8 +20,8 @@ export const CLINIC_INFO = {
   whatsappNumber: "916381367380",
   whatsappHref: "https://wa.me/916381367380",
   doctor: {
-    name: "Dr. Parthipan",
-    qualification: "BDS · Family & Pediatric Dentistry",
+    name: "Dr. Parthipann",
+    qualification: "MDS .  pediatric and Preventive Dentist",
     councilBadge: "Dental Council Registered",
     experienceBadge: "Family & Pediatric Specialist",
     bio: "Dedicated to calm, pain-free dentistry for infants, children, parents, and seniors — combining gentle communication with modern clinical equipment and hospital-grade sterilization.",
