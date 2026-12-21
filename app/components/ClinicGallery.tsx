@@ -5,17 +5,17 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 
 const FEATURED_KIDS_ZONES = [
-  { src: "/assets/clinic-1.jpg", title: "Kid-Friendly Lounge" },
-  { src: "/assets/clinic-2.jpg", title: "Pediatric Play Zone" },
+  { src: "/assets/clinic-1.webp", title: "Kid-Friendly Lounge" },
+  { src: "/assets/clinic-2.webp", title: "Pediatric Play Zone" },
 ];
 
 const SCROLL_PHOTOS = [
   {
-    src: "/assets/clinic-3.jpg",
+    src: "/assets/clinic-3.webp",
     title: "Reception & Waiting Area",
   },
   {
-    src: "/assets/clinic-4.jpg",
+    src: "/assets/clinic-4.webp",
     title: "Adult dental suite",
   },
   {
@@ -23,7 +23,7 @@ const SCROLL_PHOTOS = [
     title: "Kids Play Zone",
   },
   {
-    src: "/assets/clinic-5.jpg",
+    src: "/assets/clinic-5.webp",
     title: "Pediatric Dental Suite",
   },
   {

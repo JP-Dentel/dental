@@ -9,56 +9,56 @@ const ADULT_SERVICES = [
     title: "General & Preventive Dentistry",
     description:
       "Supporting lifelong oral health through routine examinations, professional cleaning and personalised home-care advice.",
-    image: "/assets/treatments/preventive-care.png",
+    image: "/assets/treatments/preventive-care.webp",
   },
   {
     slug: "restorative-dentistry",
     title: "Restorative Dentistry",
     description:
       "Repairing decayed, chipped or worn teeth with tooth-coloured restorations.",
-    image: "/assets/treatments/restorative-care.png",
+    image: "/assets/treatments/restorative-care.webp",
   },
   {
     slug: "root-canal-treatment",
     title: "Root Canal Treatment",
     description:
       "Treatment for infected or irreversibly inflamed pulp that helps save your natural tooth.",
-    image: "/assets/clinic-4.jpg",
+    image: "/assets/clinic-4.webp",
   },
   {
     slug: "crowns-and-bridges",
     title: "Crowns & Bridges",
     description:
       "Custom restorations to protect weak teeth or replace missing ones.",
-    image: "/assets/treatments/tooth-replacement.png",
+    image: "/assets/treatments/tooth-replacement.webp",
   },
   {
     slug: "orthodontics-and-aligners",
     title: "Orthodontics & Aligners",
     description:
       "Braces and clear aligners to improve crowding, spacing and bite.",
-    image: "/assets/clinic-2.jpg",
+    image: "/assets/clinic-2.webp",
   },
   {
     slug: "smile-makeover-and-cosmetic-dentistry",
     title: "Smile Makeover & Cosmetic Dentistry",
     description:
       "Teeth whitening, bonding and veneers planned around your smile.",
-    image: "/assets/treatments/cosmetic-dentistry.png",
+    image: "/assets/treatments/cosmetic-dentistry.webp",
   },
   {
     slug: "dental-implants",
     title: "Dental Implants",
     description:
       "Artificial roots that support crowns, bridges or dentures to replace missing teeth.",
-    image: "/assets/clinic-3.jpg",
+    image: "/assets/clinic-3.webp",
   },
   {
     slug: "dentures-and-removable-prosthodontics",
     title: "Dentures & Removable Prosthodontics",
     description:
       "Full and partial dentures to support chewing, speech and appearance.",
-    image: "/assets/clinic-5.jpg",
+    image: "/assets/clinic-5.webp",
   },
 ];
 
@@ -110,7 +110,7 @@ export default function AdultServicesPage() {
 
         <div className="adult-hero-right">
           <img
-            src="/assets/banner-1.jpg"
+            src="/assets/banner-1.webp"
             alt="Happy family at JP Dental Care"
           />
         </div>
@@ -205,7 +205,7 @@ export default function AdultServicesPage() {
 
         <div className="adult-appt-image">
           <img
-            src="/assets/banner-2.jpg"
+            src="/assets/banner-2.webp"
             alt="JP Dental Care appointment"
           />
         </div>

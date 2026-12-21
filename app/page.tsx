@@ -290,7 +290,7 @@ export default function Home() {
             >
               <div className="group relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#14213D] sm:min-h-[380px] lg:min-h-0">
                 <Image
-                  src="/assets/clinic-4.jpg"
+                  src="/assets/clinic-4.webp"
                   alt="Modern sterilized dental treatment suite at JP Dental Care"
                   fill
                   sizes="(max-width: 1024px) 100vw, 38vw"

@@ -125,7 +125,7 @@ export default function AboutPage() {
 
               <div className="jp-about-hero-frame">
                 <Image
-                  src="/assets/banner-1.jpg"
+                  src="/assets/banner-1.webp"
                   alt="JP Dental Care doctor standing beside modern dental chair"
                   width={1024}
                   height={408}
@@ -159,7 +159,7 @@ export default function AboutPage() {
               <div className="jp-about-story-frame">
 
                 <Image
-                  src="/assets/about/our-story.png"
+                  src="/assets/about/our-story.webp"
                   alt="JP Dental Care doctor standing beside a dental chair"
                   width={1043}
                   height={535}
@@ -386,7 +386,7 @@ export default function AboutPage() {
                 {/* MISSION IMAGE */}
 
                 <image
-                  href="/assets/about/mission.jpg"
+                  href="/assets/about/mission.webp"
                   width="640"
                   height="420"
                   preserveAspectRatio="xMidYMid slice"
@@ -607,7 +607,7 @@ export default function AboutPage() {
                 {/* VISION IMAGE */}
 
                 <image
-                  href="/assets/about/vision.jpg"
+                  href="/assets/about/vision.webp"
                   x="0"
                   y="0"
                   width="400"

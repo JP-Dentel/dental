@@ -31,6 +31,10 @@
   object-position: right 28%;
 }
 
+.jp-hero-img-mobile {
+  display: none;
+}
+
 .jp-hero-overlay {
   position: absolute;
   inset: 0;
@@ -226,16 +230,23 @@
 
   .jp-hero-slide {
     position: relative;
-    height: 215px;
+    height: clamp(235px, 66vw, 310px);
     display: none;
+    overflow: hidden;
   }
 
   .jp-hero-slide.is-active {
     display: block;
   }
 
-  .jp-hero-img {
-    object-position: 82% center;
+  .jp-hero-img-desktop {
+    display: none !important;
+  }
+
+  .jp-hero-img-mobile {
+    display: block !important;
+    object-fit: cover;
+    object-position: center 24%;
   }
 
   .jp-hero-overlay {
@@ -274,7 +285,7 @@
   }
 
   .jp-hero-arrow {
-    top: 107px;
+    top: clamp(117px, 33vw, 155px);
     width: 32px;
     height: 32px;
   }

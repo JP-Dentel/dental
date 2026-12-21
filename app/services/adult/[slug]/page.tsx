@@ -52,7 +52,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Supports bright, clean natural enamel.",
       "Predictable, stress-free preventive maintenance.",
     ],
-    image: "/assets/treatments/adult-1-preventive.jpg",
+    image: "/assets/treatments/adult-1-preventive.webp",
     imageAlt:
       "Smiling Indian woman consulting gently during routine checkup",
   },
@@ -97,7 +97,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Typically completed comfortably in a single appointment.",
       "Restores smooth chewing and sensitivity relief.",
     ],
-    image: "/assets/treatments/adult-2-restorative.jpg",
+    image: "/assets/treatments/adult-2-restorative.webp",
     imageAlt:
       "Confident Indian man smiling warmly with restored natural teeth",
   },
@@ -142,7 +142,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "High precision rotary endodontics completed in 1–2 visits.",
       "Full chewing strength restored once crowned.",
     ],
-    image: "/assets/treatments/adult-3-root-canal.jpg",
+    image: "/assets/treatments/adult-3-root-canal.webp",
     imageAlt:
       "Indian adult patient relaxed while dentist explains root canal care",
   },
@@ -187,7 +187,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Restores confident chewing and clear speech.",
       "Fixed comfort that stays cleanly in place.",
     ],
-    image: "/assets/treatments/adult-4-crowns.jpg",
+    image: "/assets/treatments/adult-4-crowns.webp",
     imageAlt:
       "Poised Indian woman smiling with natural ceramic crowns",
   },
@@ -232,7 +232,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Makes crowded teeth much easier to keep cavity-free.",
       "Planned gently around adult and teen schedules.",
     ],
-    image: "/assets/treatments/adult-5-aligners.jpg",
+    image: "/assets/treatments/adult-5-aligners.webp",
     imageAlt:
       "Smiling Indian woman holding clear orthodontic aligner",
   },
@@ -277,7 +277,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Preserves natural enamel health as priority.",
       "Boosts everyday confidence effortlessly.",
     ],
-    image: "/assets/before-after/case1-after.jpg",
+    image: "/assets/before-after/case1-after.webp",
     imageAlt:
       "Bright natural smile after cosmetic brightening and gap closure",
   },
@@ -322,7 +322,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Helps prevent gradual jawbone shrinkage at missing sites.",
       "Built for long-term durability with standard brushing care.",
     ],
-    image: "/assets/treatments/tooth-replacement.png",
+    image: "/assets/treatments/tooth-replacement.webp",
     imageAlt:
       "Modern dental implant crown restoration preview",
   },
@@ -367,7 +367,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Natural-shade teeth arranged for balanced facial fullness.",
       "Easy daily cleaning and supportive follow-up care.",
     ],
-    image: "/assets/clinic-4.jpg",
+    image: "/assets/clinic-4.webp",
     imageAlt:
       "Sterile modern dental treatment suite for restorative care",
   },

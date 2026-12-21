@@ -184,7 +184,7 @@ export default function ServiceDetailView({
                 : isKidsSedation
                   ? kidsFaqImages[3]
                   : service.faqImage ??
-                    "/assets/treatments/kids-faq.jpg";
+                    "/assets/treatments/kids-faq.webp";
 
   // Select FAQ image for current service
 
@@ -203,10 +203,10 @@ export default function ServiceDetailView({
   // 01. Pediatric Check-ups & Fluoride Care
 
   const pediatricImages = [
-    "/assets/treatments/gentle-dental-assessment.jpg",
-    "/assets/treatments/oral-hygiene-coaching.jpg",
-    "/assets/treatments/fluoride-protection.jpg",
-    "/assets/treatments/follow-up-roadmap.jpg",
+    "/assets/treatments/gentle-dental-assessment.webp",
+    "/assets/treatments/oral-hygiene-coaching.webp",
+    "/assets/treatments/fluoride-protection.webp",
+    "/assets/treatments/follow-up-roadmap.webp",
   ];
 
   // 02. Dental Fillings & Crowns

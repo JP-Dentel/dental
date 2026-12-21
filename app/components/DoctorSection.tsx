@@ -13,7 +13,7 @@ export default function DoctorSection() {
       {/* Desktop Clinic Background */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden lg:block">
         <Image
-          src="/assets/clinic-background.png"
+          src="/assets/clinic-background.webp"
           alt=""
           fill
           sizes="100vw"
@@ -33,7 +33,7 @@ export default function DoctorSection() {
       {/* Desktop Doctor Portrait */}
       <div className="pointer-events-none absolute bottom-0 right-[5%] z-0 hidden h-[94%] w-[40%] lg:block">
         <Image
-          src="/assets/doctor-transparent.png"
+          src="/assets/doctor-transparent.webp"
           alt={CLINIC_INFO.doctor.name}
           fill
           sizes="40vw"
@@ -118,7 +118,7 @@ export default function DoctorSection() {
         <div className="relative mx-auto mb-5 h-[290px] w-full max-w-[600px] overflow-hidden rounded-[20px] bg-white sm:h-[360px] lg:hidden">
           {/* Clinic Background */}
           <Image
-            src="/assets/clinic-background.png"
+            src="/assets/clinic-background.webp"
             alt=""
             fill
             sizes="(max-width: 640px) 100vw, 600px"
@@ -134,7 +134,7 @@ export default function DoctorSection() {
           {/* Centered Doctor Portrait */}
           <div className="absolute inset-x-0 bottom-0 h-[97%]">
             <Image
-              src="/assets/doctor-transparent.png"
+              src="/assets/doctor-transparent.webp"
               alt={CLINIC_INFO.doctor.name}
               fill
               sizes="(max-width: 640px) 90vw, 500px"

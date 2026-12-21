@@ -919,28 +919,28 @@ export default function ReviewsSection() {
         @media (max-width: 639px) {
 
           #review.jp-reviews-section {
-            padding: 35px 5%;
+            padding: 28px 4% 34px;
           }
 
           #review .jp-loop-window {
-            --visible: 1;
-            --avatar: 76px;
-            --gap: 18px;
+            --visible: 1.24;
+            --avatar: 56px;
+            --gap: 14px;
           }
 
           #review .jp-reviews-top {
-            margin-bottom: 12px;
-            gap: 16px;
+            margin-bottom: 10px;
+            gap: 14px;
           }
 
           #review .jp-reviews-title {
-            font-size: 28px;
+            font-size: 26px;
             line-height: 1.25;
           }
 
           #review .jp-reviews-subtitle {
-            font-size: 14px;
-            line-height: 1.65;
+            font-size: 13.5px;
+            line-height: 1.55;
           }
 
           #review .jp-reviews-summary-card {
@@ -955,55 +955,62 @@ export default function ReviewsSection() {
           }
 
           #review .jp-reviews-google-icon {
-            width: 23px;
-            height: 23px;
+            width: 22px;
+            height: 22px;
           }
 
           #review .jp-smile {
-            padding: 22px 20px 85px;
+            padding: 15px 15px 52px;
 
             border-radius:
-              22px 22px 50% 50%
-              / 22px 22px 50px 50px;
+              20px 20px 50% 50%
+              / 20px 20px 36px 36px;
+          }
+
+          #review .jp-review-card-head {
+            gap: 6px;
           }
 
           #review .jp-review-star {
-            width: 17px;
+            width: 14px;
           }
 
           #review .jp-review-rating-text {
-            font-size: 15px;
+            font-size: 13.5px;
           }
 
           #review .jp-review-tag {
-            padding: 6px 10px;
-            font-size: 12px;
-          }
-
-          #review .jp-review-quote {
-            font-size: 15px;
-            line-height: 1.7;
+            padding: 4px 9px;
+            font-size: 11px;
           }
 
           #review .jp-review-quote-mark {
-            width: 34px;
-            height: 34px;
+            width: 24px;
+            height: 24px;
+            margin-top: 8px;
+          }
+
+          #review .jp-review-quote {
+            font-size: 13px;
+            line-height: 1.48;
           }
 
           #review .jp-review-name {
-            font-size: 19px;
+            font-size: 16px;
           }
 
           #review .jp-review-meta {
-            font-size: 14px;
+            margin-top: 3px;
+            font-size: 12px;
           }
 
           #review .jp-review-verified {
-            width: 19px;
+            width: 16px;
           }
 
           #review .jp-review-avatar {
-            border-width: 5px;
+            margin: 0 auto 8px;
+            border-width: 4px;
           }
 
         }
@@ -1014,24 +1021,34 @@ export default function ReviewsSection() {
 
         @media (max-width: 375px) {
 
+          #review .jp-loop-window {
+            --visible: 1.18;
+            --avatar: 52px;
+            --gap: 12px;
+          }
+
           #review .jp-reviews-title {
-            font-size: 25px;
+            font-size: 24px;
+          }
+
+          #review .jp-smile {
+            padding: 14px 14px 48px;
           }
 
           #review .jp-review-tag {
-            font-size: 11px;
+            font-size: 10.5px;
           }
 
           #review .jp-review-star {
-            width: 15px;
+            width: 13px;
           }
 
           #review .jp-review-quote {
-            font-size: 14px;
+            font-size: 12.5px;
           }
 
           #review .jp-review-name {
-            font-size: 17px;
+            font-size: 15px;
           }
 
         }

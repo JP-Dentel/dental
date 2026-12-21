@@ -22,8 +22,8 @@ const SMILE_CASES: SmileCase[] = [
     title: "Gap Closure & Smile Brightening",
     description:
       "Conservative tooth-colored composite bonding paired with enamel-safe brightening for a natural, balanced smile.",
-    beforeImage: "/assets/before-after/case1-before.jpg",
-    afterImage: "/assets/before-after/case1-after.jpg",
+    beforeImage: "/assets/before-after/case1-before.webp",
+    afterImage: "/assets/before-after/case1-after.webp",
     duration: "Single-Visit Aesthetic Care",
   },
   {
@@ -32,8 +32,8 @@ const SMILE_CASES: SmileCase[] = [
     title: "Clear Aligner Smile Alignment",
     description:
       "Gentle removable clear aligner therapy to correct mild crowding and align front teeth without metal brackets.",
-    beforeImage: "/assets/before-after/case2-before.jpg",
-    afterImage: "/assets/before-after/case2-after.jpg",
+    beforeImage: "/assets/before-after/case2-before.webp",
+    afterImage: "/assets/before-after/case2-after.webp",
     duration: "Precision Aligner Guided",
   },
 ];

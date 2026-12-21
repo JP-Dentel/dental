@@ -178,11 +178,6 @@ export default function NoCavityClub() {
 
             <div className="ncc-hero-content">
 
-              <div className="ncc-initiative">
-                <span aria-hidden="true">✦</span>
-                NEW INITIATIVE
-              </div>
-
               <h2
                 id="ncc-title"
                 className="ncc-title"
@@ -250,7 +245,7 @@ export default function NoCavityClub() {
               />
 
               <Image
-                src="/assets/no-cavity-club/mascot.png"
+                src="/assets/no-cavity-club/mascot.webp"
                 alt="Happy tooth mascot wearing a crown with a golden trophy"
                 fill
                 sizes="(max-width: 768px) 220px, 350px"

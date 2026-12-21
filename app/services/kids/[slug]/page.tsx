@@ -86,7 +86,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-1-checkup.jpg",
+    image: "/assets/treatments/kids-1-checkup.webp",
     imageAlt: "Smiling Indian child receiving gentle fluoride checkup",
   },
 
@@ -158,7 +158,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-2-sealants.jpg",
+    image: "/assets/treatments/kids-2-sealants.webp",
     imageAlt:
       "Indian pediatric dentist checking young girl teeth for fissure sealants",
   },
@@ -233,7 +233,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-3-fillings.jpg",
+    image: "/assets/treatments/kids-3-fillings.webp",
     imageAlt:
       "Happy Indian boy smiling with healthy bright teeth in dental chair",
   },
@@ -305,7 +305,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-4-pulpectomy.jpg",
+    image: "/assets/treatments/kids-4-pulpectomy.webp",
     imageAlt:
       "Calm Indian child resting comfortably during pediatric care",
   },
@@ -382,7 +382,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-5-space-maintainer.jpg",
+    image: "/assets/treatments/kids-5-space-maintainer.webp",
     imageAlt:
       "Indian orthodontist guiding preteen boy on tooth alignment model",
   },
@@ -455,7 +455,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-6-habit-care.jpg",
+    image: "/assets/treatments/kids-6-habit-care.webp",
     imageAlt:
       "Smiling Indian child with mother and pediatric dentist",
   },
@@ -527,7 +527,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-7-laser-release.jpg",
+    image: "/assets/treatments/kids-7-laser-release.webp",
     imageAlt:
       "Indian pediatric dentist gently examining happy toddler held by mother",
   },
@@ -601,7 +601,7 @@ const KIDS_SERVICE_DETAILS: KidsServiceEntry[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-8-sedation.jpg",
+    image: "/assets/treatments/kids-8-sedation.webp",
     imageAlt:
       "Joyful Indian child relaxed in calm pastel pediatric suite",
   },

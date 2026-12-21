@@ -51,7 +51,7 @@ const KIDS_SERVICES = [
     title: "Tongue-Tie Assessment & Release",
     description:
       "Function-based assessment of restricted tongue movement and feeding difficulties, with release considered when appropriate.",
-    image: "/assets/treatments/kids-laser.png",
+    image: "/assets/treatments/kids-laser.webp",
   },
   {
     slug: "sedation-special-needs-dentistry",

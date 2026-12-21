@@ -58,7 +58,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-preventive.png",
+    image: "/assets/treatments/kids-preventive.webp",
     imageWidth: 829,
     imageHeight: 691,
     alt: "Child-sized pastel dental toothbrush and pediatric mouth mirror",
@@ -121,7 +121,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-restorative.png",
+    image: "/assets/treatments/kids-restorative.webp",
     imageWidth: 696,
     imageHeight: 553,
     alt: "Glossy baby molar tooth and smooth pediatric ceramic crown",
@@ -184,7 +184,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-orthodontics.png",
+    image: "/assets/treatments/kids-orthodontics.webp",
     imageWidth: 778,
     imageHeight: 614,
     alt: "Translucent pediatric orthodontic dental arch trainer",
@@ -247,7 +247,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-laser.png",
+    image: "/assets/treatments/kids-laser.webp",
     imageWidth: 880,
     imageHeight: 560,
     alt: "Modern soft-tissue pediatric dental laser handpiece",
@@ -316,7 +316,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-preventive.png",
+    image: "/assets/treatments/kids-preventive.webp",
     imageWidth: 829,
     imageHeight: 691,
     alt: "Child-sized pastel dental toothbrush and pediatric mouth mirror",
@@ -381,7 +381,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/kids-restorative.png",
+    image: "/assets/treatments/kids-restorative.webp",
     imageWidth: 696,
     imageHeight: 553,
     alt: "Glossy baby molar tooth and smooth pediatric ceramic crown",
@@ -446,7 +446,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/cosmetic-dentistry.png",
+    image: "/assets/treatments/cosmetic-dentistry.webp",
     imageWidth: 900,
     imageHeight: 612,
     alt: "Crystal-clear orthodontic aligner and teeth whitening tray",
@@ -511,7 +511,7 @@ export const ALL_SERVICES: ServiceDetail[] = [
       },
     ],
 
-    image: "/assets/treatments/tooth-replacement.png",
+    image: "/assets/treatments/tooth-replacement.webp",
     imageWidth: 655,
     imageHeight: 860,
     alt: "Modern titanium dental implant with white ceramic crown",

@@ -16,6 +16,7 @@ import "./HeroBanner.css";
 interface BannerSlide {
   id: string;
   image: string;
+  mobileImage: string;
   alt: string;
   title: string;
   description: string;
@@ -23,19 +24,21 @@ interface BannerSlide {
 
 const SLIDES: BannerSlide[] = [
   {
-    id: "clinic",
-    image: "/assets/banner-1.jpg",
-    alt: "JP Dental Care welcoming reception and waiting lounge",
-    title: "Family & Pediatric Dental Care",
-    description: `Gentle, pain-free dentistry in ${CLINIC_INFO.city} for children, parents, and seniors — combining modern clinical technology with calm, unhurried hospitality.`,
-  },
-  {
     id: "care",
-    image: "/assets/banner-2.jpg",
+    image: "/assets/banner-2.webp",
+    mobileImage: "/assets/banner-2-mobile.webp",
     alt: "JP Dental Care dentist in modern clinical treatment room",
     title: "Gentle Care for Every Bright Smile",
     description:
       "Comprehensive, painless dental treatments for children, parents, and seniors in a calm, hygienic clinical suite.",
+  },
+  {
+    id: "clinic",
+    image: "/assets/banner-1.webp",
+    mobileImage: "/assets/banner-1-mobile.webp",
+    alt: "JP Dental Care welcoming reception and waiting lounge",
+    title: "Family & Pediatric Dental Care",
+    description: `Gentle, pain-free dentistry in ${CLINIC_INFO.city} for children, parents, and seniors — combining modern clinical technology with calm, unhurried hospitality.`,
   },
 ];
 
@@ -139,7 +142,17 @@ export default function HeroBanner() {
               quality={100}
               preload={index === 0}
               loading={index === 0 ? undefined : "eager"}
-              className="jp-hero-img"
+              className="jp-hero-img jp-hero-img-desktop"
+            />
+            <Image
+              src={slide.mobileImage}
+              alt={slide.alt}
+              fill
+              sizes="100vw"
+              quality={100}
+              preload={index === 0}
+              loading={index === 0 ? undefined : "eager"}
+              className="jp-hero-img jp-hero-img-mobile"
             />
           </div>
         ))}
