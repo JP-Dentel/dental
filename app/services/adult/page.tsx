@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import BookAppointmentButton from "../../components/BookAppointmentButton";
 import "./page.css";
@@ -7,56 +8,56 @@ const ADULT_SERVICES = [
     slug: "general-and-preventive-dentistry",
     title: "General & Preventive Dentistry",
     description:
-      "Maintain your oral health with routine dental check-ups, professional cleaning and personalized preventive care.",
+      "Supporting lifelong oral health through routine examinations, professional cleaning and personalised home-care advice.",
     image: "/assets/treatments/preventive-care.png",
   },
   {
     slug: "restorative-dentistry",
     title: "Restorative Dentistry",
     description:
-      "Restore damaged or weakened teeth with carefully planned treatments designed around your individual needs.",
+      "Repairing decayed, chipped or worn teeth with tooth-coloured restorations.",
     image: "/assets/treatments/restorative-care.png",
   },
   {
     slug: "root-canal-treatment",
     title: "Root Canal Treatment",
     description:
-      "Preserve an infected or inflamed tooth with a targeted root canal procedure carried out with precision and care.",
+      "Treatment for infected or irreversibly inflamed pulp that helps save your natural tooth.",
     image: "/assets/clinic-4.jpg",
   },
   {
     slug: "crowns-and-bridges",
     title: "Crowns & Bridges",
     description:
-      "Protect weakened teeth and replace missing ones with well-fitted crowns and bridges crafted for comfort and function.",
+      "Custom restorations to protect weak teeth or replace missing ones.",
     image: "/assets/treatments/tooth-replacement.png",
   },
   {
     slug: "orthodontics-and-aligners",
     title: "Orthodontics & Aligners",
     description:
-      "Improve tooth alignment and correct bite concerns with modern orthodontic options including clear aligners.",
+      "Braces and clear aligners to improve crowding, spacing and bite.",
     image: "/assets/clinic-2.jpg",
   },
   {
     slug: "smile-makeover-and-cosmetic-dentistry",
     title: "Smile Makeover & Cosmetic Dentistry",
     description:
-      "Discover personalized cosmetic dental options designed to enhance the appearance and confidence of your smile.",
+      "Teeth whitening, bonding and veneers planned around your smile.",
     image: "/assets/treatments/cosmetic-dentistry.png",
   },
   {
     slug: "dental-implants",
     title: "Dental Implants",
     description:
-      "Replace missing teeth with implant-supported restorations that look, feel and function like your natural teeth.",
+      "Artificial roots that support crowns, bridges or dentures to replace missing teeth.",
     image: "/assets/clinic-3.jpg",
   },
   {
     slug: "dentures-and-removable-prosthodontics",
     title: "Dentures & Removable Prosthodontics",
     description:
-      "Explore comfortable, well-fitted removable prosthetic options to restore everyday oral function and confidence.",
+      "Full and partial dentures to support chewing, speech and appearance.",
     image: "/assets/clinic-5.jpg",
   },
 ];
@@ -99,7 +100,10 @@ export default function AdultServicesPage() {
             because every smile matters.
           </p>
 
-          <Link href="/#contact-us" className="adult-hero-btn">
+          <Link
+            href="/#contact-us"
+            className="adult-hero-btn"
+          >
             Explore Our Services <ArrowRight />
           </Link>
         </div>
@@ -113,7 +117,10 @@ export default function AdultServicesPage() {
       </section>
 
       {/* BREADCRUMB */}
-      <nav className="adult-breadcrumb" aria-label="Breadcrumb">
+      <nav
+        className="adult-breadcrumb"
+        aria-label="Breadcrumb"
+      >
         <Link href="/">Home</Link>
         <span>/</span>
         <Link href="/#services">Services</Link>
@@ -125,10 +132,14 @@ export default function AdultServicesPage() {
       <section className="adult-services-gallery">
         <div className="adult-gallery-heading">
           <span>JP DENTAL CARE · ADULT SERVICES</span>
+
           <h2>Care for Every Smile</h2>
+
           <p>
-            Professional dental treatments for healthy, confident smiles.
+            Professional dental treatments for healthy,
+            confident smiles.
           </p>
+
           <div className="adult-heading-line" />
         </div>
 
@@ -158,7 +169,10 @@ export default function AdultServicesPage() {
               <div className="adult-u-photo">
                 <div className="adult-u-photo-ring">
                   <div className="adult-u-photo-inner">
-                    <img src={service.image} alt={service.title} />
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                    />
                   </div>
                 </div>
               </div>
@@ -170,16 +184,18 @@ export default function AdultServicesPage() {
       {/* APPOINTMENT */}
       <section className="adult-appt-section">
         <div className="adult-appt-bg">
-          <span className="adult-appt-eyebrow">Book a Visit</span>
+          <span className="adult-appt-eyebrow">
+            Book a Visit
+          </span>
 
           <h2>
             Your smile deserves <em>expert care</em>
           </h2>
 
           <p>
-            Our team is ready to listen, assess your needs and guide you
-            towards the most suitable treatment — at a pace that feels
-            right for you.
+            Our team is ready to listen, assess your needs
+            and guide you towards the most suitable treatment
+            — at a pace that feels right for you.
           </p>
 
           <BookAppointmentButton className="adult-appt-cta">

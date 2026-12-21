@@ -28,10 +28,11 @@ const TABS: { id: ServiceCategory; label: string }[] = [
 
 /* Kids Treatment Cards */
 
+
 const KIDS_ITEMS: ServiceArchItem[] = [
   {
     slug: "pediatric-checkups-fluoride-care",
-    title: "Pediatric Check-ups & Fluoride",
+    title: "Pediatric Check-ups & Fluoride Care",
     image: "/assets/treatments/kids-1-checkup.jpg",
     alt: "Smiling Indian child receiving gentle fluoride checkup at JP Dental Care",
     href: "/services/kids/pediatric-checkups-fluoride-care",
@@ -52,7 +53,7 @@ const KIDS_ITEMS: ServiceArchItem[] = [
   },
   {
     slug: "baby-tooth-pulp-therapy",
-    title: "Baby Tooth Pulp Therapy",
+    title: "Pulp Therapy for Baby Teeth",
     image: "/assets/treatments/kids-4-pulpectomy.jpg",
     alt: "Calm Indian child resting comfortably during gentle pediatric consultation",
     href: "/services/kids/baby-tooth-pulp-therapy",
@@ -60,7 +61,7 @@ const KIDS_ITEMS: ServiceArchItem[] = [
   },
   {
     slug: "space-maintainers-growth-guidance",
-    title: "Space & Growth Guidance",
+    title: "Space Maintainers & Growth Guidance",
     image: "/assets/treatments/kids-5-space-maintainer.jpg",
     alt: "Indian orthodontist guiding preteen boy on tooth alignment model",
     href: "/services/kids/space-maintainers-growth-guidance",
@@ -68,21 +69,21 @@ const KIDS_ITEMS: ServiceArchItem[] = [
   },
   {
     slug: "habit-breaking-appliances",
-    title: "Habit-Breaking Appliances",
+    title: "Oral Habit Guidance & Appliances",
     image: "/assets/treatments/kids-6-habit-care.jpg",
     alt: "Smiling Indian child with mother and pediatric dentist learning healthy dental habits",
     href: "/services/kids/habit-breaking-appliances",
   },
   {
     slug: "laser-tongue-lip-tie-release",
-    title: "Laser Tongue & Lip-Tie Care",
+    title: "Tongue-Tie Assessment & Release",
     image: "/assets/treatments/kids-7-laser-release.jpg",
     alt: "Indian pediatric dentist gently examining happy toddler held by mother",
     href: "/services/kids/laser-tongue-lip-tie-release",
   },
   {
     slug: "sedation-special-needs-dentistry",
-    title: "Sedation & Special Care",
+    title: "Behaviour Support, Sedation & Special Care",
     image: "/assets/treatments/kids-8-sedation.jpg",
     alt: "Joyful Indian child relaxed in calm pastel pediatric suite with caring dentist",
     href: "/services/kids/sedation-special-needs-dentistry",

@@ -877,3 +877,55 @@
     transform: none;
   }
 }
+/* ==========================================
+   PEDIATRIC HOME CARE TIP
+========================================== */
+
+.jp-sd-body-copy + .jp-sd-body-copy {
+  margin-top: 16px;
+}
+
+.jp-sd-home-care-tip {
+  margin-top: 24px;
+  padding: 22px 24px;
+  background: #edf8f5;
+  border: 1px solid #cce9e1;
+  border-left: 4px solid #0e8e97;
+  border-radius: 14px;
+}
+
+.jp-sd-home-care-tip h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #1c2947;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.jp-sd-home-care-tip p {
+  margin: 0;
+  color: #43566a;
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Mobile View */
+
+@media (max-width: 768px) {
+  .jp-sd-home-care-tip {
+    padding: 16px;
+    margin-top: 20px;
+  }
+
+  .jp-sd-home-care-tip h3 {
+    font-size: 18px;
+  }
+
+  .jp-sd-home-care-tip p {
+    font-size: 14px;
+    text-align: left;
+  }
+}

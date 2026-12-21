@@ -275,6 +275,7 @@ const ADULT_SUB_ITEMS = ALL_SERVICES.filter(
 
 // Individual Service Routes
 
+
 const SERVICE_SLUGS: Record<string, string> = {
   "Pediatric Check-ups & Fluoride Care":
     "pediatric-checkups-fluoride-care",
@@ -285,19 +286,19 @@ const SERVICE_SLUGS: Record<string, string> = {
   "Pediatric Fillings & Crowns":
     "pediatric-fillings-and-crowns",
 
-  "Baby Tooth Pulp Therapy (Pulpectomy)":
+  "Pulp Therapy for Baby Teeth (Pulpotomy & Pulpectomy)":
     "baby-tooth-pulp-therapy",
 
   "Space Maintainers & Growth Guidance":
     "space-maintainers-growth-guidance",
 
-  "Habit-Breaking Appliances":
+  "Oral Habit Guidance & Appliances":
     "habit-breaking-appliances",
 
-  "Laser Tongue-Tie & Lip-Tie Release":
+  "Tongue-Tie Assessment & Release":
     "laser-tongue-lip-tie-release",
 
-  "Sedation & Special Needs Dentistry":
+  "Behaviour Support, Sedation & Special Care Dentistry":
     "sedation-special-needs-dentistry",
 
   "General & Preventive Dentistry":
@@ -324,6 +325,7 @@ const SERVICE_SLUGS: Record<string, string> = {
   "Dentures & Removable Prosthodontics":
     "dentures-and-removable-prosthodontics",
 };
+
 
 const getServiceHref = (
   category: "kids" | "adult",

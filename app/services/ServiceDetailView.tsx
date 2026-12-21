@@ -19,8 +19,9 @@ export interface ServiceDetailData {
   title: string;
   subtitle?: string;
   intro: string;
-  overview: string;
-  reassuranceNote: string;
+  overview: string | string[];
+  reassuranceNote?: string;
+  homeCareTip?: string;
   whoTitle: string;
   whoIntro?: string;
   who: string[];
@@ -88,9 +89,7 @@ export default function ServiceDetailView({
 
   const isKidsLaserRelease =
     isKidsCategory &&
-    /laser/i.test(service.title) &&
-    /release|tongue|lip/i.test(service.title);
-
+    /tongue[\s-]*tie|lip[\s-]*tie/i.test(service.title);
   const isKidsSealants =
     isKidsCategory &&
     /sealant/i.test(service.title);
@@ -480,13 +479,34 @@ export default function ServiceDetailView({
 
             <h2>Understanding This Treatment</h2>
 
-            <p className="jp-sd-body-copy">
-              {service.overview}
-            </p>
+            {(Array.isArray(service.overview)
+              ? service.overview
+              : [service.overview]
+            ).map((paragraph, index) => (
+              <p
+                key={index}
+                className="jp-sd-body-copy"
+              >
+                {paragraph}
+              </p>
+            ))}
 
-            <p className="jp-sd-note">
-              {service.reassuranceNote}
-            </p>
+            {service.reassuranceNote && (
+              <p className="jp-sd-note">
+                {service.reassuranceNote}
+              </p>
+            )}
+
+            {service.homeCareTip && (
+              <aside className="jp-sd-home-care-tip">
+                <h3>
+                  <span aria-hidden="true">💡</span>
+                  Home Care Tip
+                </h3>
+
+                <p>{service.homeCareTip}</p>
+              </aside>
+            )}
 
           </div>
 

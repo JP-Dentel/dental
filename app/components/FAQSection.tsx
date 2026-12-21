@@ -5,6 +5,7 @@ import Reveal from "./Reveal";
 
 /* FAQ Content */
 
+
 const FAQ_ITEMS = [
   {
     topic: "First Visit",
@@ -12,7 +13,7 @@ const FAQ_ITEMS = [
     question:
       "At what age should my child have their first pediatric dental visit?",
     answer:
-      "We recommend scheduling your child's first dental check-up around their first birthday or within 6 months of the first baby tooth appearing. Early, gentle check-ups let children get comfortable with our friendly kid-focused team while preventing early childhood cavities.",
+      "A child's first dental visit should be when the first tooth appears, and no later than the first birthday. Early dental visits help monitor tooth development, assess cavity risk and guide parents on healthy oral care habits.",
   },
   {
     topic: "Brave Smiles",
@@ -20,7 +21,7 @@ const FAQ_ITEMS = [
     question:
       "How do you help anxious or nervous children feel calm during treatment?",
     answer:
-      "Our clinic uses Tell-Show-Do behavior guidance, kid-friendly visuals, unhurried appointments, and warm numbing gels before any procedure so children feel relaxed, heard, and fear-free at every visit.",
+      "We use familiarisation visits, child-friendly behaviour guidance and a calm, individualised approach. Additional support, including sedation, may be discussed after medical assessment when appropriate.",
   },
   {
     topic: "Baby Teeth",
@@ -28,7 +29,7 @@ const FAQ_ITEMS = [
     question:
       "Are baby teeth really important if they will eventually fall out?",
     answer:
-      "Yes! Healthy milk teeth guide permanent teeth into the right position, support clear speech, and help children chew nutritious foods properly. Treating baby teeth early prevents painful infections and future crowding.",
+      "Yes! Healthy baby teeth support chewing, speech and appearance, and hold space for permanent teeth. Timely dental care can help restore damaged teeth and support healthy dental development.",
   },
   {
     topic: "Cavity Heroes",
@@ -36,17 +37,18 @@ const FAQ_ITEMS = [
     question:
       "How can we protect our child's permanent molars from cavities?",
     answer:
-      "Routine 6-month check-ups paired with painless Pit & Fissure Sealants and gentle fluoride varnish seal deep chewing grooves on growing molars, dramatically lowering cavity risk during school years.",
+      "Pit & Fissure Sealants are thin protective coatings applied to the grooves of back teeth to help prevent decay. Regular dental check-ups and twice-daily brushing with fluoride toothpaste are also important.",
   },
   {
     topic: "Smile Growth",
     color: "#F7C9CC",
     question:
-      "Do you offer gentle laser tongue-tie release and early bite guidance for kids?",
+      "Do you offer tongue-tie assessment and early bite guidance for kids?",
     answer:
-      "Yes! JP Dental Care provides gentle pediatric laser tongue-tie & lip-tie evaluation, painless baby tooth pulp care (pulpectomy), space maintainers, and habit-breaking appliances to guide healthy jaw and smile growth.",
+      "Yes! JP Dental Care provides function-based tongue-tie assessment, pulp therapy for baby teeth, space maintainers and oral habit guidance. Treatment recommendations are based on each child's individual needs.",
   },
 ];
+
 
 /* Illustration Positions */
 

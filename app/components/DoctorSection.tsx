@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { CLINIC_INFO } from "../data/clinic";
 import Reveal from "./Reveal";
@@ -53,7 +54,6 @@ export default function DoctorSection() {
       >
         {/* Section Heading */}
         <div className="jp-doctor-heading relative mb-4 w-full text-center lg:mb-0 lg:w-[56%] lg:text-left">
-
           <h2
             id="doctor-section-title"
             className="jp-sec-title"
@@ -72,11 +72,9 @@ export default function DoctorSection() {
             <span
               aria-hidden="true"
               className="mr-2 inline-block align-middle lg:hidden"
-            >
-              
-            </span>
+            />
 
-           👨‍⚕️ Dedicated to Creating{" "}
+            👨‍⚕️ Dedicated to Creating{" "}
 
             <span className="lg:relative lg:inline-block">
               Healthy Smiles
@@ -96,7 +94,6 @@ export default function DoctorSection() {
                   strokeLinecap="round"
                 />
               </svg>
-
             </span>
           </h2>
 
@@ -115,12 +112,10 @@ export default function DoctorSection() {
             Compassionate dental care with a focus on comfort,
             trust, and healthy smiles for every family.
           </p>
-
         </div>
 
-        {/* Mobile and Tablet Doctor Image — Unchanged */}
+        {/* Mobile and Tablet Doctor Image */}
         <div className="relative mx-auto mb-5 h-[290px] w-full max-w-[600px] overflow-hidden rounded-[20px] bg-white sm:h-[360px] lg:hidden">
-
           {/* Clinic Background */}
           <Image
             src="/assets/clinic-background.png"
@@ -146,36 +141,32 @@ export default function DoctorSection() {
               className="object-contain object-bottom"
             />
           </div>
-
         </div>
 
         {/* Doctor Information */}
         <div className="jp-doctor-information flex items-center justify-center pb-7 pt-1 sm:pb-8 lg:justify-start lg:pb-0 lg:pt-0">
-
           <div className="w-full max-w-[780px] lg:w-[54%]">
-
             <Reveal variant="up" delayMs={80}>
-
               <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
-               {/* Meet Your Dentist */}
-<div className="mb-3 flex items-center justify-center lg:mb-5 lg:justify-start">
-  <span
-    className="
-      text-[11px]
-      font-extrabold
-      uppercase
-      leading-normal
-      tracking-[0.18em]
-      text-black
-      sm:text-[13px]
-      lg:text-[14px]
-      lg:tracking-[0.24em]
-    "
-  >
-    Meet Your Dentist
-  </span>
-</div>
+                {/* Meet Your Dentist */}
+                <div className="mb-3 flex items-center justify-center lg:mb-5 lg:justify-start">
+                  <span
+                    className="
+                      text-[11px]
+                      font-extrabold
+                      uppercase
+                      leading-normal
+                      tracking-[0.18em]
+                      text-black
+                      sm:text-[13px]
+                      lg:text-[14px]
+                      lg:tracking-[0.24em]
+                    "
+                  >
+                    Meet Your Dentist
+                  </span>
+                </div>
 
                 {/* Doctor Name */}
                 <h3
@@ -260,13 +251,49 @@ export default function DoctorSection() {
                     xl:gap-x-14
                   "
                 >
-
-                  {/* Family Dentistry */}
+                  {/* Pediatric Dental Care - First Position */}
                   <div className="group flex items-center justify-center gap-2 text-[#D94F1C] lg:gap-4">
-
-                    {/* Desktop Premium Icon Background */}
                     <div className="jp-doctor-specialty-icon contents lg:flex">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-6 w-6 shrink-0 lg:h-8 lg:w-8"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M20.84 4.61
+                          A5.5 5.5 0 0 0 13.06 4.61
+                          L12 5.67
+                          L10.94 4.61
+                          A5.5 5.5 0 0 0 3.16 12.39
+                          L12 21.23
+                          L20.84 12.39
+                          A5.5 5.5 0 0 0 20.84 4.61Z"
+                        />
+                      </svg>
+                    </div>
 
+                    <span
+                      className="
+                        text-[13px]
+                        font-bold
+                        sm:text-[15px]
+                        lg:text-[17px]
+                        lg:text-[#222222]
+                        xl:text-[18px]
+                      "
+                    >
+                      Pediatric Dental Care
+                    </span>
+                  </div>
+
+                  {/* Family Dentistry - Second Position */}
+                  <div className="group flex items-center justify-center gap-2 text-[#D94F1C] lg:gap-4">
+                    <div className="jp-doctor-specialty-icon contents lg:flex">
                       <svg
                         viewBox="0 0 32 32"
                         fill="none"
@@ -291,7 +318,6 @@ export default function DoctorSection() {
 
                         <path d="M12 4C15 5 17 7 20 7" />
                       </svg>
-
                     </div>
 
                     <span
@@ -306,64 +332,12 @@ export default function DoctorSection() {
                     >
                       Family Dentistry
                     </span>
-
                   </div>
-
-                  {/* Pediatric Dental Care */}
-                  <div className="group flex items-center justify-center gap-2 text-[#D94F1C] lg:gap-4">
-
-                    {/* Desktop Premium Icon Background */}
-                    <div className="jp-doctor-specialty-icon contents lg:flex">
-
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-6 w-6 shrink-0 lg:h-8 lg:w-8"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M20.84 4.61
-                          A5.5 5.5 0 0 0 13.06 4.61
-                          L12 5.67
-                          L10.94 4.61
-                          A5.5 5.5 0 0 0 3.16 12.39
-                          L12 21.23
-                          L20.84 12.39
-                          A5.5 5.5 0 0 0 20.84 4.61Z"
-                        />
-                      </svg>
-
-                    </div>
-
-                    <span
-                      className="
-                        text-[13px]
-                        font-bold
-                        sm:text-[15px]
-                        lg:text-[17px]
-                        lg:text-[#222222]
-                        xl:text-[18px]
-                      "
-                    >
-                      Pediatric Dental Care
-                    </span>
-
-                  </div>
-
                 </div>
-
               </div>
-
             </Reveal>
-
           </div>
-
         </div>
-
       </div>
 
       {/* DESKTOP ONLY PREMIUM STYLING */}
@@ -478,7 +452,6 @@ export default function DoctorSection() {
         }
 
       `}</style>
-
     </section>
   );
 }

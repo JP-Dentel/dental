@@ -1,3 +1,4 @@
+
 export type ServiceCategory = "kids" | "adult";
 
 export type ServiceCardTheme =
@@ -30,443 +31,537 @@ export interface ServiceDetail {
 }
 
 export const ALL_SERVICES: ServiceDetail[] = [
-  // ── KIDS & SPECIALITY CARE (8 Specialities across 4 Cards) ──────────────────
+  // ==========================================
+  // KIDS & SPECIALITY CARE
+  // ==========================================
+
   {
     slug: "pediatric-preventive-care",
     category: "kids",
     categoryLabel: "Kids & Speciality Care",
     theme: "preventive",
     title: "Pediatric Preventive Care",
+
     shortDesc:
-      "Gentle early check-ups, fluoride varnish, and cavity-blocking sealants for growing smiles.",
+      "Regular dental check-ups, fluoride varnish and protective sealants to support healthy growing smiles.",
+
     specialities: [
       {
         name: "Pediatric Check-ups & Fluoride Care",
         summary:
-          "Fear-free first dental visits, gentle cleanings, and enamel-strengthening fluoride applications tailored for children.",
+          "Regular dental check-ups to monitor your child's oral health and growth, with fluoride varnish recommended based on age and cavity risk.",
       },
       {
         name: "Pit & Fissure Sealants",
         summary:
-          "Quick, painless protective coatings applied over deep molar grooves to block food and bacteria from causing decay.",
+          "Thin protective coatings applied to the grooves of back teeth to help prevent tooth decay.",
       },
     ],
+
     image: "/assets/treatments/kids-preventive.png",
     imageWidth: 829,
     imageHeight: 691,
     alt: "Child-sized pastel dental toothbrush and pediatric mouth mirror",
+
     overview:
-      "Preventive pediatric care helps children build positive, anxiety-free dental habits early in life. Our kid-friendly approach protects primary and newly erupted permanent teeth before cavities ever start.",
+      "Preventive pediatric care supports healthy tooth development and helps identify dental concerns early. Regular check-ups, fluoride toothpaste, fluoride varnish and sealants may help reduce the risk of cavities.",
+
     whoItHelps: [
-      "Toddlers and children coming for their first dental visit",
-      "School-aged children with newly erupted back molars",
-      "Kids prone to early enamel weakness or sugar cavities",
+      "Infants and children due for their first dental visit",
+      "Children needing routine oral health monitoring",
+      "Children with newly erupted permanent molars",
+      "Children at higher risk of cavities",
     ],
+
     careSteps: [
       {
         title: "Friendly Tell-Show-Do Introduction",
         detail:
-          "We introduce instruments gently so children feel relaxed and curious rather than nervous.",
+          "We introduce dental instruments gently and help children become familiar with the dental environment.",
       },
       {
         title: "Gentle Cleaning & Enamel Check",
         detail:
-          "Soft polishing removes plaque while our specialist checks jaw growth and tooth development.",
+          "The dentist assesses oral health, tooth development and cavity risk, with cleaning when appropriate.",
       },
       {
-        title: "Fluoride & Sealant Shield",
+        title: "Fluoride & Sealant Protection",
         detail:
-          "Fast-setting fluoride varnish or protective fissure sealants lock in long-lasting cavity defense.",
+          "Fluoride varnish or protective fissure sealants may be recommended based on the child's individual needs.",
       },
     ],
+
     benefits: [
-      "100% painless and needle-free preventive appointments",
-      "Significantly lowers childhood cavity risk",
-      "Builds lifelong confidence at the dental clinic",
+      "Helps reduce the risk of childhood cavities",
+      "Supports early identification of dental concerns",
+      "Encourages healthy oral care habits",
     ],
   },
+
   {
     slug: "kids-restorative-pulp-care",
     category: "kids",
     categoryLabel: "Kids & Speciality Care",
     theme: "restorative",
     title: "Kids Restorative & Pulp Care",
+
     shortDesc:
-      "Comfortable cavity fillings, pediatric crowns, and baby tooth pulp therapy to save young teeth.",
+      "Pediatric fillings, crowns and pulp therapy to restore and retain affected baby teeth when appropriate.",
+
     specialities: [
       {
         name: "Pediatric Fillings & Crowns",
         summary:
-          "Tooth-colored composite fillings and durable pediatric crowns that restore chewing comfort and natural appearance.",
+          "Restoring damaged or decayed baby teeth to support comfortable chewing, natural function and space for permanent teeth.",
       },
       {
-        name: "Baby Tooth Pulp Therapy (Pulpectomy)",
+        name: "Pulp Therapy for Baby Teeth (Pulpotomy & Pulpectomy)",
         summary:
-          "Gentle nerve treatment that relieves toothache and preserves primary teeth until permanent teeth are ready.",
+          "Specialized care for baby teeth affected by deep decay or injury, helping relieve pain and retain the tooth when appropriate.",
       },
     ],
+
     image: "/assets/treatments/kids-restorative.png",
     imageWidth: 696,
     imageHeight: 553,
     alt: "Glossy baby molar tooth and smooth pediatric ceramic crown",
+
     overview:
-      "Saving primary teeth is essential for proper chewing, speech development, and holding space for permanent teeth. Our child-focused restorative care relieves pain quickly and keeps little patients comfortable.",
+      "Healthy baby teeth support chewing, speech and appearance, and hold space for permanent teeth. Depending on the extent of decay or injury, fillings, crowns, pulpotomy or pulpectomy may be recommended. Some badly damaged teeth may need extraction.",
+
     whoItHelps: [
-      "Children experiencing sensitivity or toothache in baby molars",
-      "Kids with deep cavities requiring gentle nerve protection",
-      "Chipped or fractured front teeth from childhood play",
+      "Children with cavities in baby teeth that need restoration",
+      "Children with chipped, broken or weakened baby teeth",
+      "Children with deep decay involving or close to the pulp",
+      "Children with toothache, swelling or injury where the tooth can still be saved",
     ],
+
     careSteps: [
       {
-        title: "Comfort-First Numbing",
+        title: "Gentle Dental Assessment",
         detail:
-          "Topical soothing gel and gentle techniques keep the child calm and pain-free.",
+          "The dentist evaluates the affected tooth and discusses suitable treatment options with parents.",
       },
       {
-        title: "Conservative Decay Removal",
+        title: "Comfort-Focused Treatment",
         detail:
-          "Only affected tooth structure is cleaned while preserving healthy natural enamel.",
+          "Decay removal or pulp therapy is carried out when appropriate, using local anaesthesia as needed.",
       },
       {
-        title: "Durable Tooth Restoration",
+        title: "Tooth Restoration",
         detail:
-          "A natural-looking filling or protective pediatric crown restores full strength right away.",
+          "A suitable filling or pediatric crown may be placed to restore and protect the treated tooth.",
       },
     ],
+
     benefits: [
-      "Relieves dental discomfort rapidly and gently",
-      "Preserves natural spacing for incoming adult teeth",
-      "Safe, biocompatible materials made for children",
+      "May help relieve dental pain and sensitivity",
+      "Supports chewing and natural tooth function",
+      "Helps retain baby teeth and preserve space for permanent teeth",
     ],
   },
+
   {
     slug: "early-orthodontics-habits",
     category: "kids",
     categoryLabel: "Kids & Speciality Care",
     theme: "cosmetic",
     title: "Early Orthodontics & Habits",
+
     shortDesc:
-      "Space maintainers, jaw growth guidance, and gentle habit-breaking appliances for children.",
+      "Space maintainers, growth monitoring and positive oral habit guidance for children.",
+
     specialities: [
       {
         name: "Space Maintainers & Growth Guidance",
         summary:
-          "Custom retainers that hold space when a baby tooth is lost early so adult teeth erupt in healthy alignment.",
+          "Monitoring tooth eruption and jaw growth, with custom space maintainers when needed to support healthy dental development.",
       },
       {
-        name: "Habit-Breaking Appliances",
+        name: "Oral Habit Guidance & Appliances",
         summary:
-          "Kid-comfortable oral appliances that gently discourage thumb sucking, tongue thrusting, and mouth breathing.",
+          "Positive coaching and suitable appliances when needed to address persistent oral habits affecting dental development.",
       },
     ],
+
     image: "/assets/treatments/kids-orthodontics.png",
     imageWidth: 778,
     imageHeight: 614,
     alt: "Translucent pediatric orthodontic dental arch trainer",
+
     overview:
-      "Evaluating jaw growth and tooth spacing early lets us guide erupting teeth smoothly, often reducing or simplifying braces later in adolescence.",
+      "Monitoring tooth eruption and jaw growth helps identify crowding and bite concerns early. Space maintainers may be recommended after early baby tooth loss. Persistent oral habits are assessed and managed through positive coaching, with appliances when appropriate. Mouth breathing may require assessment by an ENT specialist.",
+
     whoItHelps: [
-      "Children who lost a baby molar prematurely",
-      "Kids aged 6–12 showing crowding, crossbites, or protruding front teeth",
-      "Children struggling to stop thumb-sucking or tongue-thrusting habits",
+      "Children who have lost a baby molar or canine early",
+      "Children with developing crowding or bite concerns",
+      "Children still sucking a thumb, finger or pacifier beyond age 3",
+      "Children with tongue-thrust or mouth-breathing habits",
     ],
+
     careSteps: [
       {
         title: "Growth & Bite Assessment",
         detail:
-          "We evaluate jaw balance, airway posture, and eruption paths gently.",
+          "The dentist assesses tooth eruption, jaw development, spacing and persistent oral habits.",
       },
       {
-        title: "Custom Kid-Sized Fit",
+        title: "Personalised Guidance",
         detail:
-          "Smooth, lightweight appliances are fabricated for easy speaking and eating.",
+          "Positive coaching and suitable custom appliances may be recommended based on the child's needs.",
       },
       {
         title: "Periodic Growth Monitoring",
         detail:
-          "Quick check-ups ensure permanent teeth move smoothly into their ideal positions.",
+          "Regular follow-up visits help monitor progress, tooth eruption and appliance suitability.",
       },
     ],
+
     benefits: [
-      "Prevents severe crowding before permanent teeth emerge",
-      "Supports healthy facial and jaw arch development",
-      "Gentle, non-intrusive habit correction",
+      "Helps identify developing crowding and bite concerns",
+      "Supports appropriate space management for permanent teeth",
+      "Encourages positive oral habit changes",
     ],
   },
+
   {
     slug: "laser-speciality-care",
     category: "kids",
     categoryLabel: "Kids & Speciality Care",
     theme: "replacement",
     title: "Laser & Speciality Care",
+
     shortDesc:
-      "Precision laser tongue-tie release, gentle sedation, and specialized care for anxious children.",
+      "Function-based tongue-tie assessment, behaviour support, sedation and individualised special care dentistry.",
+
     specialities: [
       {
-        name: "Laser Tongue-Tie & Lip-Tie Release",
+        name: "Tongue-Tie Assessment & Release",
         summary:
-          "Suture-free, minimal-bleeding soft-tissue laser release that improves infant feeding, speech clarity, and comfort.",
+          "Function-based assessment of restricted tongue movement and feeding difficulties, with release considered when appropriate.",
       },
       {
-        name: "Sedation & Special Needs Dentistry",
+        name: "Behaviour Support, Sedation & Special Care Dentistry",
         summary:
-          "Calm, tailored behavioral and sedation support so anxious children and patients with special needs receive safe care.",
+          "Individualised dental care for children with dental anxiety, sensory sensitivities or special healthcare needs.",
       },
     ],
+
     image: "/assets/treatments/kids-laser.png",
     imageWidth: 880,
     imageHeight: 560,
     alt: "Modern soft-tissue pediatric dental laser handpiece",
+
     overview:
-      "Some young patients need specialized clinical support beyond routine care. Using modern soft-tissue laser technology and calm sedation protocols, we deliver safe, stress-free care for infants, kids, and special needs patients.",
+      "Not every tongue-tie needs release. Functional assessment and coordination with pediatricians or lactation consultants help determine appropriate care. Children with dental anxiety, sensory sensitivities or special healthcare needs may benefit from individualised behaviour guidance. Sedation or general anaesthesia may be discussed after medical assessment when appropriate.",
+
     whoItHelps: [
-      "Infants and children with tongue-tie or lip-tie affecting feeding or speech",
-      "Young children with high dental fear or strong gag reflex",
-      "Children with special healthcare or sensory needs",
+      "Infants with persistent feeding difficulties despite lactation support",
+      "Children whose tongue restriction affects function after specialist assessment",
+      "Children with significant dental fear or anxiety",
+      "Children with special healthcare needs or sensory sensitivities",
+      "Very young children needing extensive treatment",
     ],
+
     careSteps: [
       {
         title: "Specialist Evaluation",
         detail:
-          "Thorough functional check of tongue mobility, comfort, and medical history.",
+          "The dental team reviews functional concerns, medical history and the child's individual support needs.",
       },
       {
-        title: "Precision Gentle Procedure",
+        title: "Individualised Care Planning",
         detail:
-          "Modern soft-tissue laser or calm sedation minimizes discomfort and healing time.",
+          "Suitable care options are discussed with parents, including non-surgical support, release or behaviour guidance when appropriate.",
       },
       {
-        title: "Guided Recovery Support",
+        title: "Supportive Follow-up",
         detail:
-          "Clear aftercare exercises and parent follow-up ensure smooth healing.",
+          "Parents receive appropriate aftercare guidance and follow-up recommendations based on the treatment provided.",
       },
     ],
+
     benefits: [
-      "Minimal bleeding, no stitches, and rapid recovery",
-      "Compassionate sensory-friendly clinic environment",
-      "Safe protocols overseen by experienced pediatric specialists",
+      "Supports function-based treatment decisions",
+      "Provides individualised sensory-aware care",
+      "Encourages informed parental involvement and specialist coordination",
     ],
   },
 
-  // ── ADULT & FAMILY (8 Specialities across 4 Cards) ──────────────────────────
+  // ==========================================
+  // ADULT & FAMILY SERVICES
+  // UPDATED CLIENT CONTENT
+  // ==========================================
+
   {
     slug: "general-preventive-care",
     category: "adult",
     categoryLabel: "Adult & Family",
     theme: "preventive",
     title: "General & Preventive Care",
+
     shortDesc:
-      "Comprehensive check-ups, ultrasonic cleaning, and everyday restorative care for the whole family.",
+      "Routine examinations, professional cleaning and tooth-coloured restorations to support lifelong oral health.",
+
     specialities: [
       {
         name: "General & Preventive Dentistry",
         summary:
-          "Thorough oral exams, digital diagnostics, ultrasonic scaling, and gum care to stop issues early.",
+          "Supporting lifelong oral health through routine examinations, professional cleaning and personalised home-care advice.",
       },
       {
         name: "Restorative Dentistry",
         summary:
-          "Natural tooth-colored composite fillings and conservative repairs that keep teeth strong and cavity-free.",
+          "Repairing decayed, chipped or worn teeth with tooth-coloured restorations.",
       },
     ],
+
     image: "/assets/treatments/kids-preventive.png",
     imageWidth: 829,
     imageHeight: 691,
     alt: "Child-sized pastel dental toothbrush and pediatric mouth mirror",
+
     overview:
-      "Routine preventive visits and timely conservative fillings are the foundation of lifelong oral health. We help adults and seniors protect natural teeth, prevent gum disease, and avoid complex dental emergencies.",
+      "Regular check-ups help detect tooth decay, gum disease and tooth wear early, often before they cause discomfort. Restorative care rebuilds damaged tooth structure while preserving as much healthy tooth as possible. Fillings are shade-matched to blend closely with your natural teeth. Your dentist will advise how often to return, based on your oral health and risk.",
+
     whoItHelps: [
-      "Adults and seniors due for a 6-month dental check-up and scaling",
-      "Patients noticing bleeding gums, tartar buildup, or sensitivity",
-      "Anyone with small-to-moderate cavities needing natural-looking fillings",
+      "Adults needing routine check-ups and professional cleaning",
+      "People with bleeding gums, tartar or tooth stains",
+      "People with a higher risk of decay or gum disease",
+      "People with cavities or chipped edges",
+      "People with worn, broken or leaking fillings",
+      "People with weakened or sensitive teeth, after assessment",
     ],
+
     careSteps: [
       {
         title: "Comprehensive Oral Screening",
         detail:
-          "Careful inspection of teeth, gums, and bite alignment with clear explanations.",
+          "Assessment of teeth, gums and existing restorations to identify oral health concerns.",
       },
       {
-        title: "Ultrasonic Scaling & Polishing",
+        title: "Professional Cleaning",
         detail:
-          "Gentle removal of plaque, calculus, and surface stains for fresh, healthy gums.",
+          "Professional cleaning and personalised home-care advice based on individual oral health needs.",
       },
       {
-        title: "Precision Tooth-Colored Repair",
+        title: "Tooth-Coloured Restoration",
         detail:
-          "Seamless shade-matched composite fillings restore chipped or decayed teeth invisibly.",
+          "Suitable shade-matched restorations to repair damaged teeth when required.",
       },
     ],
+
     benefits: [
-      "Protects natural teeth and prevents gum recession",
-      "Fresh breath and brighter, stain-free teeth",
-      "Transparent, preventive-first treatment plans",
+      "Supports early detection of dental concerns",
+      "Helps preserve healthy tooth structure",
+      "Supports lifelong oral health",
     ],
   },
+
   {
     slug: "restorative-root-canal-care",
     category: "adult",
     categoryLabel: "Adult & Family",
     theme: "restorative",
     title: "Restorative & Root Canal Care",
+
     shortDesc:
-      "Painless single-sitting root canal therapy and custom ceramic crowns & bridges to save damaged teeth.",
+      "Root canal treatment, crowns and bridges to help retain damaged teeth and replace missing ones.",
+
     specialities: [
       {
         name: "Root Canal Treatment",
         summary:
-          "Modern rotary endodontics under effective anesthesia to eliminate infection, stop pain, and save your natural tooth.",
+          "Treatment for infected or irreversibly inflamed pulp that helps save your natural tooth.",
       },
       {
         name: "Crowns & Bridges",
         summary:
-          "Precision-crafted zirconia and porcelain-fused ceramic caps and bridges that restore full biting strength.",
+          "Custom restorations to protect weak teeth or replace missing ones.",
       },
     ],
+
     image: "/assets/treatments/kids-restorative.png",
     imageWidth: 696,
     imageHeight: 553,
     alt: "Glossy baby molar tooth and smooth pediatric ceramic crown",
+
     overview:
-      "Deep decay or cracked teeth no longer mean extraction or painful procedures. Our modern root canal techniques and lifelike zirconia crowns relieve discomfort comfortably and restore your tooth for years to come.",
+      "When deep decay or injury damages the pulp (nerve), root canal treatment cleans, disinfects and seals the root canals under local anaesthesia. Some soreness after treatment is normal. Many treated teeth also need a crown or other restoration for protection. A crown covers a damaged tooth to restore its strength and shape. A bridge replaces missing teeth, and a conventional bridge usually requires reshaping the supporting teeth. Materials such as zirconia or ceramic are chosen according to the position of the tooth and your bite.",
+
     whoItHelps: [
-      "Patients with severe toothache, swelling, or hot/cold lingering pain",
-      "Teeth weakened by deep decay, cracks, or old large fillings",
-      "Patients needing sturdy, natural-looking crowns or bridges to fill gaps",
+      "People with lingering sensitivity to hot or cold, or throbbing toothache",
+      "People with swelling or infection arising from a tooth",
+      "People with pulp damaged by deep decay, a crack or injury",
+      "People with root-treated or heavily filled teeth",
+      "People with cracked or fractured teeth",
+      "Adults missing one or more teeth, with suitable supporting teeth",
     ],
+
     careSteps: [
       {
-        title: "Pain-Free Numbing & Isolation",
+        title: "Clinical Assessment",
         detail:
-          "Targeted local anesthesia ensures complete comfort before treatment begins.",
+          "Clinical tests and X-ray assessment help determine the appropriate treatment.",
       },
       {
-        title: "Precision Rotary Cleaning & Sealing",
+        title: "Root Canal Cleaning & Sealing",
         detail:
-          "Infected canals are gently disinfected and sealed hermetically to prevent reinfection.",
+          "Affected root canals are cleaned, disinfected and sealed under local anaesthesia when root canal treatment is indicated.",
       },
       {
-        title: "Custom Crown or Bridge Fit",
+        title: "Suitable Tooth Restoration",
         detail:
-          "A shade-matched ceramic crown protects the treated tooth for natural chewing.",
+          "A crown, bridge or other suitable restoration may be recommended based on the condition of the teeth and bite.",
       },
     ],
+
     benefits: [
-      "Saves natural teeth comfortably without extraction",
-      "Fast relief from acute dental pain and infection",
-      "High-strength zirconia ceramics matched to your enamel shade",
+      "May help retain affected natural teeth",
+      "Helps manage dental pain and infection",
+      "Supports restoration of tooth strength and function",
     ],
   },
+
   {
     slug: "orthodontics-smile-design",
     category: "adult",
     categoryLabel: "Adult & Family",
     theme: "cosmetic",
     title: "Orthodontics & Smile Design",
+
     shortDesc:
-      "Clear aligners, modern braces, teeth whitening, and veneers for a confident, balanced smile.",
+      "Braces, clear aligners, teeth whitening, bonding and veneers planned around your individual smile.",
+
     specialities: [
       {
         name: "Orthodontics & Aligners",
         summary:
-          "Discreet removable clear aligners as well as precision ceramic and metal braces for teens and adults.",
+          "Braces and clear aligners to improve crowding, spacing and bite.",
       },
       {
         name: "Smile Makeover & Cosmetic Dentistry",
         summary:
-          "Enamel-safe teeth whitening, ultra-thin porcelain veneers, and gap closure crafted to suit your facial features.",
+          "Teeth whitening, bonding and veneers planned around your smile.",
       },
     ],
+
     image: "/assets/treatments/cosmetic-dentistry.png",
     imageWidth: 900,
     imageHeight: 612,
     alt: "Crystal-clear orthodontic aligner and teeth whitening tray",
+
     overview:
-      "Whether you want straighter teeth without visible brackets or a brighter, more harmonious smile, our orthodontic and aesthetic care combines facial balance with healthy tooth preservation.",
+      "Orthodontic treatment gradually moves teeth into better positions, which can improve function, appearance and ease of cleaning. Aligners must be worn as advised, usually 20 to 22 hours a day. Retainers are needed after treatment to hold the result. Cosmetic treatment can improve tooth shade, shape and proportion. An oral health check comes first. Whitening may cause temporary sensitivity and does not change the colour of crowns or fillings. Veneers may require permanent removal of some enamel.",
+
     whoItHelps: [
-      "Teens and working adults seeking clear aligners or sleek braces",
-      "Patients with crooked teeth, spacing, overbite, or crossbite",
-      "Anyone preparing for a confident smile transformation or brightening",
+      "Teens and adults with crowded, spaced or rotated teeth",
+      "People with bite problems such as overbite or crossbite",
+      "Suitable cases preferring discreet, removable aligners",
+      "People with stained or discoloured teeth",
+      "People with small gaps, chips or uneven edges",
+      "Adults preparing for weddings or other special occasions",
     ],
+
     careSteps: [
       {
-        title: "Digital Smile Consultation",
+        title: "Smile & Oral Health Assessment",
         detail:
-          "We analyze alignment, shade, and symmetry to preview your ideal smile outcome.",
+          "Assessment of tooth alignment, bite, tooth shade and overall oral health.",
       },
       {
-        title: "Tailored Aligner or Aesthetic Plan",
+        title: "Personalised Treatment Plan",
         detail:
-          "Choose clear aligner trays, low-profile braces, whitening, or conservative veneers.",
+          "Suitable braces, aligners, whitening, bonding or veneer options are discussed according to individual needs.",
       },
       {
-        title: "Guided Finishing & Retention",
+        title: "Follow-up & Retention",
         detail:
-          "Custom retainers and polish maintain your bright, aligned smile long-term.",
+          "Regular reviews and appropriate aftercare guidance, including retainers after orthodontic treatment.",
       },
     ],
+
     benefits: [
-      "Virtually invisible aligner options for daily comfort",
-      "Conservative enamel-preserving whitening and veneers",
-      "Balanced bite alignment that improves long-term gum health",
+      "May improve tooth alignment and bite",
+      "Can improve tooth shade, shape and appearance",
+      "Supports informed and personalised treatment decisions",
     ],
   },
+
   {
     slug: "implants-tooth-replacement",
     category: "adult",
     categoryLabel: "Adult & Family",
     theme: "replacement",
     title: "Implants & Tooth Replacement",
+
     shortDesc:
-      "Biocompatible dental implants and comfortable custom dentures to restore natural bite and confidence.",
+      "Dental implants and removable dentures to replace missing teeth and support chewing, speech and appearance.",
+
     specialities: [
       {
         name: "Dental Implants",
         summary:
-          "Permanent titanium tooth roots topped with lifelike ceramic crowns that look, feel, and chew like natural teeth.",
+          "Artificial roots that support crowns, bridges or dentures to replace missing teeth.",
       },
       {
         name: "Dentures & Removable Prosthodontics",
         summary:
-          "Lightweight, well-fitting complete and partial dentures engineered for natural speech and comfortable chewing.",
+          "Full and partial dentures to support chewing, speech and appearance.",
       },
     ],
+
     image: "/assets/treatments/tooth-replacement.png",
     imageWidth: 655,
     imageHeight: 860,
     alt: "Modern titanium dental implant with white ceramic crown",
+
     overview:
-      "Missing teeth affect chewing efficiency, facial support, and neighboring tooth stability. We offer both single/full-arch dental implants and precision-fitted dentures tailored to your comfort and budget.",
+      "An implant is placed in the jawbone and allowed to heal before or while it supports a replacement tooth. It does not require trimming the neighbouring teeth and helps limit bone loss. Implants need good daily cleaning and regular reviews. Removable dentures replace several or all missing teeth, using acrylic, metal or flexible bases as suited to your mouth. An adjustment period is normal. Follow-up visits help correct sore spots and improve fit.",
+
     whoItHelps: [
-      "Adults missing one or more teeth who want a fixed permanent replacement",
-      "Seniors seeking stable, comfortable dentures without slipping",
-      "Patients wanting to prevent jawbone loss and preserve facial contours",
+      "Adults with one or more missing teeth",
+      "People wanting better support for a loose denture",
+      "Adults whose jaw growth is complete, with healthy gums",
+      "People missing several teeth",
+      "People missing all upper or lower teeth",
+      "Patients needing a temporary replacement during other treatment",
     ],
+
     careSteps: [
       {
-        title: "Bone & Bite Evaluation",
+        title: "Bone, Gum & Health Assessment",
         detail:
-          "Careful assessment of jawbone health and gum tissue to plan ideal placement.",
+          "Suitability is confirmed by assessing bone, gums and general health, including smoking.",
       },
       {
-        title: "Gentle Implant Placement or Impression",
+        title: "Implant Placement or Denture Impressions",
         detail:
-          "Minimally invasive placement under local anesthesia or precision prosthetic molding.",
+          "Appropriate implant treatment or denture impressions are planned based on individual suitability.",
       },
       {
-        title: "Natural Crown or Denture Delivery",
+        title: "Restoration & Follow-up",
         detail:
-          "Custom-shaded teeth restore effortless chewing, clear speech, and confidence.",
+          "Replacement teeth are fitted at the appropriate stage, with regular reviews and daily cleaning guidance.",
       },
     ],
+
     benefits: [
-      "Restores up to natural biting strength and chewing comfort",
-      "Protects adjacent healthy teeth and prevents bone shrinkage",
-      "Long-lasting, natural-looking prosthetic craftsmanship",
+      "Supports chewing, speech and appearance",
+      "Implants may help limit bone loss",
+      "Provides suitable fixed or removable tooth replacement options",
     ],
   },
 ];
 
-export function getServiceBySlug(slug: string): ServiceDetail | undefined {
-  return ALL_SERVICES.find((service) => service.slug === slug);
+// ==========================================
+// FIND SERVICE BY SLUG
+// ==========================================
+
+export function getServiceBySlug(
+  slug: string
+): ServiceDetail | undefined {
+  return ALL_SERVICES.find(
+    (service) => service.slug === slug
+  );
 }

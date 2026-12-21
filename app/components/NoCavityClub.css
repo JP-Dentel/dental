@@ -1,0 +1,1630 @@
+/* ==========================================
+   JP DENTAL CARE - NO CAVITY CLUB
+========================================== */
+
+#no-cavity-club.ncc-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 40px 24px 45px;
+  background: #ebfaf8 !important;
+  scroll-margin-top: 96px;
+  font-family: var(--font-body, sans-serif);
+}
+
+/* ==========================================
+   DECORATIVE BACKGROUND
+========================================== */
+
+.ncc-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ncc-background svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ncc-container {
+  position: relative;
+  width: 100%;
+  max-width: 1380px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.ncc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+  min-height: 260px;
+  padding: 0 30px;
+}
+
+.ncc-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* NEW INITIATIVE */
+
+.ncc-initiative {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ef7d22;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.ncc-initiative span {
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* MAIN HEADING */
+
+.ncc-title {
+  margin: 0;
+  color: #101638;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(42px, 5.4vw, 82px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -2.5px;
+}
+
+.ncc-title-club {
+  position: relative;
+  display: inline-block;
+  color: #00ada6;
+}
+
+.ncc-smile-curve {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 26px;
+  overflow: visible;
+}
+
+.ncc-description {
+  margin-top: 28px;
+  color: #1c2947;
+  font-size: clamp(16px, 1.7vw, 23px);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   TOOTH MASCOT
+========================================== */
+
+.ncc-mascot {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 270px;
+  margin: 0 auto;
+}
+
+.ncc-mascot-image {
+  object-fit: contain;
+  object-position: center;
+}
+
+.ncc-star {
+  position: absolute;
+  z-index: 2;
+  color: #f6bb25;
+  pointer-events: none;
+  text-shadow: 0 2px 3px #d9a32233;
+}
+
+.ncc-star-one {
+  top: 15px;
+  right: 12px;
+  font-size: 43px;
+  transform: rotate(15deg);
+}
+
+.ncc-star-two {
+  top: 45%;
+  left: 5px;
+  font-size: 30px;
+  transform: rotate(-15deg);
+}
+
+.ncc-confetti {
+  position: absolute;
+  width: 8px;
+  height: 18px;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.ncc-confetti-one {
+  top: 18%;
+  left: 10%;
+  background: #00ada6;
+  transform: rotate(-45deg);
+}
+
+.ncc-confetti-two {
+  top: 10%;
+  left: 23%;
+  background: #ff8a24;
+  transform: rotate(-25deg);
+}
+
+.ncc-confetti-three {
+  top: 45%;
+  right: 2%;
+  background: #b77bd8;
+  transform: rotate(30deg);
+}
+
+/* ==========================================
+   SMILE CHAMPIONS HEADING
+========================================== */
+
+.ncc-wall {
+  margin-top: 5px;
+}
+
+.ncc-wall-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.ncc-wall-heading h3 {
+  margin: 0;
+  color: #101638;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.ncc-wall-heading p {
+  margin: 7px 0 0;
+  color: #00a99d;
+  font-size: clamp(13px, 1.6vw, 21px);
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+/* ==========================================
+   PATIENT PHOTO CARDS
+========================================== */
+
+.ncc-champions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 4px 25px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.ncc-champions::-webkit-scrollbar {
+  display: none;
+}
+
+.ncc-champions:focus-visible {
+  outline: 2px solid #00a99d;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.ncc-champion {
+  position: relative;
+  flex: 0 0 calc((100% - 108px) / 7);
+  min-width: 0;
+  aspect-ratio: 1;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+}
+
+.ncc-champion:hover {
+  transform: translateY(-4px);
+}
+
+/* CIRCULAR PHOTO FRAME */
+
+.ncc-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 3px solid;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 5px 14px rgba(14, 142, 151, 0.08);
+}
+
+.ncc-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #e4f3ef;
+}
+
+.ncc-patient-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================
+   GOLDEN AWARD MEDAL
+========================================== */
+
+.ncc-medal {
+  position: absolute;
+  right: 1%;
+  bottom: -5%;
+  width: 32%;
+  aspect-ratio: 4 / 5;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(
+    0 3px 3px rgba(165, 116, 10, 0.15)
+  );
+}
+
+.ncc-award-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   MEMBERSHIP STEPS
+========================================== */
+
+.ncc-membership {
+  margin-top: 10px;
+  padding: 0 25px;
+}
+
+.ncc-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.ncc-step {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+
+/* STEP NUMBERS */
+
+.ncc-step-number {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.ncc-step-teal {
+  background: linear-gradient(
+    145deg,
+    #14c8bb,
+    #009c94
+  );
+}
+
+.ncc-step-orange {
+  background: linear-gradient(
+    145deg,
+    #ffae24,
+    #ff7809
+  );
+}
+
+/* DOTTED CURVED CONNECTORS */
+
+.ncc-step-connector {
+  position: absolute;
+  top: 12px;
+  left: calc(50% + 48px);
+  width: calc(100% - 66px);
+  height: 45px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* STEP TEXT */
+
+.ncc-step h4 {
+  margin: 0;
+  color: #101638;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.ncc-step p {
+  max-width: 350px;
+  margin: 8px auto 0;
+  color: #1c2947;
+  font-size: clamp(14px, 1.4vw, 18px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  #no-cavity-club.ncc-section {
+    padding: 35px 20px;
+  }
+
+  .ncc-hero {
+    padding: 0 10px;
+    min-height: 230px;
+  }
+
+  .ncc-title {
+    font-size: clamp(36px, 5.4vw, 60px);
+  }
+
+  .ncc-mascot {
+    height: 230px;
+  }
+
+  .ncc-champion {
+    flex-basis: calc((100% - 72px) / 5);
+  }
+
+  .ncc-membership {
+    padding: 0;
+  }
+
+  .ncc-step-number {
+    width: 65px;
+    height: 65px;
+    font-size: 42px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  #no-cavity-club.ncc-section {
+    padding: 30px 16px 35px;
+  }
+
+  .ncc-hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    gap: 15px;
+    padding: 0;
+  }
+
+  .ncc-initiative {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .ncc-initiative span {
+    font-size: 24px;
+  }
+
+  .ncc-title {
+    font-size: clamp(34px, 8vw, 52px);
+    letter-spacing: -1.5px;
+  }
+
+  .ncc-smile-curve {
+    bottom: -15px;
+    height: 20px;
+  }
+
+  .ncc-description {
+    max-width: 420px;
+    margin: 23px auto 0;
+    font-size: 15px;
+  }
+
+  .ncc-mascot {
+    max-width: 280px;
+    height: 220px;
+  }
+
+  .ncc-wall {
+    margin-top: 12px;
+  }
+
+  .ncc-wall-heading {
+    margin-bottom: 18px;
+  }
+
+  .ncc-wall-heading h3 {
+    font-size: 30px;
+  }
+
+  .ncc-wall-heading p {
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .ncc-champions {
+    gap: 14px;
+    padding-bottom: 22px;
+  }
+
+  .ncc-champion {
+    flex: 0 0 135px;
+  }
+
+  .ncc-photo-frame {
+    padding: 4px;
+    border-width: 2px;
+  }
+
+  .ncc-membership {
+    margin-top: 15px;
+  }
+
+  .ncc-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .ncc-step-number {
+    width: 60px;
+    height: 60px;
+    font-size: 38px;
+  }
+
+  .ncc-step-connector {
+    display: none;
+  }
+
+  .ncc-step h4 {
+    font-size: 21px;
+  }
+
+  .ncc-step p {
+    font-size: 15px;
+    max-width: 290px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ncc-champion {
+    transition: none;
+  }
+
+  .ncc-champion:hover {
+    transform: none;
+  }
+}/* ==========================================
+   NO CAVITY CLUB - SINGLE SCREEN LAYOUT
+========================================== */
+
+#no-cavity-club.ncc-section {
+  min-height: calc(100svh - 80px);
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+}
+
+.ncc-container {
+  max-width: 1380px;
+  margin: auto;
+}
+
+/* Compact Hero */
+
+.ncc-hero {
+  min-height: 0;
+  gap: 15px;
+  padding: 0 25px;
+}
+
+.ncc-title {
+  font-size: clamp(36px, 4.5vw, 70px);
+  line-height: 1.1;
+}
+
+.ncc-initiative {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.ncc-description {
+  margin-top: 22px;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.4;
+}
+
+.ncc-mascot {
+  max-width: 350px;
+  height: clamp(150px, 24svh, 230px);
+}
+
+/* Smile Champions */
+
+.ncc-wall {
+  margin-top: 0;
+}
+
+.ncc-wall-heading {
+  margin-bottom: 12px;
+}
+
+.ncc-wall-heading h3 {
+  font-size: clamp(26px, 3vw, 42px);
+}
+
+.ncc-wall-heading p {
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+/* Patient Cards */
+
+.ncc-champions {
+  gap: 18px;
+  padding: 6px 4px 18px;
+}
+
+.ncc-champion {
+  flex: 0 0 calc((100% - 108px) / 7);
+  max-width: clamp(100px, 20svh, 165px);
+  min-width: 0;
+}
+
+.ncc-photo-frame {
+  padding: 5px;
+}
+
+.ncc-medal {
+  width: 32%;
+  right: 1%;
+  bottom: -5%;
+}
+
+/* Membership Steps */
+
+.ncc-membership {
+  margin-top: 5px;
+  padding: 0 20px;
+}
+
+.ncc-steps {
+  gap: 24px;
+}
+
+.ncc-step-number {
+  width: 58px;
+  height: 58px;
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.ncc-step h4 {
+  font-size: clamp(17px, 1.7vw, 24px);
+}
+
+.ncc-step p {
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.ncc-step-connector {
+  top: 5px;
+  left: calc(50% + 38px);
+  width: calc(100% - 52px);
+  height: 38px;
+}
+
+/* ==========================================
+   SMALL DESKTOP / LAPTOP
+========================================== */
+
+@media (min-width: 1025px) and (max-height: 800px) {
+
+  #no-cavity-club.ncc-section {
+    padding: 12px 24px;
+  }
+
+  .ncc-mascot {
+    height: 165px;
+  }
+
+  .ncc-title {
+    font-size: 52px;
+  }
+
+  .ncc-wall-heading h3 {
+    font-size: 32px;
+  }
+
+  .ncc-champion {
+    max-width: 135px;
+  }
+
+  .ncc-step-number {
+    width: 50px;
+    height: 50px;
+    font-size: 32px;
+  }
+
+  .ncc-step p {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   TABLET VIEW
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .ncc-champion {
+    flex: 0 0 calc((100% - 72px) / 5);
+    max-width: none;
+  }
+
+  .ncc-hero {
+    padding: 0;
+  }
+
+  .ncc-title {
+    font-size: 42px;
+  }
+
+  .ncc-step h4 {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================
+   MOBILE VIEW
+========================================== */
+
+@media (max-width: 768px) {
+
+  #no-cavity-club.ncc-section {
+    min-height: calc(100svh - 80px);
+    padding: 16px 12px 20px;
+  }
+
+  .ncc-hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    gap: 5px;
+    padding: 0;
+  }
+
+  .ncc-initiative {
+    font-size: 11px;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .ncc-initiative span {
+    font-size: 20px;
+  }
+
+  .ncc-title {
+    font-size: clamp(28px, 8vw, 42px);
+    letter-spacing: -1px;
+  }
+
+  .ncc-smile-curve {
+    bottom: -12px;
+    height: 16px;
+  }
+
+  .ncc-description {
+    max-width: 320px;
+    margin: 18px auto 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .ncc-mascot {
+    max-width: 220px;
+    height: clamp(100px, 19svh, 160px);
+  }
+
+  .ncc-star-one {
+    font-size: 25px;
+  }
+
+  .ncc-star-two {
+    font-size: 20px;
+  }
+
+  .ncc-wall {
+    margin-top: 4px;
+  }
+
+  .ncc-wall-heading {
+    margin-bottom: 10px;
+  }
+
+  .ncc-wall-heading h3 {
+    font-size: 25px;
+  }
+
+  .ncc-wall-heading p {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+  }
+
+  /* Horizontal Swipeable Patient Cards */
+
+  .ncc-champions {
+    gap: 12px;
+    padding: 5px 3px 15px;
+    overflow-x: auto;
+  }
+
+  .ncc-champion {
+    flex: 0 0 calc((100% - 24px) / 3);
+    max-width: 120px;
+  }
+
+  .ncc-photo-frame {
+    padding: 3px;
+    border-width: 2px;
+  }
+
+  .ncc-medal {
+    width: 34%;
+  }
+
+  /* Three Steps in One Row */
+
+  .ncc-membership {
+    margin-top: 8px;
+    padding: 0;
+  }
+
+  .ncc-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+
+  .ncc-step-number {
+    width: 42px;
+    height: 42px;
+    font-size: 26px;
+    margin-bottom: 7px;
+  }
+
+  .ncc-step h4 {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .ncc-step p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 5px;
+  }
+
+  .ncc-step-connector {
+    display: none;
+  }
+}
+
+/* Extra Small Mobile */
+
+@media (max-width: 360px) {
+
+  .ncc-title {
+    font-size: 28px;
+  }
+
+  .ncc-mascot {
+    height: 100px;
+  }
+
+  .ncc-wall-heading h3 {
+    font-size: 22px;
+  }
+
+  .ncc-step h4 {
+    font-size: 12px;
+  }
+
+  .ncc-step p {
+    font-size: 10px;
+  }
+}/* ==========================================
+   NO CAVITY CLUB - REAL CLINIC STEP IMAGES
+========================================== */
+
+#no-cavity-club .ncc-membership {
+  margin-top: 8px;
+  padding: 0 20px;
+}
+
+#no-cavity-club .ncc-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 25px;
+}
+
+#no-cavity-club .ncc-step {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+
+/* ==========================================
+   STEP IMAGE CARD
+========================================== */
+
+#no-cavity-club .ncc-step-image {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  height: clamp(90px, 15svh, 135px);
+  box-sizing: border-box;
+  margin: 0 auto 10px;
+  border: 3px solid #ffffff;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(14, 142, 151, 0.12);
+  z-index: 2;
+}
+
+#no-cavity-club .ncc-step-photo {
+  object-fit: cover;
+  object-position: center;
+  border-radius: 13px;
+}
+
+/* Visit Us Image */
+
+#no-cavity-club .ncc-step:nth-child(1) .ncc-step-photo {
+  object-position: center 50%;
+}
+
+/* Get Checked Image */
+
+#no-cavity-club .ncc-step:nth-child(2) .ncc-step-photo {
+  object-position: center 65%;
+}
+
+/* Kids Play Zone Image */
+
+#no-cavity-club .ncc-step:nth-child(3) .ncc-step-photo {
+  object-position: center 65%;
+}
+
+/* ==========================================
+   NUMBER BADGES
+========================================== */
+
+#no-cavity-club .ncc-step-image .ncc-step-number {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  z-index: 3;
+}
+
+/* ==========================================
+   DOTTED CONNECTORS
+========================================== */
+
+#no-cavity-club .ncc-step-connector {
+  position: absolute;
+  top: 25px;
+  left: calc(50% + 125px);
+  width: max(0px, calc(100% - 225px));
+  height: 35px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==========================================
+   HEADING AND JUSTIFIED DESCRIPTION
+========================================== */
+
+#no-cavity-club .ncc-step h4 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(17px, 1.7vw, 24px);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+#no-cavity-club .ncc-step p {
+  width: 100%;
+  max-width: 300px;
+  margin: 6px auto 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: justify;
+  text-align-last: center;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   COMPACT DESKTOP LAYOUT
+========================================== */
+
+@media (min-width: 1025px) {
+
+  #no-cavity-club.ncc-section {
+    min-height: calc(100svh - 80px);
+    padding: 16px 24px;
+  }
+
+  #no-cavity-club .ncc-hero {
+    min-height: 0;
+  }
+
+  #no-cavity-club .ncc-mascot {
+    height: clamp(140px, 22svh, 210px);
+  }
+
+  #no-cavity-club .ncc-champions {
+    padding-bottom: 18px;
+  }
+
+  #no-cavity-club .ncc-champion {
+    max-width: clamp(100px, 19svh, 155px);
+  }
+
+}
+
+/* ==========================================
+   SMALL LAPTOP
+========================================== */
+
+@media (min-width: 1025px) and (max-height: 800px) {
+
+  #no-cavity-club.ncc-section {
+    padding: 12px 24px;
+  }
+
+  #no-cavity-club .ncc-mascot {
+    height: 145px;
+  }
+
+  #no-cavity-club .ncc-champion {
+    max-width: 120px;
+  }
+
+  #no-cavity-club .ncc-wall-heading {
+    margin-bottom: 8px;
+  }
+
+  #no-cavity-club .ncc-wall-heading h3 {
+    font-size: 30px;
+  }
+
+  #no-cavity-club .ncc-step-image {
+    max-width: 210px;
+    height: 95px;
+  }
+
+  #no-cavity-club .ncc-step h4 {
+    font-size: 19px;
+  }
+
+  #no-cavity-club .ncc-step p {
+    font-size: 13px;
+  }
+
+  #no-cavity-club .ncc-step-connector {
+    left: calc(50% + 110px);
+    width: max(0px, calc(100% - 195px));
+  }
+
+}
+
+/* ==========================================
+   TABLET VIEW
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  #no-cavity-club .ncc-step-image {
+    max-width: 200px;
+    height: 110px;
+  }
+
+  #no-cavity-club .ncc-step-connector {
+    display: none;
+  }
+
+  #no-cavity-club .ncc-step h4 {
+    font-size: 18px;
+  }
+
+  #no-cavity-club .ncc-step p {
+    font-size: 13px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE VIEW
+========================================== */
+
+@media (max-width: 768px) {
+
+  #no-cavity-club.ncc-section {
+    min-height: calc(100svh - 80px);
+    padding: 15px 12px 20px;
+  }
+
+  #no-cavity-club .ncc-hero {
+    gap: 5px;
+  }
+
+  #no-cavity-club .ncc-mascot {
+    height: clamp(90px, 16svh, 135px);
+  }
+
+  #no-cavity-club .ncc-wall-heading {
+    margin-bottom: 10px;
+  }
+
+  #no-cavity-club .ncc-membership {
+    margin-top: 8px;
+    padding: 0;
+  }
+
+  #no-cavity-club .ncc-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #no-cavity-club .ncc-step-image {
+    width: 100%;
+    max-width: 140px;
+    height: 75px;
+    margin-bottom: 8px;
+    border-width: 2px;
+    border-radius: 10px;
+  }
+
+  #no-cavity-club .ncc-step-photo {
+    border-radius: 8px;
+  }
+
+  #no-cavity-club .ncc-step-image .ncc-step-number {
+    width: 26px;
+    height: 26px;
+    top: -5px;
+    left: -5px;
+    font-size: 16px;
+  }
+
+  #no-cavity-club .ncc-step h4 {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  #no-cavity-club .ncc-step p {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+    text-align-last: center;
+  }
+
+  #no-cavity-club .ncc-step-connector {
+    display: none;
+  }
+
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+  #no-cavity-club .ncc-step-image {
+    height: 65px;
+  }
+
+  #no-cavity-club .ncc-step h4 {
+    font-size: 12px;
+  }
+
+  #no-cavity-club .ncc-step p {
+    font-size: 11px;
+  }
+
+}/* =========================================
+   DESKTOP - PRESERVE EXISTING DESIGN
+========================================= */
+
+.ncc-champions-track {
+  display: contents;
+}
+
+.ncc-champion.ncc-champion-copy {
+  display: none;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE CORRECTION
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+  /* Main Section */
+
+  #no-cavity-club {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 25px 0 28px !important;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  #no-cavity-club .ncc-container {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto;
+    padding: 0 12px;
+    justify-content: flex-start;
+    box-sizing: border-box;
+  }
+
+  /* Main Hero */
+
+  .ncc-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  .ncc-hero-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ncc-initiative {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    margin: 0 0 10px;
+  }
+
+  .ncc-title {
+    font-size: clamp(28px, 8vw, 38px) !important;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+    text-align: center;
+    margin: 0 0 12px;
+  }
+
+  .ncc-description {
+    max-width: 320px;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  /* Tooth Mascot */
+
+  .ncc-mascot {
+    position: relative;
+    width: 210px;
+    max-width: 100%;
+    height: 145px;
+    min-height: 0;
+    margin: 4px auto 0;
+  }
+
+  .ncc-mascot-image {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* Smile Champions */
+
+  .ncc-wall {
+    width: 100%;
+    min-width: 0;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+
+  .ncc-wall-heading {
+    text-align: center;
+    margin: 0 0 12px;
+  }
+
+  .ncc-wall-heading h3 {
+    font-size: clamp(23px, 6vw, 28px);
+    line-height: 1.25;
+    margin: 0 0 5px;
+  }
+
+  .ncc-wall-heading p {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    margin: 0;
+  }
+
+  /* =======================================
+     MOBILE INFINITE PHOTO LOOP
+  ======================================= */
+
+  .ncc-champions {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 0 17px;
+    overflow: hidden;
+    scroll-snap-type: none;
+    scrollbar-width: none;
+    animation: none;
+    box-sizing: border-box;
+  }
+
+  .ncc-champions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ncc-champions-track {
+    --ncc-gap: 12px;
+    --ncc-photo-size: calc((100vw - 48px) / 3);
+
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--ncc-gap);
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--ncc-gap) 0 0;
+    box-sizing: border-box;
+
+    animation: ncc-mobile-loop 35s linear infinite;
+
+    will-change: transform;
+  }
+
+  .ncc-champions-track .ncc-champion {
+    position: relative;
+    display: block;
+    flex: 0 0 var(--ncc-photo-size);
+    width: var(--ncc-photo-size);
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ncc-champions-track .ncc-champion-copy {
+    display: block;
+  }
+
+  /* Photo Frame */
+
+  .ncc-photo-frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-width: 2px;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+
+  .ncc-photo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .ncc-patient-image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Award Medal */
+
+  .ncc-medal {
+    position: absolute;
+    width: 34px;
+    height: 43px;
+    right: 0;
+    bottom: -6px;
+  }
+
+  .ncc-award-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Pause when pressed or keyboard-focused */
+
+  .ncc-champions:active .ncc-champions-track,
+  .ncc-champions:focus-visible .ncc-champions-track {
+    animation-play-state: paused;
+  }
+
+  /* =======================================
+     MEMBERSHIP STEPS
+  ======================================= */
+
+  .ncc-membership {
+    width: 100%;
+    margin: 12px auto 0;
+    padding: 0;
+  }
+
+  .ncc-steps {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ncc-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  /* Equal Image Dimensions */
+
+  .ncc-step-image {
+    position: relative;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    border-radius: 9px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .ncc-step-photo {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Step Number */
+
+  .ncc-step-number {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    border-radius: 50%;
+    margin: 0;
+    z-index: 2;
+  }
+
+  /* Hide Dotted Connector on Mobile */
+
+  .ncc-step-connector {
+    display: none;
+  }
+
+  /* Align All Step Titles */
+
+  .ncc-step h4 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 34px;
+    font-size: clamp(11px, 3.15vw, 14px);
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    margin: 7px 0 4px;
+  }
+
+  /* Align Step Descriptions */
+
+  .ncc-step p {
+    width: 100%;
+    font-size: clamp(10px, 2.9vw, 12px);
+    line-height: 1.55;
+    text-align: center;
+    margin: 0;
+    padding: 0 2px;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================================
+   SEAMLESS RIGHT-TO-LEFT LOOP
+========================================= */
+
+@keyframes ncc-mobile-loop {
+
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+}
+
+/* Pause when using a desktop mouse on a
+   mobile-sized viewport */
+
+@media (max-width: 767px) and (hover: hover)
+  and (pointer: fine) {
+
+  .ncc-champions:hover .ncc-champions-track {
+    animation-play-state: paused;
+  }
+
+}
+
+/* Reduced Motion Accessibility */
+
+@media (max-width: 767px)
+  and (prefers-reduced-motion: reduce) {
+
+  .ncc-champions {
+    overflow-x: auto;
+  }
+
+  .ncc-champions-track {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .ncc-champions-track .ncc-champion-copy {
+    display: none;
+  }
+
+}/* =========================================
+   SMILE CHAMPIONS IMAGE HEIGHT CORRECTION
+========================================= */
+
+#no-cavity-club .ncc-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+#no-cavity-club .ncc-patient-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================
+   MOBILE IMAGE HEIGHT CORRECTION
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+  #no-cavity-club .ncc-photo-frame {
+    width: var(--ncc-photo-size, calc((100vw - 48px) / 3));
+    height: var(--ncc-photo-size, calc((100vw - 48px) / 3));
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+  }
+
+  #no-cavity-club .ncc-photo {
+    width: 100%;
+    height: 100%;
+  }
+
+  #no-cavity-club .ncc-patient-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+}

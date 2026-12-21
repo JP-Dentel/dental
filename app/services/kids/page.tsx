@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import BookAppointmentButton from "../../components/BookAppointmentButton";
 import "./page.css";
@@ -7,56 +8,56 @@ const KIDS_SERVICES = [
     slug: "pediatric-checkups-fluoride-care",
     title: "Pediatric Check-ups & Fluoride Care",
     description:
-      "Gentle dental examinations and preventive fluoride care to support healthy teeth, strong enamel and confident smiles as children grow.",
+      "Regular dental check-ups to monitor your child's oral health and growth, with fluoride varnish recommended based on age and cavity risk.",
     image: "/assets/treatments/kids-checkup.png",
   },
   {
     slug: "pit-and-fissure-sealants",
     title: "Pit & Fissure Sealants",
     description:
-      "A preventive treatment that helps protect the deep grooves of children's back teeth from food particles and tooth decay.",
+      "Thin protective coatings applied to the grooves of back teeth to help prevent tooth decay.",
     image: "/assets/treatments/kids-sealants.png",
   },
   {
     slug: "pediatric-fillings-and-crowns",
     title: "Pediatric Fillings & Crowns",
     description:
-      "Restorative dental care designed to repair damaged or decayed baby teeth while supporting their natural function.",
+      "Restoring damaged or decayed baby teeth to support comfortable chewing, natural function and space for permanent teeth.",
     image: "/assets/treatments/kids-fillings.png",
   },
   {
     slug: "baby-tooth-pulp-therapy",
-    title: "Baby Tooth Pulp Therapy (Pulpectomy)",
+    title: "Pulp Therapy for Baby Teeth (Pulpotomy & Pulpectomy)",
     description:
-      "Specialized treatment to manage infection inside a baby tooth and preserve the tooth when clinically appropriate.",
+      "Specialized care for baby teeth affected by deep decay or injury, helping relieve pain and retain the tooth when appropriate.",
     image: "/assets/treatments/kids-pulp.png",
   },
   {
     slug: "space-maintainers-growth-guidance",
     title: "Space Maintainers & Growth Guidance",
     description:
-      "Dental space management and developmental monitoring to help guide the proper alignment and growth of a child's teeth.",
+      "Monitoring tooth eruption and jaw growth, with custom space maintainers when needed to support healthy dental development.",
     image: "/assets/treatments/kids-space.png",
   },
   {
     slug: "habit-breaking-appliances",
-    title: "Habit-Breaking Appliances",
+    title: "Oral Habit Guidance & Appliances",
     description:
-      "Personalized guidance and dental appliances that may help address oral habits affecting children's dental development.",
+      "Positive coaching and suitable appliances when needed to address persistent oral habits affecting dental development.",
     image: "/assets/treatments/kids-habits.png",
   },
   {
     slug: "laser-tongue-lip-tie-release",
-    title: "Laser Tongue-Tie & Lip-Tie Release",
+    title: "Tongue-Tie Assessment & Release",
     description:
-      "Assessment and suitable treatment options for restricted tongue or lip movement when it affects oral function.",
+      "Function-based assessment of restricted tongue movement and feeding difficulties, with release considered when appropriate.",
     image: "/assets/treatments/kids-laser.png",
   },
   {
     slug: "sedation-special-needs-dentistry",
-    title: "Sedation & Special Needs Dentistry",
+    title: "Behaviour Support, Sedation & Special Care Dentistry",
     description:
-      "Thoughtful, individualized dental care planned around each child's comfort, communication and additional support needs.",
+      "Individualised dental care for children with dental anxiety, sensory sensitivities or special healthcare needs.",
     image: "/assets/treatments/kids-sedation.png",
   },
 ];
@@ -85,11 +86,15 @@ export default function KidsServicesPage() {
       {/* HERO */}
       <section className="kids-services-hero">
         <div className="kids-hero-left">
-          <p className="kids-eyebrow">JP DENTAL CARE · OUR SERVICES</p>
+          <p className="kids-eyebrow">
+            JP DENTAL CARE · OUR SERVICES
+          </p>
+
           <h1>
             Kids &amp; Pediatric
             <span>Dentistry</span>
           </h1>
+
           <p className="kids-hero-desc">
             Every child deserves a positive dental experience. At JP Dental
             Care, we focus on gentle, age-appropriate dental care that supports
@@ -100,7 +105,11 @@ export default function KidsServicesPage() {
             <Link href="/#contact-us" className="kids-hero-btn">
               Book a Kids Visit <ArrowRight />
             </Link>
-            <Link href="/services/adult" className="kids-switch-link">
+
+            <Link
+              href="/services/adult"
+              className="kids-switch-link"
+            >
               View Adult &amp; Family Dentistry <ArrowRight />
             </Link>
           </div>
@@ -119,12 +128,17 @@ export default function KidsServicesPage() {
         <div className="kids-breadcrumb-trail">
           <Link href="/">Home</Link>
           <span>/</span>
+
           <Link href="/#services">Services</Link>
           <span>/</span>
+
           <span>Kids &amp; Pediatric Dentistry</span>
         </div>
 
-        <Link href="/services/adult" className="kids-adult-badge">
+        <Link
+          href="/services/adult"
+          className="kids-adult-badge"
+        >
           Also Explore: Adult &amp; Family Dentistry →
         </Link>
       </nav>
@@ -133,12 +147,15 @@ export default function KidsServicesPage() {
       <section className="kids-services-content">
         <div className="kids-section-heading">
           <p>OUR PEDIATRIC SERVICES</p>
+
           <h2>Thoughtful Care for Every Growing Smile</h2>
+
           <span>
             Explore our pediatric dental treatments and discover how each
             service can support your child&apos;s oral health at different stages
             of growth.
           </span>
+
           <div className="kids-heading-line" />
         </div>
 
@@ -168,7 +185,10 @@ export default function KidsServicesPage() {
               <div className="kids-u-photo">
                 <div className="kids-u-photo-ring">
                   <div className="kids-u-photo-inner">
-                    <img src={service.image} alt={service.title} />
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                    />
                   </div>
                 </div>
               </div>
@@ -180,7 +200,9 @@ export default function KidsServicesPage() {
       {/* BOTTOM CTA + ADULT PAGE LINK */}
       <section className="kids-services-bottom">
         <p>GENTLE CARE · HEALTHY HABITS · GROWING SMILES</p>
+
         <h2>A Positive Dental Journey Starts Here</h2>
+
         <span>
           The right dental guidance at every stage can help children build
           healthy habits that last a lifetime.
@@ -190,7 +212,11 @@ export default function KidsServicesPage() {
           <BookAppointmentButton className="kids-bottom-btn">
             Book an Appointment <ArrowRight />
           </BookAppointmentButton>
-          <Link href="/services/adult" className="kids-bottom-secondary">
+
+          <Link
+            href="/services/adult"
+            className="kids-bottom-secondary"
+          >
             Explore Adult &amp; Family Dentistry <ArrowRight />
           </Link>
         </div>

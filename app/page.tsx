@@ -8,6 +8,7 @@ import ReviewsSection from "./components/ReviewsSection";
 import ClinicGallery from "./components/ClinicGallery";
 import ParentsGuideSection from "./components/ParentsGuideSection";
 import FAQSection from "./components/FAQSection";
+import NoCavityClub from "./components/NoCavityClub";
 import ContactSection from "./components/ContactSection";
 import BookNowPopup from "./components/BookNowPopup";
 import Reveal from "./components/Reveal";
@@ -176,6 +177,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   },
 };
 
+
 const FAQ_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -185,7 +187,7 @@ const FAQ_SCHEMA = {
       name: "At what age should my child have their first pediatric dental visit?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We recommend scheduling your child's first dental check-up around their first birthday or within 6 months of the first baby tooth appearing. Early, gentle check-ups let children get comfortable with our friendly kid-focused team while preventing early childhood cavities.",
+        text: "A child's first dental visit should be when the first tooth appears, and no later than the first birthday. Early dental visits help monitor tooth development, assess cavity risk and guide parents on healthy oral care habits.",
       },
     },
     {
@@ -193,7 +195,7 @@ const FAQ_SCHEMA = {
       name: "How do you help anxious or nervous children feel calm during treatment?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Our clinic uses Tell-Show-Do behavior guidance, kid-friendly visuals, unhurried appointments, and warm numbing gels before any procedure so children feel relaxed, heard, and fear-free at every visit.",
+        text: "We use familiarisation visits, child-friendly behaviour guidance and a calm, individualised approach. Additional support, including sedation, may be discussed after medical assessment when appropriate.",
       },
     },
     {
@@ -201,7 +203,7 @@ const FAQ_SCHEMA = {
       name: "Are baby teeth really important if they will eventually fall out?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes! Healthy milk teeth guide permanent teeth into the right position, support clear speech, and help children chew nutritious foods properly. Treating baby teeth early prevents painful infections and future crowding.",
+        text: "Yes! Healthy baby teeth support chewing, speech and appearance, and hold space for permanent teeth. Timely dental care can help restore damaged teeth and support healthy dental development.",
       },
     },
     {
@@ -209,19 +211,21 @@ const FAQ_SCHEMA = {
       name: "How can we protect our child's permanent molars from cavities?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Routine 6-month check-ups paired with painless Pit & Fissure Sealants and gentle fluoride varnish seal deep chewing grooves on growing molars, dramatically lowering cavity risk during school years.",
+        text: "Pit & Fissure Sealants are thin protective coatings applied to the grooves of back teeth to help prevent decay. Regular dental check-ups and twice-daily brushing with fluoride toothpaste are also important.",
       },
     },
     {
       "@type": "Question",
-      name: "Do you offer gentle laser tongue-tie release and early bite guidance for kids?",
+      name: "Do you offer tongue-tie assessment and early bite guidance for kids?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes! JP Dental Care provides gentle pediatric laser tongue-tie & lip-tie evaluation, painless baby tooth pulp care (pulpectomy), space maintainers, and habit-breaking appliances to guide healthy jaw and smile growth.",
+        text: "Yes! JP Dental Care provides function-based tongue-tie assessment, pulp therapy for baby teeth, space maintainers and oral habit guidance. Treatment recommendations are based on each child's individual needs.",
       },
     },
   ],
 };
+
+
 
 export default function Home() {
   return (
@@ -380,6 +384,9 @@ export default function Home() {
 
       {/* 9. FAQ Section */}
       <FAQSection />
+
+
+<NoCavityClub />
 
       {/* 10. Contact + Map + Quick Appointment Form + Footer */}
       <ContactSection />
