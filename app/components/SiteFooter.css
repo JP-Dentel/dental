@@ -1,0 +1,609 @@
+.contact-footer {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 0;
+  border-radius: 22px 22px 0 0;
+  background: #1C2947;
+  padding: 38px 0 0;
+  color: #f8fafc;
+}
+
+.contact-footer a.jp-social-link {
+  background: #1C2947;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 12px rgba(5, 10, 25, 0.26);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.contact-footer a.jp-social-link:hover,
+.contact-footer a.jp-social-link:focus-visible {
+  background: #E8622C !important;
+  border-color: #E8622C !important;
+  color: #FFFFFF !important;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(232, 98, 44, 0.35);
+}
+
+.contact-footer a.jp-social-link svg {
+  color: #FFFFFF;
+}
+
+.footer-heading {
+  color: #FFFFFF;
+  font-family: var(--font-heading, var(--font-body, sans-serif));
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.contact-footer p,
+.contact-footer .text-slate-600 {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.contact-footer a {
+  color: rgba(255, 255, 255, 0.82);
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.contact-footer a:hover {
+  color: #c9df96;
+}
+
+.footer-bottom {
+  margin-top: 35px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 20px 0;
+  color: rgba(255, 255, 255, 0.68);
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .contact-footer {
+    padding: 28px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-footer a.jp-social-link {
+    transition: none;
+  }
+
+  .contact-footer a.jp-social-link:hover,
+  .contact-footer a.jp-social-link:focus-visible {
+    transform: none;
+  }
+}
+/* =========================================
+   PREMIUM RESPONSIVE FOOTER
+========================================= */
+
+.contact-footer {
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 30px;
+}
+
+/* =========================================
+   DESKTOP - FIVE COLUMN LAYOUT
+========================================= */
+
+.contact-footer .jp-footer-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(0, 0.8fr)
+    minmax(0, 1.1fr)
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
+
+  grid-template-areas:
+    "brand quick kids adult connect";
+
+  align-items: start;
+  justify-content: space-between;
+
+  gap: 26px;
+
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 0 32px 26px;
+
+  box-sizing: border-box;
+}
+
+.jp-footer-grid > div {
+  min-width: 0;
+}
+
+.jp-footer-brand {
+  grid-area: brand;
+}
+
+.jp-footer-quick {
+  grid-area: quick;
+}
+
+.jp-footer-kids {
+  grid-area: kids;
+}
+
+.jp-footer-adult {
+  grid-area: adult;
+}
+
+.jp-footer-connect {
+  grid-area: connect;
+}
+
+/* =========================================
+   FOOTER HEADINGS
+========================================= */
+
+.contact-footer .jp-footer-grid .footer-heading {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  margin: 0 0 12px;
+
+  text-align: left;
+  color: #ffffff;
+}
+
+/* =========================================
+   BRAND DESCRIPTION
+========================================= */
+
+.contact-footer .jp-footer-description {
+  margin: 14px 0 0;
+
+  font-size: 12px;
+  line-height: 1.8;
+
+  color: #d5deeb;
+
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* =========================================
+   QUICK LINKS & SERVICE LINKS
+========================================= */
+
+.contact-footer .jp-footer-links {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  gap: 5px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.contact-footer .jp-footer-links a {
+  display: inline-block;
+
+  max-width: 100%;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+
+  color: #d5deeb;
+  text-decoration: none;
+  text-align: left;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contact-footer .jp-footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.contact-footer .jp-footer-links a:focus-visible,
+.contact-footer .jp-social-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* =========================================
+   SOCIAL MEDIA SECTION
+========================================= */
+
+.contact-footer .jp-footer-connect .jp-social-group {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.contact-footer .jp-footer-connect .jp-social-link {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 34px;
+}
+
+.contact-footer .jp-footer-connect .jp-social-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.contact-footer .jp-footer-social-description {
+  margin: 14px 0 0;
+
+  font-size: 12px;
+  line-height: 1.75;
+
+  color: #d5deeb;
+
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* =========================================
+   COPYRIGHT & DEVELOPER CREDIT
+========================================= */
+
+.contact-footer .jp-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: #d5deeb;
+  text-align: center;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.jp-footer-separator {
+  margin: 0 3px;
+  opacity: 0.65;
+}
+
+.contact-footer .jp-footer-developer {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* =========================================
+   SMALL DESKTOP
+========================================= */
+
+@media (min-width: 1024px) and (max-width: 1200px) {
+
+  .contact-footer .jp-footer-grid {
+    gap: 18px;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .contact-footer .jp-footer-grid .footer-heading {
+    font-size: 14px;
+  }
+
+  .contact-footer .jp-footer-links a {
+    font-size: 12px;
+  }
+
+  .contact-footer .jp-footer-connect .jp-social-group {
+    gap: 6px;
+  }
+
+  .contact-footer .jp-footer-connect .jp-social-link {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+}
+
+/* =========================================
+   TABLET VIEW
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .contact-footer .jp-footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-template-areas:
+      "brand quick connect"
+      "kids adult adult";
+
+    gap: 26px;
+
+    padding: 0 28px 26px;
+  }
+}
+
+/* =========================================
+   MOBILE VIEW
+========================================= */
+
+@media (max-width: 767px) {
+
+  .contact-footer {
+    padding-top: 24px;
+  }
+
+  .contact-footer .jp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-areas:
+      "brand brand"
+      "quick quick"
+      "kids adult"
+      "connect connect";
+
+    column-gap: 18px;
+    row-gap: 24px;
+
+    width: 100%;
+
+    padding: 0 20px 24px;
+  }
+
+  /* LOGO */
+
+  .jp-footer-brand {
+    text-align: center;
+  }
+
+  .contact-footer .jp-footer-description {
+    max-width: 340px;
+
+    margin: 12px auto 0;
+
+    font-size: 12px;
+    line-height: 1.75;
+
+    text-align: center;
+  }
+
+  /* QUICK LINKS */
+
+  .contact-footer .jp-footer-quick .footer-heading {
+    text-align: center;
+  }
+
+  .contact-footer .jp-footer-quick .jp-footer-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px 15px;
+  }
+
+  /* KIDS & ADULT SERVICES */
+
+  .contact-footer .jp-footer-grid .footer-heading {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .contact-footer .jp-footer-links {
+    gap: 7px;
+  }
+
+  .contact-footer .jp-footer-links a {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .contact-footer .jp-footer-kids,
+  .contact-footer .jp-footer-adult {
+    min-width: 0;
+  }
+
+  /* SOCIAL MEDIA */
+
+  .contact-footer .jp-footer-connect {
+    text-align: center;
+  }
+
+  .contact-footer .jp-footer-connect .footer-heading {
+    text-align: center;
+  }
+
+  .contact-footer .jp-footer-connect .jp-social-group {
+    justify-content: center;
+
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .contact-footer .jp-footer-connect .jp-social-link {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .contact-footer .jp-footer-social-description {
+    margin: 12px auto 0;
+
+    text-align: center;
+    font-size: 12px;
+  }
+
+  /* COPYRIGHT */
+
+  .contact-footer .jp-footer-bottom {
+    font-size: 11px;
+
+    gap: 3px;
+
+    padding: 12px 14px;
+
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+  .contact-footer .jp-footer-grid {
+    padding-left: 14px;
+    padding-right: 14px;
+
+    column-gap: 12px;
+  }
+
+  .contact-footer .jp-footer-grid .footer-heading {
+    font-size: 13px;
+  }
+
+  .contact-footer .jp-footer-links a {
+    font-size: 11.5px;
+  }
+
+  .contact-footer .jp-footer-bottom {
+    font-size: 10px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-footer .jp-footer-links a {
+    transition: none;
+  }
+
+  .contact-footer .jp-footer-links a:hover {
+    transform: none;
+  }/* FOOTER FONT SIZE INCREASE */
+
+.contact-footer .jp-footer-grid .footer-heading {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.contact-footer .jp-footer-links a {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.contact-footer .jp-footer-description,
+.contact-footer .jp-footer-social-description {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.contact-footer .jp-footer-bottom {
+  font-size: 14px;
+}
+
+/* TABLET VIEW */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .contact-footer .jp-footer-grid .footer-heading {
+    font-size: 18px;
+  }
+
+  .contact-footer .jp-footer-links a {
+    font-size: 15px;
+  }
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 767px) {
+  .contact-footer .jp-footer-grid .footer-heading {
+    font-size: 18px;
+  }
+
+  .contact-footer .jp-footer-links a {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .contact-footer .jp-footer-description,
+  .contact-footer .jp-footer-social-description {
+    font-size: 14px;
+  }
+
+  .contact-footer .jp-footer-bottom {
+    font-size: 12px;
+  }
+}
+}/* Increase footer logo - desktop only */
+
+@media (min-width: 1024px) {
+  .contact-footer .jp-footer-brand img {
+    height: 100px !important;
+    width: auto !important;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .contact-footer .jp-footer-brand > div {
+    padding: 12px 20px;
+  }
+}/* Uniform footer copyright text */
+
+.contact-footer .jp-footer-bottom,
+.contact-footer .jp-footer-bottom span,
+.contact-footer .jp-footer-bottom a,
+.contact-footer .jp-footer-developer {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.6;
+}
+
+/* Mobile view */
+
+@media (max-width: 767px) {
+  .contact-footer .jp-footer-bottom,
+  .contact-footer .jp-footer-bottom span,
+  .contact-footer .jp-footer-bottom a,
+  .contact-footer .jp-footer-developer {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+  }
+}

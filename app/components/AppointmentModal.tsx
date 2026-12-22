@@ -165,8 +165,8 @@ export default function AppointmentModal() {
       lines.push(`• Notes: ${form.notes.trim()}`);
     }
 
-    const url = `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent(
-      lines.join("\n")
+const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
+        lines.join("\n")
     )}`;
 
     setWhatsappRedirectUrl(url);
@@ -180,7 +180,7 @@ export default function AppointmentModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#1C2947]/55 px-4 py-4 backdrop-blur-sm"
+      className="fixed inset-0 z-10000 flex items-center justify-center bg-[#1C2947]/55 px-4 py-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="jp-appointment-modal-title"
@@ -190,10 +190,10 @@ export default function AppointmentModal() {
         }
       }}
     >
-      <div className="relative w-full max-w-[740px] max-h-[94vh] overflow-y-auto rounded-[24px] border border-[#7030a0]/20 bg-white px-6 py-5 shadow-[0_28px_70px_rgba(28,41,71,0.28)] sm:px-8 sm:py-6">
+      <div className="relative w-full max-w-185 max-h-[94vh] overflow-y-auto rounded-3xl border border-[#7030a0]/20 bg-white px-6 py-5 shadow-[0_28px_70px_rgba(28,41,71,0.28)] sm:px-8 sm:py-6">
         {/* Top Orange-Violet Accent Bar */}
         <div
-          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#ee6c13] via-[#9c32a8] to-[#7030a0]"
+          className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-[#ee6c13] via-[#9c32a8] to-[#7030a0]"
           aria-hidden="true"
         />
 
@@ -210,7 +210,7 @@ export default function AppointmentModal() {
         {/* Modal Header */}
         <div className="mb-4 pr-10 pt-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#fdf0ea] to-[#f2edff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#7030a0]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#fdf0ea] to-[#f2edff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#7030a0]">
               <span aria-hidden="true">📅</span>
               <span>JP DENTAL CARE</span>
             </div>
@@ -227,8 +227,8 @@ export default function AppointmentModal() {
         </div>
 
         {submitted ? (
-          <div className="rounded-2xl border border-[#7030a0]/20 bg-gradient-to-br from-[#ffffff] via-[#fdf7f2] to-[#f6f1ff] p-5 text-center">
-            <div className="mx-auto mb-3 flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ee6c13] to-[#7030a0] text-white shadow-md">
+          <div className="rounded-2xl border border-[#7030a0]/20 bg-linear-to-br from-[#ffffff] via-[#fdf7f2] to-[#f6f1ff] p-5 text-center">
+            <div className="mx-auto mb-3 flex h-13 w-13 items-center justify-center rounded-2xl bg-linear-to-br from-[#ee6c13] to-[#7030a0] text-white shadow-md">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -243,7 +243,7 @@ export default function AppointmentModal() {
               </svg>
             </div>
             <h3 className="text-xl font-bold text-[#111111]">
-              Redirecting to WhatsApp ({CLINIC_INFO.phoneDisplay})
+              Redirecting to WhatsApp ({CLINIC_INFO.phone})
             </h3>
             <p className="mt-1.5 text-[13.5px] leading-6 text-[#4b5563]">
               Thank you, <strong className="text-[#111111]">{form.parentName}</strong>! Your
@@ -275,7 +275,7 @@ export default function AppointmentModal() {
                   href={whatsappRedirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ee6c13] via-[#9c32a8] to-[#7030a0] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-105"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ee6c13] via-[#9c32a8] to-[#7030a0] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-105"
                 >
                   <span>Send on WhatsApp</span>
                   <span aria-hidden="true">→</span>
@@ -587,7 +587,7 @@ export default function AppointmentModal() {
             {/* Confirm Appointment Button (Orange & Violet Theme) */}
             <button
               type="submit"
-              className="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ee6c13] via-[#a335a6] to-[#7030a0] px-6 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_28px_rgba(112,48,160,0.3)] transition hover:-translate-y-0.5 hover:brightness-105"
+              className="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ee6c13] via-[#a335a6] to-[#7030a0] px-6 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_28px_rgba(112,48,160,0.3)] transition hover:-translate-y-0.5 hover:brightness-105"
             >
               <svg
                 viewBox="0 0 24 24"

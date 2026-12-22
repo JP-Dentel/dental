@@ -15,10 +15,10 @@ export const CLINIC_INFO = {
   timings: "Mon – Sat: 9:30 AM – 8:30 PM",
   emergencyNote: "Same-day emergency toothache & dental trauma priority slots",
   // Clinic phone & WhatsApp numbers
-  phoneDisplay: "+91 63813 67380",
-  phoneHref: "tel:+916381367380",
-  whatsappNumber: "916381367380",
-  whatsappHref: "https://wa.me/916381367380",
+  // Clinic phone & WhatsApp numbers
+  phone: "+91 7810018012",
+  phoneHref: "tel:+917810018012",
+  whatsappHref: "https://wa.me/917810018012",
   doctor: {
     name: "Dr. J. Parthipann",
     qualification: "MDS .  Pediatric and Preventive Dentist",

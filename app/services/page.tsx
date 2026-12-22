@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CLINIC_INFO } from "../data/clinic";
 import BookAppointmentButton from "../components/BookAppointmentButton";
+import SiteFooter from "../components/SiteFooter";
 import SelectedServiceContent from "./SelectedServiceContent";
 
 export const metadata: Metadata = {
@@ -36,8 +37,9 @@ function ServiceDetailsFallback() {
 
 export default function ServicesUnderConstructionPage() {
   return (
-    <main className="flex min-h-[75vh] w-full flex-1 items-center justify-center bg-gradient-to-b from-[#f6f9fb] via-[#ffffff] to-[#eef5e4]/40 px-5 py-20">
-      <div className="w-full max-w-[680px] rounded-[28px] border border-[#1C2947]/10 bg-white p-8 text-center shadow-[0_20px_50px_rgba(28,41,71,0.08)] sm:p-12">
+    <main className="flex min-h-[75vh] w-full flex-1 flex-col bg-linear-to-b from-[#f6f9fb] via-white to-[#eef5e4]/40">
+      <div className="flex flex-1 items-center justify-center px-5 py-20">
+        <div className="w-full max-w-170 rounded-[28px] border border-[#1C2947]/10 bg-white p-8 text-center shadow-[0_20px_50px_rgba(28,41,71,0.08)] sm:p-12">
 
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eef5e4] text-[#648430] shadow-inner">
           <svg
@@ -65,7 +67,7 @@ export default function ServicesUnderConstructionPage() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
 
           <BookAppointmentButton
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e8622c] to-[#d94f1c] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_rgba(232,98,44,0.28)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#e8622c] to-[#d94f1c] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_rgba(232,98,44,0.28)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto"
           >
             Book Appointment →
           </BookAppointmentButton>
@@ -78,7 +80,10 @@ export default function ServicesUnderConstructionPage() {
           </Link>
 
         </div>
+        </div>
       </div>
+
+      <SiteFooter />
     </main>
   );
 }

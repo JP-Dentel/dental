@@ -162,6 +162,11 @@
   background: #f4f9fb;
 }
 
+.jp-sd-band--expect {
+  background: #f5fbfb;
+  padding: 64px 0;
+}
+
 .jp-sd-band--cta {
   padding: 28px 0 64px;
   background: #ffffff;
@@ -238,181 +243,212 @@
   flex-shrink: 0;
 }
 
-/* Treatment Journey Step Cards */
+/* ==========================================
+   WHAT TO EXPECT – OPEN ILLUSTRATED JOURNEY
+========================================== */
+
 .jp-sd-center-head {
   text-align: center;
   max-width: 660px;
-  margin: 0 auto 42px;
+  margin: 0 auto 44px;
 }
 
-.jp-sd-center-head p {
+.jp-expect-head h2 {
+  color: #1c2947;
+}
+
+.jp-sd-center-head p,
+.jp-expect-head p {
   margin: 10px 0 0;
-  font-size: 15px;
-  color: #4b5563;
+  font-size: 15.5px;
+  color: #526578;
 }
 
-.jp-sd-steps {
-  position: relative;
+.jp-expect-grid {
   display: grid;
-  gap: 24px;
-  align-items: stretch;
+  gap: 32px 26px;
+  align-items: start;
 }
 
-.jp-sd-steps.is-three {
+.jp-expect-grid.is-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 940px;
+  margin: 0 auto;
 }
 
-.jp-sd-steps.is-four {
+.jp-expect-grid.is-four {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.jp-sd-steps-line {
-  display: none;
+.jp-expect-reveal {
+  min-width: 0;
 }
 
-.jp-sd-step:nth-child(4n + 1) {
-  --step-color: #079ca5;
-  --step-bg: #eaf9fa;
-  --step-shadow: rgba(7, 156, 165, 0.2);
-}
-
-.jp-sd-step:nth-child(4n + 2) {
-  --step-color: #7d9e38;
-  --step-bg: #f3f8e9;
-  --step-shadow: rgba(125, 158, 56, 0.2);
-}
-
-.jp-sd-step:nth-child(4n + 3) {
-  --step-color: #d5a12b;
-  --step-bg: #fff8e7;
-  --step-shadow: rgba(213, 161, 43, 0.22);
-}
-
-.jp-sd-step:nth-child(4n + 4) {
-  --step-color: #9270c7;
-  --step-bg: #f5efff;
-  --step-shadow: rgba(146, 112, 199, 0.22);
-}
-
-.jp-sd-step {
-  position: relative;
-  z-index: 1;
+.jp-expect-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 0;
-  height: 100%;
-  padding: 26px 20px 22px;
   text-align: center;
-  border-radius: 20px;
-  background: linear-gradient(180deg, var(--step-bg) 0%, #ffffff 78%, var(--step-bg) 100%);
-  border: 1px solid rgba(28, 41, 71, 0.07);
-  border-top: 4px solid var(--step-color);
-  box-shadow: 0 10px 26px rgba(28, 41, 71, 0.06);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  min-width: 0;
 }
 
-.jp-sd-step::after {
-  content: "";
-  display: block;
-  width: 52px;
-  height: 4px;
-  margin: 16px auto 0;
-  border-radius: 9999px;
-  background: var(--step-color);
-  opacity: 0.85;
-  flex-shrink: 0;
-  transition: width 0.35s ease, opacity 0.35s ease;
-}
-
-.jp-sd-step-num {
-  margin: 0 auto;
-  display: inline-flex;
+.jp-expect-art {
+  width: 184px;
+  height: 184px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--step-color);
-  color: #ffffff;
-  font-family: var(--font-heading), var(--font-body), sans-serif;
-  font-size: 15.5px;
-  font-weight: 700;
   flex-shrink: 0;
-  box-shadow: 0 6px 16px var(--step-shadow), 0 0 0 5px #ffffff;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: jp-expect-float 4.4s ease-in-out infinite;
 }
 
-.jp-sd-step h3 {
-  margin: 16px 0 0;
+.jp-expect-reveal:nth-child(2) .jp-expect-art {
+  animation-delay: -1.1s;
+}
+
+.jp-expect-reveal:nth-child(3) .jp-expect-art {
+  animation-delay: -2.2s;
+}
+
+.jp-expect-reveal:nth-child(4) .jp-expect-art {
+  animation-delay: -3.3s;
+}
+
+.jp-expect-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.jp-expect-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin: 14px auto 12px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.jp-expect-item h3 {
+  margin: 0;
   font-family: var(--font-heading), var(--font-body), sans-serif;
-  font-size: 17.5px;
+  font-size: 18.5px;
   font-weight: 600;
   line-height: 1.3;
-  color: #111111;
+  color: #1c2947;
 }
 
-.jp-sd-step p {
-  margin: 10px 0 18px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #4b5563;
+.jp-expect-item p {
+  margin: 10px auto 0;
+  max-width: 260px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #526578;
 }
 
-.jp-pediatric-image {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  margin-top: auto;
-  border-radius: 14px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 6px 16px rgba(28, 41, 71, 0.08);
+/* SVG subtle animations */
+.jp-svg-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jp-expect-sparkle 3.2s ease-in-out infinite;
 }
 
-.jp-pediatric-photo {
-  object-fit: cover;
-  object-position: center;
+.jp-svg-dot,
+.jp-svg-dot-alt {
   transition: transform 0.35s ease;
 }
 
-@media (hover: hover) {
-  .jp-sd-step:hover {
+.jp-svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jp-expect-pulse 2.8s ease-in-out infinite;
+}
+
+.jp-svg-tilt {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+@keyframes jp-expect-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
     transform: translateY(-6px);
-    box-shadow: 0 16px 34px var(--step-shadow);
   }
+}
 
-  .jp-sd-step:hover .jp-sd-step-num {
-    transform: scale(1.06);
+@keyframes jp-expect-sparkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
   }
-
-  .jp-sd-step:hover .jp-pediatric-photo {
-    transform: scale(1.05);
-  }
-
-  .jp-sd-step:hover::after {
-    width: 72px;
+  50% {
     opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes jp-expect-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@media (hover: hover) {
+  .jp-expect-item:hover .jp-expect-art {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .jp-expect-item:hover .jp-expect-dot {
+    transform: scale(1.3);
+  }
+
+  .jp-expect-item:hover .jp-svg-dot {
+    transform: translate(-2px, -2px);
+  }
+
+  .jp-expect-item:hover .jp-svg-dot-alt {
+    transform: translate(2px, 2px);
+  }
+
+  .jp-expect-item:hover .jp-svg-tilt {
+    transform: rotate(-4deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jp-sd-step,
-  .jp-sd-step::after,
-  .jp-sd-step-num,
-  .jp-pediatric-photo {
+  .jp-expect-art,
+  .jp-svg-sparkle,
+  .jp-svg-pulse {
+    animation: none;
+  }
+
+  .jp-expect-art,
+  .jp-expect-dot,
+  .jp-svg-dot,
+  .jp-svg-dot-alt,
+  .jp-svg-tilt {
     transition: none;
   }
 
-  .jp-sd-step:hover,
-  .jp-sd-step:hover .jp-sd-step-num,
-  .jp-sd-step:hover .jp-pediatric-photo {
+  .jp-expect-item:hover .jp-expect-art,
+  .jp-expect-item:hover .jp-expect-dot,
+  .jp-expect-item:hover .jp-svg-dot,
+  .jp-expect-item:hover .jp-svg-dot-alt,
+  .jp-expect-item:hover .jp-svg-tilt {
     transform: none;
-  }
-
-  .jp-sd-step:hover::after {
-    width: 52px;
   }
 }
 
@@ -540,10 +576,10 @@
 }
 
 @media (max-width: 1024px) {
-  .jp-sd-steps.is-four,
-  .jp-sd-steps.is-three {
+  .jp-expect-grid.is-four,
+  .jp-expect-grid.is-three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 34px 24px;
   }
 }
 
@@ -569,18 +605,31 @@
     padding: 44px 0;
   }
 
-  .jp-sd-steps.is-four,
-  .jp-sd-steps.is-three,
+  .jp-sd-band--expect {
+    padding: 48px 0;
+  }
+
+  .jp-expect-grid.is-four,
+  .jp-expect-grid.is-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .jp-expect-art {
+    width: 148px;
+    height: 148px;
+  }
+
+  .jp-expect-item h3 {
+    font-size: 16.5px;
+  }
+
+  .jp-expect-item p {
+    font-size: 13.5px;
+  }
+
   .jp-sd-benefits-row {
     grid-template-columns: 1fr;
-  }
-
-  .jp-sd-steps {
-    gap: 16px;
-  }
-
-  .jp-sd-step {
-    padding: 24px 18px 20px;
   }
 
   .jp-sd-benefit-item {
@@ -595,6 +644,28 @@
 
   .jp-sd-cta-bar {
     padding: 26px 22px;
+  }
+}
+
+@media (max-width: 440px) {
+  .jp-expect-grid.is-four,
+  .jp-expect-grid.is-three {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .jp-expect-art {
+    width: 168px;
+    height: 168px;
+  }
+
+  .jp-expect-item h3 {
+    font-size: 18px;
+  }
+
+  .jp-expect-item p {
+    font-size: 14px;
+    max-width: 280px;
   }
 }
 

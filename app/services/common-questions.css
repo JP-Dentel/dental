@@ -1,0 +1,402 @@
+/* ==========================================================================
+   JP Dental Care — Common Questions (2027 Editorial Knowledge Studio)
+   Strict JP Dental Care Logo Colour Palette
+   ========================================================================== */
+
+.jp-cq-section {
+  background-color: #F5F9F6;
+  padding: clamp(56px, 7vw, 96px) 0;
+  color: #202848;
+  overflow-x: clip;
+}
+
+.jp-cq-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ---------- Top Editorial Header ---------- */
+
+.jp-cq-header {
+  text-align: center;
+  margin-bottom: clamp(32px, 4.5vw, 48px);
+}
+
+.jp-cq-header-copy {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.jp-cq-title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #202848;
+}
+
+.jp-cq-desc {
+  margin: 0 auto;
+  max-width: 600px;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.6;
+  color: #202848;
+  opacity: 0.82;
+}
+
+/* ---------- Two-Column Interactive Grid ---------- */
+
+.jp-cq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.jp-cq-subhead {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #202848;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Left Side: Questions List ---------- */
+
+.jp-cq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.jp-cq-item {
+  border-bottom: 1px solid rgba(32, 40, 72, 0.1);
+}
+
+.jp-cq-item:first-child {
+  border-top: 1px solid rgba(32, 40, 72, 0.1);
+}
+
+.jp-cq-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 8px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #202848;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.jp-cq-btn:focus-visible {
+  outline: 2px solid #088890;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.jp-cq-icon-circle {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.jp-cq-icon-circle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Tone colours for icon circles */
+.jp-cq-tone--teal .jp-cq-icon-circle {
+  background-color: #E1F1F2;
+  color: #088890;
+}
+
+.jp-cq-tone--olive .jp-cq-icon-circle {
+  background-color: #EDF2E3;
+  color: #709038;
+}
+
+.jp-cq-tone--lavender .jp-cq-icon-circle {
+  background-color: #F0EAF5;
+  color: #9878B0;
+}
+
+.jp-cq-q-text {
+  flex: 1;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #202848;
+  transition: color 0.25s ease;
+}
+
+.jp-cq-underline {
+  display: block;
+  height: 2px;
+  width: 0;
+  margin-top: 4px;
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+/* Active & Hover states */
+.jp-cq-tone--teal.is-active .jp-cq-q-text,
+.jp-cq-tone--teal .jp-cq-btn:hover .jp-cq-q-text {
+  color: #088890;
+}
+
+.jp-cq-tone--teal.is-active .jp-cq-underline {
+  width: 48px;
+  background-color: #088890;
+}
+
+.jp-cq-tone--olive.is-active .jp-cq-q-text,
+.jp-cq-tone--olive .jp-cq-btn:hover .jp-cq-q-text {
+  color: #709038;
+}
+
+.jp-cq-tone--olive.is-active .jp-cq-underline {
+  width: 48px;
+  background-color: #709038;
+}
+
+.jp-cq-tone--lavender.is-active .jp-cq-q-text,
+.jp-cq-tone--lavender .jp-cq-btn:hover .jp-cq-q-text {
+  color: #9878B0;
+}
+
+.jp-cq-tone--lavender.is-active .jp-cq-underline {
+  width: 48px;
+  background-color: #9878B0;
+}
+
+.jp-cq-item.is-active .jp-cq-icon-circle {
+  transform: scale(1.06);
+}
+
+.jp-cq-chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: rgba(32, 40, 72, 0.35);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.jp-cq-item.is-active .jp-cq-chevron {
+  transform: translateX(3px);
+  color: #202848;
+}
+
+.jp-cq-plusminus {
+  display: none;
+}
+
+/* ---------- Mobile Inline Answer (Hidden on Desktop) ---------- */
+
+.jp-cq-mobile-answer {
+  display: none;
+}
+
+/* ---------- Right Side: Dynamic Answer Panel ---------- */
+
+.jp-cq-panel-col {
+  position: sticky;
+  top: 96px;
+}
+
+.jp-cq-panel {
+  border-radius: 24px;
+  padding: clamp(28px, 3.5vw, 40px);
+  transition: background-color 0.35s ease;
+  animation: jpCqReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(32, 40, 72, 0.06);
+}
+
+.jp-cq-panel--teal {
+  background-color: #E1F1F2;
+}
+
+.jp-cq-panel--olive {
+  background-color: #EDF2E3;
+}
+
+.jp-cq-panel--lavender {
+  background-color: #F0EAF5;
+}
+
+@keyframes jpCqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jp-cq-panel-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(32, 40, 72, 0.06);
+}
+
+.jp-cq-panel-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.jp-cq-panel--teal .jp-cq-panel-icon {
+  color: #088890;
+}
+
+.jp-cq-panel--olive .jp-cq-panel-icon {
+  color: #709038;
+}
+
+.jp-cq-panel--lavender .jp-cq-panel-icon {
+  color: #9878B0;
+}
+
+.jp-cq-panel-q {
+  margin: 0 0 14px;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: #202848;
+}
+
+.jp-cq-panel-a {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #202848;
+  opacity: 0.9;
+}
+
+/* ---------- Tablet & Mobile Responsive Layout ---------- */
+
+@media (max-width: 767px) {
+  .jp-cq-section {
+    padding: 44px 0;
+  }
+
+  .jp-cq-header {
+    margin-bottom: 24px;
+  }
+
+  .jp-cq-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .jp-cq-panel-col {
+    display: none;
+  }
+
+  .jp-cq-btn {
+    padding: 16px 4px;
+    gap: 12px;
+  }
+
+  .jp-cq-icon-circle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .jp-cq-q-text {
+    font-size: 0.98rem;
+  }
+
+  .jp-cq-underline {
+    display: none;
+  }
+
+  .jp-cq-chevron {
+    display: none;
+  }
+
+  .jp-cq-plusminus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #202848;
+    background-color: rgba(32, 40, 72, 0.05);
+  }
+
+  .jp-cq-mobile-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s ease;
+  }
+
+  .jp-cq-mobile-answer.is-expanded {
+    grid-template-rows: 1fr;
+  }
+
+  .jp-cq-mobile-answer-inner {
+    overflow: hidden;
+  }
+
+  .jp-cq-mobile-answer-inner p {
+    margin: 0 0 18px 48px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #202848;
+  }
+
+  .jp-cq-tone--teal .jp-cq-mobile-answer-inner p {
+    background-color: #E1F1F2;
+  }
+
+  .jp-cq-tone--olive .jp-cq-mobile-answer-inner p {
+    background-color: #EDF2E3;
+  }
+
+  .jp-cq-tone--lavender .jp-cq-mobile-answer-inner p {
+    background-color: #F0EAF5;
+  }
+}
+
+/* ---------- Reduced Motion Support ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-cq-panel {
+    animation: none;
+  }
+
+  .jp-cq-btn,
+  .jp-cq-icon-circle,
+  .jp-cq-q-text,
+  .jp-cq-underline,
+  .jp-cq-chevron,
+  .jp-cq-panel,
+  .jp-cq-mobile-answer {
+    transition: none;
+  }
+}

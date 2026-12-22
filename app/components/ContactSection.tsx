@@ -2,9 +2,8 @@
 
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import Reveal from "./Reveal";
+import SiteFooter from "./SiteFooter";
 import { openAppointmentModal } from "./AppointmentModal";
 import { CLINIC_INFO } from "../data/clinic";
 
@@ -26,17 +25,17 @@ const contactItems = [
   {
     id: "phone",
     title: "Direct Phone Desk",
-    subtitle: "+91 63813 67380",
+    subtitle: CLINIC_INFO.phone,
     detail: "Speak directly with our front desk",
-    link: "tel:+916381367380",
+    link: CLINIC_INFO.phoneHref,
     linkText: "Call Now",
   },
   {
     id: "whatsapp",
     title: "Quick WhatsApp",
-    subtitle: "+91 63813 67380",
+    subtitle: CLINIC_INFO.phone,
     detail: "Send appointment & query messages",
-    link: "https://wa.me/916381367380",
+    link: CLINIC_INFO.whatsappHref,
     linkText: "Send Enquiry",
   },
   {
@@ -418,56 +417,57 @@ export default function ContactSection() {
   }
 
   /* Appointment Enquiry */
+/* Appointment Enquiry */
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
+  const formData = new FormData(e.currentTarget);
 
-    const name = String(formData.get("name") || "").trim();
-    const phone = String(formData.get("phone") || "").trim();
-    const service = String(formData.get("service") || "").trim();
+  const name = String(formData.get("name") || "").trim();
+  const phone = String(formData.get("phone") || "").trim();
+  const service = String(formData.get("service") || "").trim();
 
-    const preferredDate = String(
-      formData.get("preferredDate") || ""
-    ).trim();
+  const preferredDate = String(
+    formData.get("preferredDate") || ""
+  ).trim();
 
-    /* Block Past Dates */
+  /* Block Past Dates */
 
-    if (preferredDate && preferredDate < getClinicToday()) {
-      alert("Please select today or a future date.");
-      return;
-    }
+  if (preferredDate && preferredDate < getClinicToday()) {
+    alert("Please select today or a future date.");
+    return;
+  }
 
-    const lines = [
-      `Hello ${CLINIC_INFO.name}, I would like to book an appointment:`,
-      "",
-      `• Name: ${name}`,
-      `• Phone Number: ${phone}`,
-      `• Service Needed: ${service}`,
-    ];
+  const lines = [
+    `Hello ${CLINIC_INFO.name}, I would like to book an appointment:`,
+    "",
+    `• Name: ${name}`,
+    `• Phone Number: ${phone}`,
+    `• Service Needed: ${service}`,
+  ];
 
-    if (preferredDate) {
-      lines.push(`• Preferred Date: ${preferredDate}`);
-    }
+  if (preferredDate) {
+    lines.push(`• Preferred Date: ${preferredDate}`);
+  }
 
-    const whatsappUrl =
-      `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent(
-        lines.join("\n")
-      )}`;
+  const whatsappUrl =
+    `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
 
-    const opened = window.open(
-      whatsappUrl,
-      "_blank",
-      "noopener,noreferrer"
-    );
+  const opened = window.open(
+    whatsappUrl,
+    "_blank",
+    "noopener,noreferrer"
+  );
 
-    if (!opened) {
-      window.location.href = whatsappUrl;
-    }
+  if (!opened) {
+    window.location.href = whatsappUrl;
+  }
 
-    e.currentTarget.reset();
-  };
+  e.currentTarget.reset();
+};
 
   return (
     <section
@@ -479,7 +479,7 @@ export default function ContactSection() {
 
       <div className="kids-contact-intro">
 
-        <div className="mx-auto max-w-[1220px] px-6">
+        <div className="mx-auto max-w-305 px-6">
 
           {/* Main Heading */}
 
@@ -696,7 +696,7 @@ export default function ContactSection() {
 
       {/* Enquiry and Map Section */}
 
-      <div className="mx-auto max-w-[1220px] px-6">
+      <div className="mx-auto max-w-305 px-6">
 
         <Reveal delayMs={100}>
 
@@ -906,202 +906,7 @@ export default function ContactSection() {
 
       {/* FOOTER */}
 
-      <footer className="contact-footer mt-14">
-
-        <div className="mx-auto grid max-w-[1220px] gap-9 px-6 md:grid-cols-3">
-
-          {/* Footer Logo */}
-
-          <div>
-
-            <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 shadow-[0_6px_18px_rgba(5,10,25,0.22)]">
-
-              <Image
-                src="/assets/2.webp"
-                alt="JP Dental Care Logo"
-                width={176}
-                height={68}
-                className="h-[58px] w-auto object-contain"
-              />
-
-            </div>
-
-            <p className="mt-4 max-w-sm text-sm leading-7 text-slate-600">
-              Caring for smiles across generations with gentle,
-              modern and patient-focused dental care.
-            </p>
-
-          </div>
-
-          {/* Quick Links */}
-
-          <div>
-
-            <h4 className="footer-heading">
-              Quick Links
-            </h4>
-
-            <div className="mt-4 flex flex-col gap-3 text-sm text-slate-600">
-              <Link href="/">Home</Link>
-              <Link href="/about">About Us</Link>
-              <Link href="/#why-us">Why Choose Us</Link>
-              <Link href="/#review">Patient Reviews</Link>
-              <a href="#contact-us">Contact</a>
-            </div>
-
-          </div>
-
-          {/* Social Media */}
-
-          <div>
-
-            <h4 className="footer-heading">
-              Connect With Us
-            </h4>
-
-            <div
-              className="jp-social-group mt-5"
-              aria-label="Social media"
-            >
-
-              {/* Instagram */}
-
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="jp-social-link"
-              >
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect
-                    x="2.5"
-                    y="2.5"
-                    width="19"
-                    height="19"
-                    rx="5.5"
-                  />
-
-                  <circle cx="12" cy="12" r="4.2" />
-
-                  <circle
-                    cx="17.5"
-                    cy="6.5"
-                    r="1"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-
-              </a>
-
-              {/* YouTube */}
-
-              <a
-                href="https://www.youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="jp-social-link"
-              >
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect
-                    x="2"
-                    y="5"
-                    width="20"
-                    height="14"
-                    rx="4"
-                  />
-
-                  <polygon
-                    points="10,9 16,12 10,15"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-
-              </a>
-
-              {/* Facebook */}
-
-              <a
-                href="https://www.facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="jp-social-link"
-              >
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-                </svg>
-
-              </a>
-
-              {/* WhatsApp */}
-
-              <a
-                href="https://wa.me/916381367380"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="jp-social-link jp-whatsapp-link"
-              >
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.4-4.9a8.4 8.4 0 1 1 16.1-3.9Z" />
-
-                  <path d="M8.5 8.2 c0.2 -0.5 0.5 -0.5 0.8 -0.5 h0.4 c0.2 0 0.3 0.1 0.4 0.4 l0.7 1.7 c0.1 0.2 0.1 0.4 -0.1 0.6 l-0.5 0.6 c-0.2 0.2 -0.4 0.1 -0.6 0.4 c0.8 1 1.5 1.8 2.5 2.2 c0.2 0.1 0.3 0.1 0.5 0 l0.7 -0.8 c0.2 -0.2 0.4 -0.2 0.6 -0.1 l1.6 0.8 c0.2 0.1 0.3 0.3 0.3 0.5 c0 0.3 -0.2 1.1 -0.7 1.4 c-0.5 0.4 -1.1 0.5 -1.7 0.3 c-1 -0.3 -2.2 -0.9 -3.3 -1.9 c-1 -1 -1.7 -2 -2 -3 c-0.2 -0.7 -0.1 -1.4 0.3 -2 Z" />
-                </svg>
-
-              </a>
-
-
-            </div>
-
-            <p className="mt-5 text-sm text-slate-600">
-              Follow us for updates and dental care tips.
-            </p>
-
-          </div>
-
-        </div>
-
-        <div className="footer-bottom">
-          © 2026 JP Dental Care. All rights reserved.
-        </div>
-
-      </footer>
+      <SiteFooter className="mt-14" />
 
       {/* CSS STYLES */}
 
@@ -1469,95 +1274,6 @@ export default function ContactSection() {
           background: #c9eeea;
         }
 
-        /* =====================================
-           FOOTER
-        ===================================== */
-
-        .contact-footer {
-          width: 100%;
-          border-top: 1px solid rgba(255, 255, 255, 0.12);
-          border-right: 0;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-          border-left: 0;
-          border-radius: 22px 22px 0 0;
-          background: #1C2947;
-          padding: 38px 0 0;
-          color: #f8fafc;
-        }
-
-        /* UPDATED SOCIAL MEDIA ICONS */
-
-        .contact-footer a.jp-social-link {
-          background: #1C2947;
-          color: #FFFFFF;
-          border: 1px solid rgba(255, 255, 255, 0.22);
-          box-shadow: 0 4px 12px rgba(5, 10, 25, 0.26);
-          cursor: pointer;
-          transition:
-            background-color 0.3s ease,
-            border-color 0.3s ease,
-            color 0.3s ease,
-            transform 0.3s ease,
-            box-shadow 0.3s ease;
-        }
-
-        /* ORANGE HOVER EFFECT */
-
-        .contact-footer a.jp-social-link:hover,
-        .contact-footer a.jp-social-link:focus-visible {
-          background: #E8622C !important;
-          border-color: #E8622C !important;
-          color: #FFFFFF !important;
-          transform: translateY(-3px);
-          box-shadow: 0 6px 15px rgba(232, 98, 44, 0.35);
-        }
-
-        /* Keep Icons White */
-
-        .contact-footer a.jp-social-link svg {
-          color: #FFFFFF;
-        }
-
-        /* Footer Heading */
-
-        .footer-heading {
-          color: #FFFFFF;
-          font-family:
-            var(--font-heading, var(--font-body, sans-serif));
-          font-size: 18px;
-          font-weight: 600;
-          letter-spacing: 0;
-        }
-
-        .contact-footer p,
-        .contact-footer .text-slate-600 {
-          color: rgba(255, 255, 255, 0.78);
-        }
-
-        /* Quick Links */
-
-        .contact-footer a {
-          color: rgba(255, 255, 255, 0.82);
-          transition:
-            color 0.25s ease,
-            background-color 0.25s ease;
-        }
-
-        .contact-footer a:hover {
-          color: #c9df96;
-        }
-
-        /* Copyright */
-
-        .footer-bottom {
-          margin-top: 35px;
-          border-top: 1px solid rgba(255, 255, 255, 0.14);
-          padding: 20px 0;
-          color: rgba(255, 255, 255, 0.68);
-          text-align: center;
-          font-size: 12px;
-        }
-
         /* Laptop Responsive */
 
         @media (min-width: 1025px)
@@ -1694,10 +1410,6 @@ export default function ContactSection() {
           .map-frame {
             height: 330px;
           }
-
-          .contact-footer {
-            padding: 28px 0 0;
-          }
         }
 
         /* Reduced Motion */
@@ -1706,16 +1418,13 @@ export default function ContactSection() {
 
           .contact-strip-illustration,
           .strip-link,
-          .submit-button,
-          .contact-footer a.jp-social-link {
+          .submit-button {
             transition: none;
           }
 
           .contact-strip-col:hover
           .contact-strip-illustration,
-          .strip-link:hover,
-          .contact-footer a.jp-social-link:hover,
-          .contact-footer a.jp-social-link:focus-visible {
+          .strip-link:hover {
             transform: none;
           }
         }

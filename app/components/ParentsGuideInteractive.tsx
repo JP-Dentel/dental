@@ -24,7 +24,7 @@ const PARENT_GUIDE: ParentGuideItem[] = [
     description:
       "Turn morning and bedtime brushing into a cheerful family routine using a soft pediatric toothbrush.",
     background: "transparent",
-    image: "/assets/healthy-smiles/daily-oral-care-photo.webp",
+    image: "/assets/healthy-smiles/daily-oral-care-clinic.webp",
     isPhoto: true,
   },
   {
@@ -35,7 +35,7 @@ const PARENT_GUIDE: ParentGuideItem[] = [
     description:
       "Routine six-month visits help monitor tooth eruption early and keep children completely comfortable at the clinic.",
     background: "transparent",
-    image: "/assets/healthy-smiles/regular-checkups-photo.webp",
+    image: "/assets/healthy-smiles/regular-checkups-clinic.webp",
     isPhoto: true,
   },
   {
@@ -46,9 +46,9 @@ const PARENT_GUIDE: ParentGuideItem[] = [
     description:
       "Encourage crunchy fruits, water after snacks, and balanced meals to build strong, cavity-resistant enamel.",
     background: "transparent",
-    image: "/assets/healthy-smiles/healthy-food-habits-photo.webp",
+    image: "/assets/healthy-smiles/healthy-food-habits-clinic.webp",
     isPhoto: true,
-    objectPosition: "48% center",
+    objectPosition: "center",
   },
 ];
 

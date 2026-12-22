@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import BookAppointmentButton from "../../components/BookAppointmentButton";
+import SiteFooter from "../../components/SiteFooter";
 import "./page.css";
 
 const ADULT_SERVICES = [
@@ -210,6 +211,8 @@ export default function AdultServicesPage() {
           />
         </div>
       </section>
+
+      <SiteFooter />
     </main>
   );
 }

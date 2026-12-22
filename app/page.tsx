@@ -48,7 +48,7 @@ const WHY_AND_TECH_POINTS: WhyTrustPoint[] = [
     titleColorClass: "text-[#14213D]",
     descColorClass: "text-[#1C2947]/90",
     iconColorClass: "text-[#0D7A6F]",
-    curveColorClass: "text-[#0D7A6F]/[0.12]",
+    curveColorClass: "text-[#0D7A6F]/12",
   },
   {
     icon: "technology",
@@ -59,7 +59,7 @@ const WHY_AND_TECH_POINTS: WhyTrustPoint[] = [
     titleColorClass: "text-[#14213D]",
     descColorClass: "text-[#1C2947]/90",
     iconColorClass: "text-[#F45B20]",
-    curveColorClass: "text-[#F45B20]/[0.12]",
+    curveColorClass: "text-[#F45B20]/12",
   },
   {
     icon: "smile",
@@ -70,7 +70,7 @@ const WHY_AND_TECH_POINTS: WhyTrustPoint[] = [
     titleColorClass: "text-[#14213D]",
     descColorClass: "text-[#1C2947]/90",
     iconColorClass: "text-[#1D4ED8]",
-    curveColorClass: "text-[#1D4ED8]/[0.12]",
+    curveColorClass: "text-[#1D4ED8]/12",
   },
 ];
 
@@ -267,14 +267,14 @@ export default function Home() {
         id="why-us"
         className="w-full scroll-mt-24 bg-[#EDF6FC] px-5 py-14 md:py-16"
       >
-        <div className="mx-auto w-full max-w-[1180px]">
+        <div className="mx-auto w-full max-w-295">
           <Reveal className="mx-auto mb-10 max-w-3xl text-center">
             <h2 className="jp-sec-title">
               <span aria-hidden="true" className="mr-2">
                 💚
               </span>
               <span className="text-[#1C2947]">Why Families Trust</span>{" "}
-              <span className="text-[#000000]">{CLINIC_INFO.name}</span>
+              <span className="text-black">{CLINIC_INFO.name}</span>
             </h2>
             <p className="jp-sec-subtitle mx-auto max-w-3xl">
               Modern clinical equipment paired with gentle, family-centered care
@@ -282,13 +282,13 @@ export default function Home() {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-[38%_minmax(0,1fr)_minmax(0,1fr)] lg:auto-rows-fr">
+          <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 lg:grid-cols-[38%_minmax(0,1fr)_minmax(0,1fr)] lg:auto-rows-fr">
             {/* Featured Modern Equipment Suite Card (Left Column, Spans 2 Rows on Desktop) */}
             <Reveal
               variant="left"
               className="h-full sm:col-span-2 lg:col-span-1 lg:row-span-2"
             >
-              <div className="group relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#14213D] sm:min-h-[380px] lg:min-h-0">
+              <div className="group relative flex h-full min-h-85 flex-col justify-end overflow-hidden rounded-3xl bg-[#14213D] sm:min-h-95 lg:min-h-0">
                 <Image
                   src="/assets/clinic-4.webp"
                   alt="Modern sterilized dental treatment suite at JP Dental Care"
@@ -307,13 +307,13 @@ export default function Home() {
                 />
 
                 <div className="relative z-10 flex flex-col items-start p-6 sm:p-7">
-                  <h3 className="max-w-[280px] font-heading text-[22px] font-bold leading-[1.2] text-white sm:text-[24px]">
+                  <h3 className="max-w-70 font-heading text-[22px] font-bold leading-[1.2] text-white sm:text-2xl">
                     Modern Dental Equipment &amp; Hygiene
                   </h3>
 
                   <Link
                     href="/#contact-us"
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#F45B20] px-5 py-2.5 text-[14px] font-bold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#df4d15] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#F45B20] px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#df4d15] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <span>Schedule a Clinic Visit</span>
                     <svg
@@ -338,14 +338,14 @@ export default function Home() {
             {WHY_AND_TECH_POINTS.map((item, idx) => (
               <Reveal key={item.icon} delayMs={idx * 70} className="h-full">
                 <article
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-[24px] p-6 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${item.cardBgClass}`}
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${item.cardBgClass}`}
                 >
                   {/* Top-Right Decorative Smile Curve */}
                   <svg
                     viewBox="0 0 180 110"
                     fill="none"
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -top-2 -right-2 h-[104px] w-[168px] ${item.curveColorClass}`}
+                    className={`pointer-events-none absolute -top-2 -right-2 h-26 w-42 ${item.curveColorClass}`}
                   >
                     <path
                       d="M14 8C44 92 132 92 172 12"
@@ -362,7 +362,7 @@ export default function Home() {
                   </div>
 
                   <h3
-                    className={`relative z-10 mt-5 font-heading text-[20px] font-semibold leading-[1.25] sm:text-[21px] ${item.titleColorClass}`}
+                    className={`relative z-10 mt-5 font-heading text-xl font-semibold leading-tight sm:text-[21px] ${item.titleColorClass}`}
                   >
                     {item.title}
                   </h3>

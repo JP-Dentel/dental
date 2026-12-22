@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import BookAppointmentButton from "../../components/BookAppointmentButton";
+import SiteFooter from "../../components/SiteFooter";
 import "./page.css";
 
 const KIDS_SERVICES = [
@@ -221,6 +222,8 @@ export default function KidsServicesPage() {
           </Link>
         </div>
       </section>
+
+      <SiteFooter />
     </main>
   );
 }

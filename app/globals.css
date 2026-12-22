@@ -1489,4 +1489,14 @@ header .jp-social-link svg {
     overflow-wrap: break-word;
   }
 
+}/* Direct contact navigation - header spacing */
+
+#contact-us {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 767px) {
+  #contact-us {
+    scroll-margin-top: 90px;
+  }
 }

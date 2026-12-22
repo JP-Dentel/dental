@@ -70,6 +70,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -108,7 +109,11 @@
   padding: 12px 24px;
   border-radius: 9999px;
   border: none;
-  background: linear-gradient(135deg, #e8622c 0%, #d94f1c 100%);
+  background: linear-gradient(
+    135deg,
+    #e8622c 0%,
+    #d94f1c 100%
+  );
   color: #ffffff;
   font-family: inherit;
   font-size: 14px;
@@ -116,7 +121,10 @@
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(217, 79, 28, 0.28);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
 }
 
 .jp-hero-btn-primary:hover {
@@ -137,7 +145,10 @@
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .jp-hero-btn-secondary:hover {
@@ -169,7 +180,10 @@
   background: #648430;
 }
 
-/* Carousel Arrows */
+/* ==========================================
+   Carousel Arrows
+========================================== */
+
 .jp-hero-arrow {
   position: absolute;
   top: 50%;
@@ -186,7 +200,9 @@
   color: #1C2947;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(28, 41, 71, 0.14);
-  transition: background-color 0.18s ease, transform 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .jp-hero-arrow:hover {
@@ -207,6 +223,10 @@
   right: 16px;
 }
 
+/* ==========================================
+   Tablet View
+========================================== */
+
 @media (max-width: 1024px) {
   .jp-hero-stage {
     height: clamp(360px, 46vw, 460px);
@@ -221,47 +241,119 @@
   }
 }
 
+/* ==========================================
+   Corrected Full Width Mobile View
+========================================== */
+
 @media (max-width: 767px) {
+
+  /* Mobile Hero Section */
+
+  .jp-hero-section {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Responsive Mobile Banner Height */
+
   .jp-hero-stage {
+    --mobile-banner-height: clamp(
+      360px,
+      133.33vw,
+      720px
+    );
+
+    position: relative;
+    width: 100%;
+    max-width: 100%;
     height: auto;
     display: flex;
     flex-direction: column;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    box-sizing: border-box;
   }
+
+  /* Full Width Mobile Image Container */
 
   .jp-hero-slide {
     position: relative;
-    height: clamp(235px, 66vw, 310px);
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    height: var(--mobile-banner-height);
+    min-height: var(--mobile-banner-height);
+    flex-shrink: 0;
     display: none;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
+    background: #fcefe0;
+    box-sizing: border-box;
   }
 
   .jp-hero-slide.is-active {
     display: block;
+    opacity: 1;
   }
+
+  /* Hide Desktop Image */
 
   .jp-hero-img-desktop {
     display: none !important;
   }
 
+  /* Full Width Mobile Image - No Side Gaps */
+
   .jp-hero-img-mobile {
     display: block !important;
-    object-fit: cover;
-    object-position: center 24%;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 0 !important;
   }
+
+  /* Remove Desktop Gradient */
 
   .jp-hero-overlay {
     display: none;
   }
 
+  /* Mobile Content Alignment */
+
   .jp-hero-content-wrap {
+    position: relative;
+    width: 100%;
     height: auto;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 22px 20px 28px;
-    background: linear-gradient(180deg, #fcefe0 0%, #fffaf4 100%);
+
+    background: linear-gradient(
+      180deg,
+      #fcefe0 0%,
+      #fffaf4 100%
+    );
+
     justify-content: center;
     text-align: center;
   }
 
   .jp-hero-content {
+    width: 100%;
     max-width: 100%;
     margin: 0 auto;
     text-align: center;
@@ -284,10 +376,15 @@
     justify-content: center;
   }
 
+  /* Center Arrows Within Mobile Image */
+
   .jp-hero-arrow {
-    top: clamp(117px, 33vw, 155px);
+    position: absolute;
+    top: calc(var(--mobile-banner-height) / 2);
     width: 32px;
     height: 32px;
+    transform: translateY(-50%);
+    z-index: 4;
   }
 
   .jp-hero-arrow-prev {
@@ -298,9 +395,10 @@
     right: 10px;
   }
 }
+
 /* ==========================================
    Desktop Full Screen Hero Banner
-   ========================================== */
+========================================== */
 
 @media (min-width: 1024px) {
 
