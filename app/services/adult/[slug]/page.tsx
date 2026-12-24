@@ -277,9 +277,9 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Preserves natural enamel health as priority.",
       "Boosts everyday confidence effortlessly.",
     ],
-    image: "/assets/before-after/case1-after.webp",
+    image: "/assets/treatments/adult-6-smile-makeover.webp",
     imageAlt:
-      "Bright natural smile after cosmetic brightening and gap closure",
+      "Dentist performing cosmetic smile makeover treatment at JP Dental Care",
   },
   {
     slug: "dental-implants",
@@ -367,9 +367,9 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Natural-shade teeth arranged for balanced facial fullness.",
       "Easy daily cleaning and supportive follow-up care.",
     ],
-    image: "/assets/clinic-4.webp",
+    image: "/assets/treatments/adult-8-dentures.jpg",
     imageAlt:
-      "Sterile modern dental treatment suite for restorative care",
+      "Smiling senior patient holding dentures at JP Dental Care",
   },
 ];
 

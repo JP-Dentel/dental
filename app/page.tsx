@@ -288,13 +288,13 @@ export default function Home() {
               variant="left"
               className="h-full sm:col-span-2 lg:col-span-1 lg:row-span-2"
             >
-              <div className="group relative flex h-full min-h-85 flex-col justify-end overflow-hidden rounded-3xl bg-[#14213D] sm:min-h-95 lg:min-h-0">
+              <div className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-[#14213D] sm:min-h-[460px] lg:min-h-0">
                 <Image
-                  src="/assets/clinic-4.webp"
-                  alt="Modern sterilized dental treatment suite at JP Dental Care"
+                  src="/assets/clinic-4.jpg"
+                  alt="Dr. Raviprakash in the modern pediatric dental treatment suite at JP Dental Care"
                   fill
                   sizes="(max-width: 1024px) 100vw, 38vw"
-                  className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  className="object-cover object-[36%_22%] transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 lg:object-[36%_30%]"
                 />
 
                 <div
@@ -302,7 +302,7 @@ export default function Home() {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(20, 33, 61, 0) 44%, rgba(20, 33, 61, 0.72) 70%, rgba(20, 33, 61, 0.96) 100%)",
+                      "linear-gradient(180deg, rgba(20, 33, 61, 0) 56%, rgba(20, 33, 61, 0.72) 78%, rgba(20, 33, 61, 0.94) 100%)",
                   }}
                 />
 

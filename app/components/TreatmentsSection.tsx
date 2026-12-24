@@ -133,8 +133,8 @@ const ADULT_ITEMS: ServiceArchItem[] = [
   {
     slug: "smile-makeover-and-cosmetic-dentistry",
     title: "Cosmetic Smile Makeover",
-    image: "/assets/before-after/case1-after.webp",
-    alt: "Bright natural smile after cosmetic brightening and gap closure",
+    image: "/assets/treatments/adult-6-smile-makeover.webp",
+    alt: "Dentist performing cosmetic smile makeover treatment at JP Dental Care",
     href: "/services/adult/smile-makeover-and-cosmetic-dentistry",
   },
   {
@@ -147,8 +147,8 @@ const ADULT_ITEMS: ServiceArchItem[] = [
   {
     slug: "dentures-and-removable-prosthodontics",
     title: "Dentures & Prosthodontics",
-    image: "/assets/clinic-4.webp",
-    alt: "Sterile modern dental treatment suite for restorative family care",
+    image: "/assets/treatments/adult-8-dentures.jpg",
+    alt: "Smiling senior patient holding dentures at JP Dental Care",
     href: "/services/adult/dentures-and-removable-prosthodontics",
   },
 ];

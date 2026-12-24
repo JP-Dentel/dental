@@ -45,7 +45,7 @@ const ADULT_SERVICES = [
     title: "Smile Makeover & Cosmetic Dentistry",
     description:
       "Teeth whitening, bonding and veneers planned around your smile.",
-    image: "/assets/treatments/cosmetic-dentistry.webp",
+    image: "/assets/treatments/adult-6-smile-makeover.webp",
   },
   {
     slug: "dental-implants",
@@ -59,7 +59,7 @@ const ADULT_SERVICES = [
     title: "Dentures & Removable Prosthodontics",
     description:
       "Full and partial dentures to support chewing, speech and appearance.",
-    image: "/assets/clinic-5.webp",
+    image: "/assets/treatments/adult-8-dentures.jpg",
   },
 ];
 

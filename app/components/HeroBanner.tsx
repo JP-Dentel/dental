@@ -25,9 +25,9 @@ interface BannerSlide {
 const SLIDES: BannerSlide[] = [
   {
     id: "care",
-    image: "/assets/banner-2.webp",
-    mobileImage: "/assets/banner-2-mobile.webp",
-    alt: "JP Dental Care dentist in modern clinical treatment room",
+    image: "/assets/banner-2-bg.jpg",
+    mobileImage: "/assets/banner-2-mobile.jpg",
+    alt: "Sandal-coloured background for JP Dental Care hero",
     title: "Gentle Care for Every Bright Smile",
     description:
       "Comprehensive, painless dental treatments for children, parents, and seniors in a calm, hygienic clinical suite.",
@@ -157,12 +157,29 @@ export default function HeroBanner() {
           </div>
         ))}
 
-        {/* Warm Gradient Overlay */}
+        {/* Warm Gradient Overlay (hidden on split Hero 2) */}
 
-        <div
-          className="jp-hero-overlay"
-          aria-hidden="true"
-        />
+        {activeSlide.id !== "care" && (
+          <div
+            className="jp-hero-overlay"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Hero 2 Full-Bleed Right-Side Doctor Photograph */}
+        {activeSlide.id === "care" && (
+          <div className="jp-hero-care-photo-wrap" aria-hidden="true">
+            <Image
+              src="/assets/banner-2-doctor.jpg"
+              alt="Dr. Raviprakash in the modern pediatric dental treatment suite at JP Dental Care"
+              fill
+              sizes="(max-width: 768px) 100vw, 62vw"
+              quality={100}
+              className="jp-hero-care-photo"
+            />
+            <div className="jp-hero-care-blend" />
+          </div>
+        )}
 
         {/* Hero Content */}
 
@@ -171,10 +188,48 @@ export default function HeroBanner() {
             className="jp-hero-content"
             key={activeSlide.id}
           >
+            {/* Brand Badge */}
+            <div className="jp-hero-brand-badge">
+              <Image
+                src="/assets/jp-dental-logo-hero.png"
+                alt="JP Dental Care logo"
+                width={64}
+                height={52}
+                className="jp-hero-brand-logo"
+              />
+              <div className="jp-hero-brand-text">
+                <span className="jp-hero-brand-name">JP Dental Care</span>
+                <span className="jp-hero-brand-sub">
+                  FAMILY &amp; PEDIATRIC DENTISTRY
+                </span>
+                <span className="jp-hero-brand-tagline">
+                  Gentle Care for Growing Smiles
+                </span>
+              </div>
+            </div>
+
             {/* Heading */}
 
             <h1 className="jp-hero-title">
-              {activeSlide.title}
+              <span className="jp-hero-title-navy">
+                {activeSlide.title.split(" ").slice(0, -2).join(" ")}{" "}
+              </span>
+              <span className="jp-hero-title-teal">
+                {activeSlide.title.split(" ").slice(-2).join(" ")}
+              </span>
+              <svg
+                className="jp-hero-smile-accent"
+                viewBox="0 0 36 14"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 3C11 12 25 12 33 3"
+                  stroke="#F45B20"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </h1>
 
             {/* Description */}
@@ -204,7 +259,7 @@ export default function HeroBanner() {
               </Link>
             </div>
 
-            {/* Trust Strip */}
+            {/* Highlights */}
 
             <div className="jp-hero-trust-strip">
               <span className="jp-hero-trust-item">
@@ -224,6 +279,17 @@ export default function HeroBanner() {
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Bottom Sandal Wave */}
+        <div className="jp-hero-bottom-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+            <path
+              d="M0 44C260 12 520 68 780 38C1040 8 1260 48 1440 24V72H0V44Z"
+              fill="#FBEADB"
+              fillOpacity="0.65"
+            />
+          </svg>
         </div>
 
         {/* Previous Arrow */}
