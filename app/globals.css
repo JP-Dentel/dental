@@ -70,9 +70,9 @@
   --jp-club-bg: #E3F2F3;
 
   /* 09. Contact Us
-     Light Navy Grey */
+     Pastel Sky Blue */
 
-  --jp-contact-bg: #F1F1F3;
+  --jp-contact-bg: #E0EFF8;
 
   /* 10. Appointment and Clinic Location
      Light Golden Cream */
@@ -1472,20 +1472,19 @@ header .jp-social-link svg {
 @media (max-width: 768px) {
 
   html,
+  html,
   body {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
-  }
-
-  body {
     overflow-x: clip;
   }
 
   main,
   header,
+  footer,
   main > section {
     width: 100%;
     max-width: 100%;

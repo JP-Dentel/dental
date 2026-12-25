@@ -617,22 +617,6 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
 
             </div>
 
-            {/* Bottom Wave */}
-
-            <svg
-              className="contact-bottom-wave"
-              viewBox="0 0 1200 25"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M0 13Q150 0 300 13T600 13T900 13T1200 13"
-                fill="none"
-                stroke="#CFE9DF"
-                strokeWidth="1.5"
-              />
-            </svg>
-
           </Reveal>
 
         </div>

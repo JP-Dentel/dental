@@ -520,6 +520,9 @@ export default function Header() {
   const [mobileServicesOpen, setMobileServicesOpen] =
     useState(false);
 
+  const [mobileExpandedCategory, setMobileExpandedCategory] =
+    useState<"kids" | "adult" | null>(null);
+
   const [isScrolled, setIsScrolled] =
     useState(false);
 
@@ -557,14 +560,38 @@ export default function Header() {
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
-    const previousOverflow =
-      document.body.style.overflow;
+    const scrollY = window.scrollY;
+    const prevBodyStyle = {
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      right: document.body.style.right,
+      width: document.body.style.width,
+      overflow: document.body.style.overflow,
+    };
+    const prevHtmlOverflow =
+      document.documentElement.style.overflow;
 
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     return () => {
+      document.body.style.position =
+        prevBodyStyle.position;
+      document.body.style.top = prevBodyStyle.top;
+      document.body.style.left = prevBodyStyle.left;
+      document.body.style.right = prevBodyStyle.right;
+      document.body.style.width = prevBodyStyle.width;
       document.body.style.overflow =
-        previousOverflow;
+        prevBodyStyle.overflow;
+      document.documentElement.style.overflow =
+        prevHtmlOverflow;
+      window.scrollTo(0, scrollY);
     };
   }, [mobileMenuOpen]);
 
@@ -1254,52 +1281,101 @@ export default function Header() {
                           <div className="jp-drawer-submenu">
 
                             {SERVICE_GROUPS.map(
-                              (group) => (
-                                <div
-                                  key={
-                                    group.category
-                                  }
-                                  className="jp-drawer-subcat"
-                                >
+                              (group) => {
+                                const isExpanded =
+                                  mobileExpandedCategory ===
+                                  group.category;
 
-                                  <Link
-                                    href={`/services/${group.category}`}
-                                    className="jp-drawer-subcat-title"
-                                    onClick={
-                                      closeServicesMenu
-                                    }
+                                return (
+                                  <div
+                                    key={group.category}
+                                    className={`jp-drawer-subcat ${
+                                      isExpanded
+                                        ? "is-expanded"
+                                        : ""
+                                    }`}
                                   >
-                                    {group.title}
-                                  </Link>
+                                    <button
+                                      type="button"
+                                      className="jp-drawer-subcat-btn"
+                                      onClick={() =>
+                                        setMobileExpandedCategory(
+                                          (prev) =>
+                                            prev ===
+                                            group.category
+                                              ? null
+                                              : (group.category as
+                                                  | "kids"
+                                                  | "adult")
+                                        )
+                                      }
+                                      aria-expanded={
+                                        isExpanded
+                                      }
+                                    >
+                                      <span>
+                                        {group.title}
+                                      </span>
+                                      <svg
+                                        className={`jp-drawer-subcat-chevron ${
+                                          isExpanded
+                                            ? "is-open"
+                                            : ""
+                                        }`}
+                                        viewBox="0 0 12 12"
+                                        width="12"
+                                        height="12"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.9"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="M3 4.5l3 3 3-3" />
+                                      </svg>
+                                    </button>
 
-                                  <ul className="jp-drawer-sublist">
-
-                                    {group.items.map(
-                                      (sub) => (
-                                        <li
-                                          key={
-                                            sub.name
-                                          }
-                                        >
-                                          <Link
-                                            href={getServiceHref(
-                                              group.category,
-                                              sub.name
-                                            )}
-                                            className="jp-drawer-sublink"
-                                            onClick={
-                                              closeServicesMenu
-                                            }
-                                          >
-                                            {sub.name}
-                                          </Link>
-                                        </li>
-                                      )
-                                    )}
-
-                                  </ul>
-                                </div>
-                              )
+                                    <div
+                                      className={`jp-drawer-sublist-wrap ${
+                                        isExpanded
+                                          ? "is-expanded"
+                                          : ""
+                                      }`}
+                                    >
+                                      <ul className="jp-drawer-sublist">
+                                        {group.items.map(
+                                          (sub) => (
+                                            <li
+                                              key={
+                                                sub.name
+                                              }
+                                            >
+                                              <Link
+                                                href={getServiceHref(
+                                                  group.category,
+                                                  sub.name
+                                                )}
+                                                className="jp-drawer-sublink"
+                                                onClick={() => {
+                                                  setMobileExpandedCategory(
+                                                    null
+                                                  );
+                                                  closeServicesMenu();
+                                                }}
+                                              >
+                                                {
+                                                  sub.name
+                                                }
+                                              </Link>
+                                            </li>
+                                          )
+                                        )}
+                                      </ul>
+                                    </div>
+                                  </div>
+                                );
+                              }
                             )}
 
                           </div>

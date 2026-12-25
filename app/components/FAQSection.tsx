@@ -5,7 +5,6 @@ import Reveal from "./Reveal";
 
 /* FAQ Content */
 
-
 const FAQ_ITEMS = [
   {
     topic: "First Visit",
@@ -49,9 +48,6 @@ const FAQ_ITEMS = [
   },
 ];
 
-
-/* Illustration Positions */
-
 const POSITIONS = [
   { x: 70, y: 105 },
   { x: 225, y: 55 },
@@ -62,6 +58,18 @@ const POSITIONS = [
 
 const ROAD_PATH =
   "M70 105C140 105 155 55 225 55S310 105 380 105S465 55 535 55S620 105 690 105";
+
+const BLUR_STEPS = [
+  "7px",
+  "5px",
+  "3.5px",
+  "2.5px",
+  "0px",
+];
+
+const LAST_STEP = FAQ_ITEMS.length - 1;
+const MOBILE_BREAKPOINT = 767;
+const SWIPE_THRESHOLD = 32;
 
 /* Smiling Tooth Illustration */
 
@@ -107,7 +115,11 @@ function Tooth() {
 
 /* Five Dental Illustrations */
 
-function DentalIllustration({ index }: { index: number }) {
+function DentalIllustration({
+  index,
+}: {
+  index: number;
+}) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true">
       {index === 0 && (
@@ -209,23 +221,857 @@ function DentalIllustration({ index }: { index: number }) {
 export default function FAQSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const trackRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
 
   const progressRef = useRef(0);
+  const manualLockRef = useRef(false);
+  const activeIndexRef = useRef(0);
 
   const currentItem = FAQ_ITEMS[activeIndex];
 
-  /* Select FAQ Step */
+  /* Manual FAQ Selection */
 
   function selectStep(index: number) {
     const next = Math.max(
       0,
-      Math.min(FAQ_ITEMS.length - 1, index)
+      Math.min(LAST_STEP, index)
     );
 
+    activeIndexRef.current = next;
     setActiveIndex(next);
+
+    // Mobile icon selection must not scroll the page.
+    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+      return;
+    }
+
+    // Preserve desktop navigation.
+    const track = trackRef.current;
+    if (!track) return;
+
+    const header = document.querySelector("header");
+
+    const navOffset = header
+      ? header.getBoundingClientRect().height
+      : 84;
+
+    const scrollable =
+      track.offsetHeight -
+      (window.innerHeight - navOffset);
+
+    if (scrollable <= 0) return;
+
+    const targetRatio = next / LAST_STEP;
+
+    const trackTop =
+      track.getBoundingClientRect().top +
+      window.scrollY -
+      navOffset;
+
+    manualLockRef.current = true;
+
+    window.scrollTo({
+      top: trackTop + scrollable * targetRatio,
+      behavior: "smooth",
+    });
+
+    window.setTimeout(() => {
+      manualLockRef.current = false;
+    }, 450);
   }
+
+  /* Desktop Scroll-Controlled Step Progression */
+
+  useEffect(() => {
+    let ticking = false;
+    let frame = 0;
+
+    const updateFromScroll = () => {
+      ticking = false;
+
+      const track = trackRef.current;
+      if (!track) return;
+
+      const header = document.querySelector("header");
+
+      const navOffset = header
+        ? header.getBoundingClientRect().height
+        : 84;
+
+      track.style.setProperty(
+        "--faq-nav-offset",
+        `${Math.ceil(navOffset)}px`
+      );
+
+      // Never calculate mobile FAQ steps using scroll position.
+      if (window.innerWidth <= MOBILE_BREAKPOINT) {
+        return;
+      }
+
+      if (manualLockRef.current) return;
+
+      const rect = track.getBoundingClientRect();
+
+      const scrollable =
+        track.offsetHeight -
+        (window.innerHeight - navOffset);
+
+      if (scrollable <= 0) return;
+
+      const passed = navOffset - rect.top;
+
+      const ratio = Math.max(
+        0,
+        Math.min(1, passed / scrollable)
+      );
+
+      const step = Math.round(ratio * LAST_STEP);
+
+      activeIndexRef.current = step;
+
+      setActiveIndex((prev) =>
+        prev === step ? prev : step
+      );
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        frame = requestAnimationFrame(updateFromScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", onScroll, {
+      passive: true,
+    });
+
+    updateFromScroll();
+
+    return () => {
+      cancelAnimationFrame(frame);
+
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  /* No Cavity Club Blur Effect */
+
+  useEffect(() => {
+    const updateReveal = () => {
+      const isMobile =
+        window.innerWidth <= MOBILE_BREAKPOINT;
+
+      document.documentElement.style.setProperty(
+        "--ncc-mobile-blur",
+        isMobile
+          ? BLUR_STEPS[activeIndex] ?? "0px"
+          : "0px"
+      );
+    };
+
+    updateReveal();
+
+    window.addEventListener("resize", updateReveal, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener(
+        "resize",
+        updateReveal
+      );
+
+      document.documentElement.style.setProperty(
+        "--ncc-mobile-blur",
+        "0px"
+      );
+    };
+  }, [activeIndex]);
+
+  /* =========================================
+     MOBILE FAQ DIRECTION-BASED SCROLL LOCK
+
+     Step 1:
+       Swipe down -> All top sections
+       Swipe up   -> Step 2
+
+     Steps 2, 3, 4:
+       Page remains completely frozen.
+
+     Step 5:
+       Swipe up   -> All bottom sections
+       Swipe down -> Step 4
+  ========================================= */
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const root = document.documentElement;
+    const body = document.body;
+
+    type ScrollMode = "above" | "faq" | "below";
+
+    let mode: ScrollMode = "above";
+
+    let lockedScrollY = 0;
+    let previousY = window.scrollY;
+
+    let touchStartY: number | null = null;
+    let touchStartX: number | null = null;
+
+    let gestureHandled = false;
+    let gestureBlocked = false;
+    let touchInProgress = false;
+
+    let exitDirection: -1 | 0 | 1 = 0;
+    let exitDistance = 0;
+
+    let savedStyles: {
+      htmlOverflow: string;
+      bodyOverflow: string;
+      scrollBehavior: string;
+      overscrollBehavior: string;
+      overflowAnchor: string;
+    } | null = null;
+
+    const isMobile = () =>
+      window.innerWidth <= MOBILE_BREAKPOINT;
+
+    const getNavOffset = () => {
+      const header = document.querySelector("header");
+
+      return header
+        ? header.getBoundingClientRect().height
+        : 68;
+    };
+
+    /* Calculate exact FAQ freeze position */
+
+    const getLockPosition = () => {
+      const position =
+        track.getBoundingClientRect().top +
+        window.scrollY -
+        getNavOffset();
+
+      return Math.max(0, position);
+    };
+
+    /* Change FAQ step without page movement */
+
+    const changeStep = (index: number) => {
+      const next = Math.max(
+        0,
+        Math.min(LAST_STEP, index)
+      );
+
+      activeIndexRef.current = next;
+      setActiveIndex(next);
+    };
+
+    /* Instant scroll without smooth animation */
+
+    const scrollInstantly = (position: number) => {
+      const previousBehavior =
+        root.style.scrollBehavior;
+
+      root.style.scrollBehavior = "auto";
+
+      window.scrollTo(
+        0,
+        Math.max(0, position)
+      );
+
+      root.style.scrollBehavior = previousBehavior;
+    };
+
+    /* Freeze page only when FAQ is active */
+
+    const lockFAQ = (index: number) => {
+      if (!isMobile() || mode === "faq") return;
+
+      lockedScrollY = getLockPosition();
+
+      savedStyles = {
+        htmlOverflow: root.style.overflow,
+        bodyOverflow: body.style.overflow,
+        scrollBehavior: root.style.scrollBehavior,
+        overscrollBehavior:
+          root.style.overscrollBehavior,
+        overflowAnchor: root.style.overflowAnchor,
+      };
+
+      mode = "faq";
+
+      exitDirection = 0;
+      exitDistance = 0;
+
+      changeStep(index);
+
+      root.style.scrollBehavior = "auto";
+      root.style.overscrollBehavior = "none";
+      root.style.overflowAnchor = "none";
+
+      // Stop the page at the FAQ heading.
+      window.scrollTo(0, lockedScrollY);
+
+      // Prevent native scrolling and momentum.
+      root.style.overflow = "hidden";
+      body.style.overflow = "hidden";
+
+      lockedScrollY = window.scrollY;
+      previousY = lockedScrollY;
+
+      // Entry gesture must not skip Step 1 or Step 5.
+      if (touchInProgress) {
+        gestureHandled = true;
+        gestureBlocked = true;
+      }
+    };
+
+    /* Restore normal website scrolling */
+
+    const restoreScrolling = () => {
+      if (!savedStyles) return;
+
+      root.style.overflow =
+        savedStyles.htmlOverflow;
+
+      body.style.overflow =
+        savedStyles.bodyOverflow;
+
+      root.style.scrollBehavior =
+        savedStyles.scrollBehavior;
+
+      root.style.overscrollBehavior =
+        savedStyles.overscrollBehavior;
+
+      root.style.overflowAnchor =
+        savedStyles.overflowAnchor;
+
+      savedStyles = null;
+    };
+
+    /* Exit FAQ towards top or bottom */
+
+    const exitFAQ = (
+      direction: -1 | 1,
+      distance: number
+    ) => {
+      if (mode !== "faq") return;
+
+      const startY = lockedScrollY;
+
+      // Set exit mode before restoring scroll.
+      // This prevents immediate relocking.
+      mode = direction === 1 ? "below" : "above";
+
+      exitDirection = 0;
+      exitDistance = 0;
+
+      restoreScrolling();
+
+      const movement = Math.max(
+        48,
+        Math.min(
+          distance,
+          window.innerHeight * 0.75
+        )
+      );
+
+      const targetY = Math.max(
+        0,
+        startY + direction * movement
+      );
+
+      scrollInstantly(targetY);
+
+      previousY = window.scrollY;
+    };
+
+    /* Detect entry from top and bottom */
+
+    const onScroll = () => {
+      if (!isMobile()) return;
+
+      if (mode === "faq") {
+        // Never allow scrolling during FAQ steps.
+        if (
+          Math.abs(
+            window.scrollY - lockedScrollY
+          ) > 1
+        ) {
+          window.scrollTo(0, lockedScrollY);
+        }
+
+        return;
+      }
+
+      const currentY = window.scrollY;
+      const oldY = previousY;
+      const targetY = getLockPosition();
+
+      previousY = currentY;
+
+      // Enter FAQ from the top at Step 1.
+      if (
+        mode === "above" &&
+        currentY > oldY &&
+        oldY <= targetY + 2 &&
+        currentY >= targetY
+      ) {
+        lockFAQ(0);
+        return;
+      }
+
+      // Enter FAQ from the bottom at Step 5.
+      if (
+        mode === "below" &&
+        currentY < oldY &&
+        oldY >= targetY - 2 &&
+        currentY <= targetY
+      ) {
+        lockFAQ(LAST_STEP);
+        return;
+      }
+
+      // Synchronize the mode after external navigation.
+      if (currentY < targetY - 2) {
+        mode = "above";
+
+        if (activeIndexRef.current !== 0) {
+          changeStep(0);
+        }
+      } else if (currentY > targetY + 2) {
+        mode = "below";
+
+        if (activeIndexRef.current !== LAST_STEP) {
+          changeStep(LAST_STEP);
+        }
+      }
+    };
+
+    /* Start touch gesture */
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (!isMobile()) return;
+
+      if (event.touches.length !== 1) {
+        touchStartY = null;
+        touchStartX = null;
+        gestureHandled = true;
+        return;
+      }
+
+      touchInProgress = true;
+
+      touchStartY = event.touches[0].clientY;
+      touchStartX = event.touches[0].clientX;
+
+      gestureHandled = false;
+      gestureBlocked = false;
+
+      exitDirection = 0;
+      exitDistance = 0;
+
+      // Handle a swipe beginning exactly at FAQ entry.
+      if (mode !== "faq") {
+        const targetY = getLockPosition();
+
+        if (
+          Math.abs(window.scrollY - targetY) <= 1
+        ) {
+          const entryStep =
+            mode === "below" ? LAST_STEP : 0;
+
+          lockFAQ(entryStep);
+
+          gestureHandled = false;
+          gestureBlocked = false;
+        }
+      }
+    };
+
+    /* Handle mobile swipe */
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!isMobile()) return;
+
+      // Outside FAQ, all sections scroll normally.
+      if (mode !== "faq") return;
+
+      // Block native page scrolling while FAQ is active.
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      gestureBlocked = true;
+
+      if (
+        touchStartY === null ||
+        touchStartX === null ||
+        event.touches.length !== 1
+      ) {
+        return;
+      }
+
+      const deltaY =
+        touchStartY - event.touches[0].clientY;
+
+      const deltaX =
+        touchStartX - event.touches[0].clientX;
+
+      // Track the actual exit gesture distance.
+      if (exitDirection !== 0) {
+        exitDistance = Math.max(
+          exitDistance,
+          Math.abs(deltaY)
+        );
+
+        return;
+      }
+
+      // Exactly one FAQ step per swipe.
+      if (gestureHandled) return;
+
+      // Ignore small movements.
+      if (
+        Math.abs(deltaY) < SWIPE_THRESHOLD
+      ) {
+        return;
+      }
+
+      // Ignore horizontal gestures.
+      if (
+        Math.abs(deltaX) > Math.abs(deltaY)
+      ) {
+        return;
+      }
+
+      gestureHandled = true;
+
+      const current = activeIndexRef.current;
+
+      /* Swipe Up: Move towards bottom */
+
+      if (deltaY > 0) {
+        if (current < LAST_STEP) {
+          // Step 1 -> 2 -> 3 -> 4 -> 5
+          changeStep(current + 1);
+
+          // Do not release page scrolling.
+          return;
+        }
+
+        // Already at Step 5.
+        // Allow access to all bottom sections.
+        exitDirection = 1;
+        exitDistance = Math.abs(deltaY);
+
+        return;
+      }
+
+      /* Swipe Down: Move towards top */
+
+      if (deltaY < 0) {
+        if (current > 0) {
+          // Step 5 -> 4 -> 3 -> 2 -> 1
+          changeStep(current - 1);
+
+          // Do not release page scrolling.
+          return;
+        }
+
+        // Already at Step 1.
+        // Allow access to all top sections.
+        exitDirection = -1;
+        exitDistance = Math.abs(deltaY);
+      }
+    };
+
+    /* Complete touch gesture */
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (event.touches.length > 0) return;
+
+      if (
+        gestureBlocked &&
+        event.cancelable
+      ) {
+        event.preventDefault();
+      }
+
+      touchInProgress = false;
+
+      touchStartY = null;
+      touchStartX = null;
+
+      gestureHandled = false;
+      gestureBlocked = false;
+
+      // Release only when swiping outside Step 1 or Step 5.
+      if (
+        mode === "faq" &&
+        exitDirection !== 0
+      ) {
+        const direction = exitDirection;
+        const distance = exitDistance;
+
+        exitFAQ(direction, distance);
+      }
+
+      exitDirection = 0;
+      exitDistance = 0;
+    };
+
+    /* Cancel touch safely */
+
+    const onTouchCancel = () => {
+      touchInProgress = false;
+
+      touchStartY = null;
+      touchStartX = null;
+
+      gestureHandled = false;
+      gestureBlocked = false;
+
+      exitDirection = 0;
+      exitDistance = 0;
+
+      // Do not unlock FAQ on touch cancellation.
+    };
+
+    /* Mouse wheel support for mobile browser preview */
+
+    let wheelHandled = false;
+
+    let wheelTimer:
+      | ReturnType<typeof setTimeout>
+      | undefined;
+
+    const onWheel = (event: WheelEvent) => {
+      if (!isMobile() || mode !== "faq") {
+        return;
+      }
+
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      if (wheelTimer) {
+        clearTimeout(wheelTimer);
+      }
+
+      wheelTimer = setTimeout(() => {
+        wheelHandled = false;
+      }, 180);
+
+      if (
+        wheelHandled ||
+        Math.abs(event.deltaY) < 4
+      ) {
+        return;
+      }
+
+      wheelHandled = true;
+
+      const current = activeIndexRef.current;
+
+      if (event.deltaY > 0) {
+        if (current < LAST_STEP) {
+          changeStep(current + 1);
+        } else {
+          exitFAQ(
+            1,
+            Math.abs(event.deltaY)
+          );
+        }
+      } else {
+        if (current > 0) {
+          changeStep(current - 1);
+        } else {
+          exitFAQ(
+            -1,
+            Math.abs(event.deltaY)
+          );
+        }
+      }
+    };
+
+    /* Initialize navigation based on page position */
+
+    const initializeMode = () => {
+      const currentY = window.scrollY;
+      const targetY = getLockPosition();
+
+      previousY = currentY;
+
+      if (currentY < targetY - 2) {
+        mode = "above";
+        changeStep(0);
+      } else if (currentY > targetY + 2) {
+        mode = "below";
+        changeStep(LAST_STEP);
+      } else {
+        mode = "above";
+        lockFAQ(activeIndexRef.current);
+      }
+    };
+
+    /* Responsive resize handling */
+
+    let wasMobile = isMobile();
+
+    const onResize = () => {
+      const mobile = isMobile();
+
+      if (!mobile) {
+        restoreScrolling();
+
+        mode = "above";
+
+        onTouchCancel();
+
+        previousY = window.scrollY;
+        wasMobile = false;
+
+        return;
+      }
+
+      if (!wasMobile) {
+        wasMobile = true;
+        initializeMode();
+        return;
+      }
+
+      if (mode === "faq") {
+        lockedScrollY = getLockPosition();
+
+        window.scrollTo(0, lockedScrollY);
+
+        lockedScrollY = window.scrollY;
+      }
+
+      previousY = window.scrollY;
+    };
+
+    /* Register event listeners */
+
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
+
+    window.addEventListener(
+      "touchstart",
+      onTouchStart,
+      {
+        passive: true,
+        capture: true,
+      }
+    );
+
+    window.addEventListener(
+      "touchmove",
+      onTouchMove,
+      {
+        passive: false,
+        capture: true,
+      }
+    );
+
+    window.addEventListener(
+      "touchend",
+      onTouchEnd,
+      {
+        passive: false,
+        capture: true,
+      }
+    );
+
+    window.addEventListener(
+      "touchcancel",
+      onTouchCancel,
+      {
+        passive: true,
+        capture: true,
+      }
+    );
+
+    window.addEventListener(
+      "wheel",
+      onWheel,
+      {
+        passive: false,
+        capture: true,
+      }
+    );
+
+    window.addEventListener(
+      "resize",
+      onResize
+    );
+
+    if (isMobile()) {
+      initializeMode();
+    }
+
+    /* Cleanup */
+
+    return () => {
+      restoreScrolling();
+
+      if (wheelTimer) {
+        clearTimeout(wheelTimer);
+      }
+
+      window.removeEventListener(
+        "scroll",
+        onScroll
+      );
+
+      window.removeEventListener(
+        "touchstart",
+        onTouchStart,
+        true
+      );
+
+      window.removeEventListener(
+        "touchmove",
+        onTouchMove,
+        true
+      );
+
+      window.removeEventListener(
+        "touchend",
+        onTouchEnd,
+        true
+      );
+
+      window.removeEventListener(
+        "touchcancel",
+        onTouchCancel,
+        true
+      );
+
+      window.removeEventListener(
+        "wheel",
+        onWheel,
+        true
+      );
+
+      window.removeEventListener(
+        "resize",
+        onResize
+      );
+    };
+  }, []);
 
   /* Moving Selection Ring Animation */
 
@@ -237,8 +1083,7 @@ export default function FAQSection() {
 
     const start = progressRef.current;
 
-    const target =
-      activeIndex / (FAQ_ITEMS.length - 1);
+    const target = activeIndex / LAST_STEP;
 
     const totalLength = path.getTotalLength();
 
@@ -261,7 +1106,8 @@ export default function FAQSection() {
               1
             );
 
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const eased =
+        1 - Math.pow(1 - progress, 3);
 
       const position =
         start + (target - start) * eased;
@@ -272,8 +1118,15 @@ export default function FAQSection() {
         totalLength * position
       );
 
-      ring!.setAttribute("cx", String(point.x));
-      ring!.setAttribute("cy", String(point.y));
+      ring!.setAttribute(
+        "cx",
+        String(point.x)
+      );
+
+      ring!.setAttribute(
+        "cy",
+        String(point.y)
+      );
 
       if (progress < 1) {
         animationFrame =
@@ -281,14 +1134,23 @@ export default function FAQSection() {
       }
     }
 
-    animationFrame = requestAnimationFrame(animate);
+    animationFrame =
+      requestAnimationFrame(animate);
 
     return () =>
       cancelAnimationFrame(animationFrame);
   }, [activeIndex]);
 
   return (
-    <div className="jp-faq-track">
+    <div
+      ref={trackRef}
+      className="jp-faq-track"
+      style={
+        {
+          "--faq-step": activeIndex,
+        } as React.CSSProperties
+      }
+    >
       <section
         id="faq"
         className="jp-kids-faq"
@@ -297,7 +1159,9 @@ export default function FAQSection() {
           if (event.key === "ArrowLeft") {
             event.preventDefault();
             selectStep(activeIndex - 1);
-          } else if (event.key === "ArrowRight") {
+          } else if (
+            event.key === "ArrowRight"
+          ) {
             event.preventDefault();
             selectStep(activeIndex + 1);
           }
@@ -382,14 +1246,18 @@ export default function FAQSection() {
                   }`}
                   style={{
                     left: `${
-                      (POSITIONS[index].x / 760) * 100
+                      (POSITIONS[index].x / 760) *
+                      100
                     }%`,
                     top: `${
-                      (POSITIONS[index].y / 195) * 100
+                      (POSITIONS[index].y / 195) *
+                      100
                     }%`,
                   }}
                   aria-label={item.topic}
-                  aria-pressed={activeIndex === index}
+                  aria-pressed={
+                    activeIndex === index
+                  }
                   aria-controls="jp-faq-answer-panel"
                   onClick={() => selectStep(index)}
                 >
@@ -399,7 +1267,9 @@ export default function FAQSection() {
                       backgroundColor: item.color,
                     }}
                   >
-                    <DentalIllustration index={index} />
+                    <DentalIllustration
+                      index={index}
+                    />
                   </span>
 
                   <span className="jp-faq-station-label">
@@ -463,6 +1333,7 @@ export default function FAQSection() {
           .jp-faq-track {
             position: relative;
             width: 100%;
+            min-height: 240vh;
             flex: none;
             background: var(--jp-faq-bg, #EFEAF3);
           }
@@ -470,7 +1341,44 @@ export default function FAQSection() {
           /* Sticky FAQ Section */
 
           .jp-faq-track > #faq {
-            position: relative;
+            position: sticky;
+            top: var(--faq-nav-offset, 84px);
+            min-height: calc(
+              100vh - var(--faq-nav-offset, 84px)
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+          }
+
+          @media (max-width: 767px) {
+            .jp-faq-track {
+              min-height: auto;
+              height: auto;
+              padding-bottom: 0;
+            }
+
+            .jp-faq-track > #faq {
+              position: sticky;
+              top: var(--faq-nav-offset, 68px);
+              min-height: auto;
+              height: auto;
+              display: flex;
+              flex-direction: column;
+              justify-content: flex-start;
+            }
+          }
+
+          @media (max-height: 540px) {
+            .jp-faq-track {
+              min-height: auto;
+            }
+
+            .jp-faq-track > #faq {
+              position: relative;
+              top: auto;
+              min-height: auto;
+            }
           }
 
           #faq.jp-kids-faq {
@@ -730,7 +1638,6 @@ export default function FAQSection() {
           /* Desktop Layout */
 
           @media (min-width: 1024px) {
-
             #faq.jp-kids-faq {
               padding: 40px 5% 26px;
               display: flex;
@@ -814,13 +1721,28 @@ export default function FAQSection() {
           @media (max-width: 480px) {
 
             #faq.jp-kids-faq {
-              height: auto;
-              min-height: 0;
-              padding-bottom: 15px;
+              padding: 20px 16px 16px;
+              margin-bottom: 0;
+            }
+
+            #faq .jp-faq-container {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              gap: 14px;
+              width: 100%;
+            }
+
+            #faq .jp-faq-heading {
+              text-align: center;
+            }
+
+            #faq .jp-faq-heading p {
+              text-align: center;
             }
 
             #faq .jp-faq-journey {
-              margin: 18px auto 25px;
+              margin: 12px auto 18px;
             }
 
             #faq .jp-faq-station-image {
@@ -855,6 +1777,8 @@ export default function FAQSection() {
 
             #faq .jp-faq-answer {
               font-size: 13px;
+              text-align: justify;
+              text-align-last: left;
             }
 
             #faq .jp-faq-stop-label {
@@ -862,7 +1786,7 @@ export default function FAQSection() {
             }
 
             #faq .jp-faq-navigation {
-              padding-top: 8px;
+              padding-top: 4px;
               margin-bottom: 0;
             }
 

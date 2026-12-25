@@ -8,7 +8,7 @@ export default function DoctorSection() {
     <section
       id="doctors"
       aria-labelledby="doctor-section-title"
-      className="relative isolate w-full scroll-mt-[120px] overflow-hidden bg-white"
+      className="relative isolate w-full scroll-mt-30 overflow-hidden bg-white"
     >
       {/* Desktop Clinic Background */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden lg:block">
@@ -58,14 +58,14 @@ export default function DoctorSection() {
       </div>
 
       {/* Desktop Doctor Portrait */}
-      <div className="pointer-events-none absolute bottom-0 right-[3%] top-[106px] z-0 hidden w-[39%] lg:block">
-        <Reveal variant="right" delayMs={120} className="h-full w-full">
+      <div className="pointer-events-none absolute bottom-0 right-[3%] top-26.5 z-0 hidden w-[39%] lg:block">
+        <Reveal variant="right" delayMs={120} className="relative h-full w-full">
           <Image
             src="/assets/doctor-portrait-cutout.webp"
             alt={CLINIC_INFO.doctor.name}
             fill
             sizes="40vw"
-            className="object-contain object-bottom"
+            className="object-contain object-bottom -translate-y-7.5"
           />
         </Reveal>
       </div>
@@ -108,7 +108,7 @@ export default function DoctorSection() {
 
           {/* Original Mobile Heading Description */}
           <p
-            className="jp-sec-subtitle mx-auto mt-3 max-w-[650px] lg:hidden"
+            className="jp-sec-subtitle mx-auto mt-3 max-w-162.5 lg:hidden"
             style={{
               fontSize: "clamp(14px, 1.2vw, 18px)",
               lineHeight: 1.7,
@@ -124,7 +124,7 @@ export default function DoctorSection() {
         </Reveal>
 
         {/* Mobile and Tablet Doctor Image */}
-        <div className="relative mx-auto mb-5 h-[290px] w-full max-w-[600px] overflow-hidden rounded-[20px] bg-white sm:h-[360px] lg:hidden">
+        <div className="relative mx-auto mb-4 h-85 w-full max-w-150 overflow-hidden rounded-[20px] bg-white sm:mb-5 sm:h-90 lg:hidden">
           {/* Clinic Background */}
           <Image
             src="/assets/doctor-clinic-bg.webp"
@@ -137,11 +137,11 @@ export default function DoctorSection() {
           {/* Smooth Background Blend */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-white/10"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/50 via-transparent to-white/10"
           />
 
           {/* Centered Doctor Portrait */}
-          <div className="absolute inset-x-0 bottom-0 h-[97%]">
+          <div className="absolute inset-x-0 bottom-0 h-full">
             <Image
               src="/assets/doctor-portrait-cutout.webp"
               alt={CLINIC_INFO.doctor.name}
@@ -154,7 +154,7 @@ export default function DoctorSection() {
 
         {/* Doctor Information */}
         <div className="jp-doctor-information flex items-center justify-center pb-7 pt-4 sm:pb-8 lg:justify-start lg:pb-0 lg:pt-8">
-          <div className="jp-doctor-info-card w-full max-w-[560px] lg:w-[46%]">
+          <div className="jp-doctor-info-card w-full max-w-140 lg:w-[46%]">
             <Reveal variant="left" delayMs={80}>
               <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
@@ -169,7 +169,7 @@ export default function DoctorSection() {
                       tracking-[0.18em]
                       text-black
                       sm:text-[13px]
-                      lg:text-[14px]
+                      lg:text-sm
                       lg:tracking-[0.24em]
                     "
                   >
@@ -211,8 +211,8 @@ export default function DoctorSection() {
                   className="
                     jp-doctor-biography
                     mt-3 w-full
-                    max-w-[520px]
-                    text-[16px]
+                    max-w-130
+                    text-base
                     font-normal
                     text-[#374151]
                     sm:text-[17px]
@@ -240,7 +240,7 @@ export default function DoctorSection() {
                 {/* Desktop Only Elegant Divider */}
                 <div
                   aria-hidden="true"
-                  className="hidden h-px w-full max-w-[500px] lg:mt-5 lg:block"
+                  className="hidden h-px w-full max-w-125 lg:mt-5 lg:block"
                   style={{
                     background:
                       "linear-gradient(90deg, #EACFBE 0%, #F1E1D6 65%, transparent 100%)",
@@ -294,7 +294,7 @@ export default function DoctorSection() {
                         sm:text-[17px]
                         lg:text-[19px]
                         lg:text-[#222222]
-                        xl:text-[20px]
+                        xl:text-xl
                       "
                     >
                       Pediatric Dental Care
@@ -337,7 +337,7 @@ export default function DoctorSection() {
                         sm:text-[17px]
                         lg:text-[19px]
                         lg:text-[#222222]
-                        xl:text-[20px]
+                        xl:text-xl
                       "
                     >
                       Family Dentistry

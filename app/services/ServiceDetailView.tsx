@@ -4,6 +4,7 @@ import { CLINIC_INFO } from "../data/clinic";
 import BookAppointmentButton from "../components/BookAppointmentButton";
 import Reveal from "../components/Reveal";
 import SiteFooter from "../components/SiteFooter";
+import SectionWave from "../components/SectionWave";
 import DentalStepIllustration from "./DentalStepIllustration";
 import { getStagePalette } from "./illustrations/shared";
 import "./service-detail.css";
@@ -118,25 +119,6 @@ export default function ServiceDetailView({
       <section className="jp-sd-hero">
         <div className="jp-sd-container">
 
-          <nav
-            className="jp-sd-breadcrumb"
-            aria-label="Breadcrumb"
-          >
-            <Link href="/">Home</Link>
-
-            <span aria-hidden="true">/</span>
-
-            <Link href="/#services">
-              Specialized Care
-            </Link>
-
-            <span aria-hidden="true">/</span>
-
-            <span className="jp-sd-crumb-current">
-              {service.title}
-            </span>
-          </nav>
-
           <div className="jp-sd-hero-grid">
 
             <div className="jp-sd-hero-copy">
@@ -227,17 +209,6 @@ export default function ServiceDetailView({
               </p>
             )}
 
-            {service.homeCareTip && (
-              <aside className="jp-sd-home-care-tip">
-                <h3>
-                  <span aria-hidden="true">💡</span>
-                  Home Care Tip
-                </h3>
-
-                <p>{service.homeCareTip}</p>
-              </aside>
-            )}
-
           </div>
 
           <div>
@@ -273,11 +244,26 @@ export default function ServiceDetailView({
 
           </div>
         </div>
+
+        {service.homeCareTip && (
+          <div className="jp-sd-container">
+            <aside className="jp-sd-home-care-tip">
+              <h3>
+                <span aria-hidden="true">💡</span>
+                Home Care Tip
+              </h3>
+
+              <p>{service.homeCareTip}</p>
+            </aside>
+          </div>
+        )}
       </section>
 
       {/* =====================================
           WHAT TO EXPECT DURING YOUR VISIT
       ====================================== */}
+
+      <SectionWave topBg="#ffffff" bottomBg="#f5fbfb" />
 
       <section className="jp-sd-band jp-sd-band--expect">
         <div className="jp-sd-container">
@@ -332,11 +318,19 @@ export default function ServiceDetailView({
       ====================================== */}
 
       {service.faqs && service.faqs.length > 0 && (
-        <CommonQuestionsSection
-          faqs={service.faqs}
-          serviceTitle={service.title}
-          isKidsCategory={isKidsCategory}
-        />
+        <>
+          <SectionWave topBg="#f5fbfb" bottomBg="#F5F9F6" flip />
+          <CommonQuestionsSection
+            faqs={service.faqs}
+            serviceTitle={service.title}
+            isKidsCategory={isKidsCategory}
+          />
+          <SectionWave topBg="#F5F9F6" bottomBg="#ffffff" />
+        </>
+      )}
+
+      {(!service.faqs || service.faqs.length === 0) && (
+        <SectionWave topBg="#f5fbfb" bottomBg="#ffffff" flip />
       )}
 
       {/* =====================================

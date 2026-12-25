@@ -14,7 +14,6 @@
 .jp-sd-hero {
   background: linear-gradient(180deg, #f6f9fb 0%, #ffffff 100%);
   padding: 28px 0 56px;
-  border-bottom: 1px solid rgba(28, 41, 71, 0.08);
 }
 
 .jp-sd-breadcrumb {
@@ -198,6 +197,7 @@
   font-size: 15px;
   line-height: 1.75;
   color: #4b5563;
+  text-align: justify;
 }
 
 .jp-sd-note {
@@ -208,6 +208,7 @@
   line-height: 1.65;
   color: #1C2947;
   font-weight: 500;
+  text-align: justify;
 }
 
 .jp-sd-hairline-list {
@@ -957,7 +958,8 @@
 }
 
 .jp-sd-home-care-tip {
-  margin-top: 24px;
+  max-width: 780px;
+  margin: 36px auto 0;
   padding: 22px 24px;
   background: #edf8f5;
   border: 1px solid #cce9e1;
@@ -968,11 +970,13 @@
 .jp-sd-home-care-tip h3 {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin: 0 0 12px;
   color: #1c2947;
   font-size: 20px;
   font-weight: 700;
+  text-align: center;
 }
 
 .jp-sd-home-care-tip p {
@@ -997,6 +1001,6 @@
 
   .jp-sd-home-care-tip p {
     font-size: 14px;
-    text-align: left;
+    text-align: justify;
   }
 }

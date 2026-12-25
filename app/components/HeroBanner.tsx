@@ -286,6 +286,7 @@ export default function HeroBanner() {
                 alt=""
                 width={26}
                 height={26}
+                loading="eager"
                 className="jp-hero-eyebrow-logo"
                 aria-hidden="true"
               />
