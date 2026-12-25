@@ -24,7 +24,7 @@ const ADULT_SERVICES = [
     title: "Root Canal Treatment",
     description:
       "Treatment for infected or irreversibly inflamed pulp that helps save your natural tooth.",
-    image: "/assets/clinic-4.webp",
+    image: "/assets/clinic-adult-suite.webp",
   },
   {
     slug: "crowns-and-bridges",
@@ -38,7 +38,7 @@ const ADULT_SERVICES = [
     title: "Orthodontics & Aligners",
     description:
       "Braces and clear aligners to improve crowding, spacing and bite.",
-    image: "/assets/clinic-2.webp",
+    image: "/assets/clinic-pediatric-play-zone.webp",
   },
   {
     slug: "smile-makeover-and-cosmetic-dentistry",
@@ -52,14 +52,14 @@ const ADULT_SERVICES = [
     title: "Dental Implants",
     description:
       "Artificial roots that support crowns, bridges or dentures to replace missing teeth.",
-    image: "/assets/clinic-3.webp",
+    image: "/assets/clinic-reception-area.webp",
   },
   {
     slug: "dentures-and-removable-prosthodontics",
     title: "Dentures & Removable Prosthodontics",
     description:
       "Full and partial dentures to support chewing, speech and appearance.",
-    image: "/assets/treatments/adult-8-dentures.jpg",
+    image: "/assets/treatments/adult-8-dentures.webp",
   },
 ];
 
@@ -111,7 +111,7 @@ export default function AdultServicesPage() {
 
         <div className="adult-hero-right">
           <img
-            src="/assets/banner-1.webp"
+            src="/assets/clinic-reception-wide.webp"
             alt="Happy family at JP Dental Care"
           />
         </div>
@@ -206,7 +206,7 @@ export default function AdultServicesPage() {
 
         <div className="adult-appt-image">
           <img
-            src="/assets/banner-2.webp"
+            src="/assets/clinic-dental-suite-banner.webp"
             alt="JP Dental Care appointment"
           />
         </div>

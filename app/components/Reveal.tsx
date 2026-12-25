@@ -6,7 +6,8 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
-  variant?: "up" | "scale" | "left" | "right";
+  variant?: "up" | "scale" | "left" | "right" | "pop";
+  mirror?: boolean;
 }
 
 export default function Reveal({
@@ -14,6 +15,7 @@ export default function Reveal({
   className = "",
   delayMs = 0,
   variant = "up",
+  mirror = true,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -30,15 +32,17 @@ export default function Reveal({
       ([entry]) => {
         if (entry.isIntersecting) {
           el.classList.add("is-revealed");
-          observer.disconnect();
+          if (!mirror) observer.disconnect();
+        } else if (mirror && entry.intersectionRatio === 0) {
+          el.classList.remove("is-revealed");
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [mirror]);
 
   return (
     <div

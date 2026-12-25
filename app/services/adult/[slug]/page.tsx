@@ -367,7 +367,7 @@ const ADULT_SERVICES: AdultServiceEntry[] = [
       "Natural-shade teeth arranged for balanced facial fullness.",
       "Easy daily cleaning and supportive follow-up care.",
     ],
-    image: "/assets/treatments/adult-8-dentures.jpg",
+    image: "/assets/treatments/adult-8-dentures.webp",
     imageAlt:
       "Smiling senior patient holding dentures at JP Dental Care",
   },

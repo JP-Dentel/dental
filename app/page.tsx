@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Link from "next/link";
 import HeroBanner from "./components/HeroBanner";
 import TreatmentsSection from "./components/TreatmentsSection";
 import DoctorSection from "./components/DoctorSection";
@@ -10,8 +8,10 @@ import ParentsGuideSection from "./components/ParentsGuideSection";
 import FAQSection from "./components/FAQSection";
 import NoCavityClub from "./components/NoCavityClub";
 import ContactSection from "./components/ContactSection";
+import EquipmentShowcaseCard from "./components/EquipmentShowcaseCard";
 import BookNowPopup from "./components/BookNowPopup";
 import Reveal from "./components/Reveal";
+import SectionWave from "./components/SectionWave";
 import { CLINIC_INFO } from "./data/clinic";
 
 type WhyTrustIcon = "care" | "child" | "technology" | "smile";
@@ -250,17 +250,27 @@ export default function Home() {
       {/* 2. Meet Our Doctor (Clean White Background) */}
       <DoctorSection />
 
+      <SectionWave topBg="#ffffff" bottomBg="var(--jp-gallery-bg)" />
+
       {/* 3. Explore Our Dental Clinic (Centered Placeholders + Full-Width Scroll) */}
       <ClinicGallery />
+
+      <SectionWave topBg="var(--jp-gallery-bg)" bottomBg="var(--jp-treatment-bg)" flip />
 
       {/* 4. Specialized Care for Every Smile (Kids & Adult Tabs + Popular Treatment Links) */}
       <TreatmentsSection />
 
+      <SectionWave topBg="var(--jp-treatment-wave)" bottomBg="var(--jp-before-after-bg)" />
+
       {/* 5. Interactive Before & After Smile Gallery */}
       <BeforeAfterSection />
 
+      <SectionWave topBg="var(--jp-before-after-bg)" bottomBg="var(--jp-healthy-bg)" flip />
+
       {/* 6. Simple Steps for a Lifetime of Healthy Smiles */}
       <ParentsGuideSection />
+
+      <SectionWave topBg="var(--jp-healthy-bg)" bottomBg="var(--jp-trust-bg)" />
 
       {/* 7. Why Families Trust JP Dental Care */}
       <section
@@ -283,60 +293,22 @@ export default function Home() {
           </Reveal>
 
           <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 lg:grid-cols-[38%_minmax(0,1fr)_minmax(0,1fr)] lg:auto-rows-fr">
-            {/* Featured Modern Equipment Suite Card (Left Column, Spans 2 Rows on Desktop) */}
+            {/* Featured Modern Equipment Suite Card (Auto-Cycling Gallery Equipment & Hygiene Photos) */}
             <Reveal
               variant="left"
               className="h-full sm:col-span-2 lg:col-span-1 lg:row-span-2"
             >
-              <div className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-[#14213D] sm:min-h-[460px] lg:min-h-0">
-                <Image
-                  src="/assets/clinic-4.jpg"
-                  alt="Dr. Raviprakash in the modern pediatric dental treatment suite at JP Dental Care"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 38vw"
-                  className="object-cover object-[36%_22%] transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 lg:object-[36%_30%]"
-                />
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(20, 33, 61, 0) 56%, rgba(20, 33, 61, 0.72) 78%, rgba(20, 33, 61, 0.94) 100%)",
-                  }}
-                />
-
-                <div className="relative z-10 flex flex-col items-start p-6 sm:p-7">
-                  <h3 className="max-w-70 font-heading text-[22px] font-bold leading-[1.2] text-white sm:text-2xl">
-                    Modern Dental Equipment &amp; Hygiene
-                  </h3>
-
-                  <Link
-                    href="/#contact-us"
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#F45B20] px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#df4d15] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                  >
-                    <span>Schedule a Clinic Visit</span>
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-3.5 w-3.5"
-                      aria-hidden="true"
-                    >
-                      <path d="M4.5 11.5 11.5 4.5" />
-                      <path d="M5.5 4.5h6v6" />
-                    </svg>
-                  </Link>
-                </div>
-              </div>
+              <EquipmentShowcaseCard />
             </Reveal>
 
             {/* 4 Key Feature Cards (2x2 Grid on Right Side) */}
             {WHY_AND_TECH_POINTS.map((item, idx) => (
-              <Reveal key={item.icon} delayMs={idx * 70} className="h-full">
+              <Reveal
+                key={item.icon}
+                variant="pop"
+                delayMs={idx * 85}
+                className="h-full"
+              >
                 <article
                   className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${item.cardBgClass}`}
                 >
@@ -379,14 +351,19 @@ export default function Home() {
         </div>
       </section>
 
+      <SectionWave topBg="var(--jp-trust-bg)" bottomBg="var(--jp-review-bg)" flip />
+
       {/* 8. Google Verified Patient Reviews */}
       <ReviewsSection />
+
+      <SectionWave topBg="var(--jp-review-bg)" bottomBg="var(--jp-faq-bg)" />
 
       {/* 9. FAQ Section */}
       <FAQSection />
 
+      <SectionWave topBg="var(--jp-faq-bg)" bottomBg="var(--jp-club-bg)" flip />
 
-<NoCavityClub />
+      <NoCavityClub />
 
       {/* 10. Contact + Map + Quick Appointment Form + Footer */}
       <ContactSection />

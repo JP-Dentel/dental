@@ -209,313 +209,23 @@ function DentalIllustration({ index }: { index: number }) {
 export default function FAQSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const trackRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
-
   const pathRef = useRef<SVGPathElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
 
   const progressRef = useRef(0);
-
-  const rangeRef = useRef({
-    start: 0,
-    stride: 1,
-  });
 
   const currentItem = FAQ_ITEMS[activeIndex];
 
   /* Select FAQ Step */
 
   function selectStep(index: number) {
-    const { start, stride } = rangeRef.current;
-
     const next = Math.max(
       0,
       Math.min(FAQ_ITEMS.length - 1, index)
     );
 
     setActiveIndex(next);
-
-    window.scrollTo({
-      top: start + (next + 0.5) * stride,
-      behavior: "instant",
-    });
   }
-
-  /* Scroll Based Navigation */
-
-  useEffect(() => {
-    const track = trackRef.current;
-    const panel = panelRef.current;
-
-    if (!track || !panel) return;
-
-    let frame = 0;
-
-    function sync() {
-      frame = 0;
-
-      const { start, stride } = rangeRef.current;
-
-      const index = Math.floor(
-        (window.scrollY - start) / stride
-      );
-
-      setActiveIndex(
-        Math.max(
-          0,
-          Math.min(FAQ_ITEMS.length - 1, index)
-        )
-      );
-    }
-
-    function schedule() {
-      if (!frame) {
-        frame = requestAnimationFrame(sync);
-      }
-    }
-
-    const measure = () => {
-      const height = window.innerHeight;
-
-      const isMobile = window.innerWidth <= 768;
-
-      const header = document.querySelector("header");
-
-      const headerHeight =
-        header && !track.contains(header)
-          ? Math.ceil(
-              header.getBoundingClientRect().height
-            )
-          : 100;
-
-      const top = Math.min(
-        headerHeight,
-        height - panel.offsetHeight
-      );
-
-      /* Reduced Mobile Scroll Distance */
-
-      const stride = isMobile
-        ? 60
-        : Math.round(Math.max(240, height * 0.55));
-
-      track.style.setProperty(
-        "--faq-top",
-        `${top}px`
-      );
-
-      /* Reduced Mobile Scroll Spacer */
-
-      track.style.setProperty(
-        "--faq-run",
-        `${
-          stride *
-          (isMobile
-            ? FAQ_ITEMS.length - 0.5
-            : FAQ_ITEMS.length)
-        }px`
-      );
-
-      rangeRef.current = {
-        start:
-          track.getBoundingClientRect().top +
-          window.scrollY -
-          top,
-        stride,
-      };
-
-      schedule();
-    };
-
-    /* Mouse Scroll Control */
-
-    let lastWheel = -Infinity;
-    let lastDirection = 0;
-    let distance = 0;
-    let moved = false;
-    let movedAt = -Infinity;
-
-    /* Mobile Touch Control */
-
-    let touchY = 0;
-    let touchX = 0;
-    let touchMoved = false;
-
-    function canAdvance(direction: number) {
-      const { start, stride } = rangeRef.current;
-
-      const offset = window.scrollY - start;
-
-      if (
-        offset < -1 ||
-        offset > stride * FAQ_ITEMS.length + 1
-      ) {
-        return false;
-      }
-
-      return direction > 0
-        ? offset < (FAQ_ITEMS.length - 1) * stride
-        : offset >= stride;
-    }
-
-    function advance(direction: number) {
-      const { start, stride } = rangeRef.current;
-
-      const index = Math.max(
-        0,
-        Math.min(
-          FAQ_ITEMS.length - 1,
-          Math.floor(
-            (window.scrollY - start) / stride
-          )
-        )
-      );
-
-      selectStep(index + direction);
-    }
-
-    /* Desktop Mouse Wheel */
-
-    function wheel(event: WheelEvent) {
-      if (
-        event.ctrlKey ||
-        event.shiftKey ||
-        !event.cancelable ||
-        Math.abs(event.deltaX) >= Math.abs(event.deltaY)
-      ) {
-        return;
-      }
-
-      const direction = Math.sign(event.deltaY);
-      const now = performance.now();
-
-      if (
-        now - lastWheel > 180 ||
-        direction !== lastDirection ||
-        (moved && now - movedAt > 600)
-      ) {
-        moved = false;
-        distance = 0;
-      }
-
-      lastWheel = now;
-      lastDirection = direction;
-
-      if (moved) {
-        event.preventDefault();
-        return;
-      }
-
-      if (!canAdvance(direction)) return;
-
-      event.preventDefault();
-
-      distance +=
-        Math.abs(event.deltaY) *
-        (event.deltaMode === 0 ? 1 : 32);
-
-      if (distance >= 24) {
-        movedAt = now;
-        moved = true;
-        advance(direction);
-      }
-    }
-
-    /* Mobile Swipe Start */
-
-    function touchStart(event: TouchEvent) {
-      touchMoved = false;
-
-      touchX = event.touches[0].clientX;
-      touchY = event.touches[0].clientY;
-    }
-
-    /* Mobile Swipe Navigation */
-
-    function touchMove(event: TouchEvent) {
-      if (
-        event.touches.length !== 1 ||
-        !event.cancelable
-      ) {
-        return;
-      }
-
-      const dy =
-        touchY - event.touches[0].clientY;
-
-      if (touchMoved) {
-        event.preventDefault();
-        return;
-      }
-
-      if (
-        Math.abs(dy) <=
-        Math.abs(touchX - event.touches[0].clientX)
-      ) {
-        return;
-      }
-
-      const direction = Math.sign(dy);
-
-      if (!canAdvance(direction)) return;
-
-      event.preventDefault();
-
-      if (Math.abs(dy) >= 32) {
-        touchMoved = true;
-        advance(direction);
-      }
-    }
-
-    track.addEventListener("wheel", wheel, {
-      passive: false,
-    });
-
-    track.addEventListener("touchstart", touchStart, {
-      passive: true,
-    });
-
-    track.addEventListener("touchmove", touchMove, {
-      passive: false,
-    });
-
-    measure();
-
-    const observer = new ResizeObserver(measure);
-
-    observer.observe(panel);
-    observer.observe(document.body);
-
-    window.addEventListener("scroll", schedule, {
-      passive: true,
-    });
-
-    window.addEventListener("resize", measure);
-    window.addEventListener("load", measure);
-
-    return () => {
-      track.removeEventListener("wheel", wheel);
-
-      track.removeEventListener(
-        "touchstart",
-        touchStart
-      );
-
-      track.removeEventListener(
-        "touchmove",
-        touchMove
-      );
-
-      observer.disconnect();
-
-      cancelAnimationFrame(frame);
-
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("load", measure);
-    };
-  }, []);
 
   /* Moving Selection Ring Animation */
 
@@ -578,12 +288,8 @@ export default function FAQSection() {
   }, [activeIndex]);
 
   return (
-    <div
-      ref={trackRef}
-      className="jp-faq-track"
-    >
+    <div className="jp-faq-track">
       <section
-        ref={panelRef}
         id="faq"
         className="jp-kids-faq"
         aria-labelledby="faq-title"
@@ -758,28 +464,21 @@ export default function FAQSection() {
             position: relative;
             width: 100%;
             flex: none;
-            background: #FFFFFF;
-          }
-
-          .jp-faq-track::after {
-            content: "";
-            display: block;
-            height: var(--faq-run, 0px);
+            background: var(--jp-faq-bg, #EFEAF3);
           }
 
           /* Sticky FAQ Section */
 
           .jp-faq-track > #faq {
-            position: sticky;
-            top: var(--faq-top, 100px);
+            position: relative;
           }
 
           #faq.jp-kids-faq {
             width: 100%;
-            background: #FFFFFF;
+            background: var(--jp-faq-bg, #EFEAF3);
             color: #202B49;
             font-family: inherit;
-            padding: 28px 5%;
+            padding: 36px 5% 24px;
             scroll-margin-top: 100px;
             border: none;
             box-shadow: none;
@@ -1033,7 +732,7 @@ export default function FAQSection() {
           @media (min-width: 1024px) {
 
             #faq.jp-kids-faq {
-              min-height: calc(100dvh - 100px);
+              padding: 40px 5% 26px;
               display: flex;
               align-items: center;
             }

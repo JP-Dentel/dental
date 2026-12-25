@@ -10,42 +10,42 @@ const KIDS_SERVICES = [
     title: "Pediatric Check-ups & Fluoride Care",
     description:
       "Regular dental check-ups to monitor your child's oral health and growth, with fluoride varnish recommended based on age and cavity risk.",
-    image: "/assets/treatments/kids-checkup.png",
+    image: "/assets/treatments/kids-1-checkup.webp",
   },
   {
     slug: "pit-and-fissure-sealants",
     title: "Pit & Fissure Sealants",
     description:
       "Thin protective coatings applied to the grooves of back teeth to help prevent tooth decay.",
-    image: "/assets/treatments/kids-sealants.png",
+    image: "/assets/treatments/kids-2-sealants.webp",
   },
   {
     slug: "pediatric-fillings-and-crowns",
     title: "Pediatric Fillings & Crowns",
     description:
       "Restoring damaged or decayed baby teeth to support comfortable chewing, natural function and space for permanent teeth.",
-    image: "/assets/treatments/kids-fillings.png",
+    image: "/assets/treatments/kids-3-fillings.webp",
   },
   {
     slug: "baby-tooth-pulp-therapy",
     title: "Pulp Therapy for Baby Teeth (Pulpotomy & Pulpectomy)",
     description:
       "Specialized care for baby teeth affected by deep decay or injury, helping relieve pain and retain the tooth when appropriate.",
-    image: "/assets/treatments/kids-pulp.png",
+    image: "/assets/treatments/kids-4-pulpectomy.webp",
   },
   {
     slug: "space-maintainers-growth-guidance",
     title: "Space Maintainers & Growth Guidance",
     description:
       "Monitoring tooth eruption and jaw growth, with custom space maintainers when needed to support healthy dental development.",
-    image: "/assets/treatments/kids-space.png",
+    image: "/assets/treatments/kids-5-space-maintainer.webp",
   },
   {
     slug: "habit-breaking-appliances",
     title: "Oral Habit Guidance & Appliances",
     description:
       "Positive coaching and suitable appliances when needed to address persistent oral habits affecting dental development.",
-    image: "/assets/treatments/kids-habits.png",
+    image: "/assets/treatments/kids-6-habit-care.webp",
   },
   {
     slug: "laser-tongue-lip-tie-release",
@@ -59,7 +59,7 @@ const KIDS_SERVICES = [
     title: "Behaviour Support, Sedation & Special Care Dentistry",
     description:
       "Individualised dental care for children with dental anxiety, sensory sensitivities or special healthcare needs.",
-    image: "/assets/treatments/kids-sedation.png",
+    image: "/assets/treatments/kids-8-sedation.webp",
   },
 ];
 
@@ -118,7 +118,7 @@ export default function KidsServicesPage() {
 
         <div className="kids-hero-right">
           <img
-            src="/assets/kids-banner.jpg"
+            src="/assets/clinic-kids-play-zone.webp"
             alt="Happy child smiling at JP Dental Care"
           />
         </div>

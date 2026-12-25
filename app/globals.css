@@ -50,14 +50,14 @@
   --jp-healthy-bg: #EBF2EE;
 
   /* 05. Why Families Trust JP Dental Care
-     Light Olive Green */
+     Crisp White Canvas */
 
-  --jp-trust-bg: #F4F9FB;
+  --jp-trust-bg: #FFFFFF;
 
   /* 06. Smiles & Stories
      Light Aqua */
 
-  --jp-review-bg: #F4FAFA;
+  --jp-review-bg: #EBF6F7;
 
   /* 07. Kids & Pediatric Dental FAQs
      Light Purple */
@@ -141,27 +141,37 @@ h6 {
   will-change: opacity, transform;
 
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1)
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1)
     var(--reveal-delay, 0ms),
 
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1)
     var(--reveal-delay, 0ms);
 }
 
 .jp-reveal--up {
-  transform: translateY(26px);
+  transform: translate3d(0, 42px, 0) scale(0.985);
 }
 
 .jp-reveal--scale {
-  transform: scale(0.96) translateY(16px);
+  transform: translate3d(0, 26px, 0) scale(0.92);
 }
 
 .jp-reveal--left {
-  transform: translateX(-28px);
+  transform: translate3d(-46px, 0, 0);
 }
 
 .jp-reveal--right {
-  transform: translateX(28px);
+  transform: translate3d(46px, 0, 0);
+}
+
+.jp-reveal--pop {
+  transform: translate3d(0, 32px, 0) scale(0.88);
+  transition:
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1)
+    var(--reveal-delay, 0ms),
+
+    transform 0.78s cubic-bezier(0.34, 1.35, 0.64, 1)
+    var(--reveal-delay, 0ms);
 }
 
 .jp-reveal.is-revealed {
@@ -1103,11 +1113,11 @@ header .jp-social-link svg {
     position: relative;
     width: 100%;
 
-    min-height: calc(100dvh - 100px);
+    min-height: clamp(560px, 72dvh, 670px);
     height: auto;
 
     display: flex;
-    align-items: center;
+    align-items: flex-start;
 
     background-color: #FFFFFF;
     scroll-margin-top: 100px;
@@ -1119,8 +1129,8 @@ header .jp-social-link svg {
     width: 100%;
     min-height: 0 !important;
 
-    padding-top: 24px !important;
-    padding-bottom: 24px !important;
+    padding-top: 28px !important;
+    padding-bottom: 52px !important;
   }
 
   /* Doctor Section Heading */
@@ -1150,22 +1160,22 @@ header .jp-social-link svg {
   /* Doctor Information Container */
 
   #doctors > .relative.z-10 > div:last-child {
-    padding-top: 10px !important;
+    padding-top: 54px !important;
     padding-bottom: 0 !important;
   }
 
   /* Meet Your Dentist */
 
   #doctors .uppercase {
-    font-size: 13px !important;
-    letter-spacing: 0.18em !important;
+    font-size: 14.5px !important;
+    letter-spacing: 0.2em !important;
     line-height: 1.4 !important;
   }
 
   /* Doctor Name */
 
   #doctors h3.jp-sec-title {
-    font-size: clamp(32px, 2.7vw, 42px) !important;
+    font-size: clamp(38px, 3.2vw, 50px) !important;
     line-height: 1.15 !important;
     margin: 0 !important;
   }
@@ -1173,7 +1183,7 @@ header .jp-social-link svg {
   /* Doctor Qualification */
 
   #doctors h3 + p {
-    font-size: 18px !important;
+    font-size: clamp(19px, 1.55vw, 23px) !important;
     margin-top: 8px !important;
     line-height: 1.4 !important;
   }
@@ -1181,13 +1191,16 @@ header .jp-social-link svg {
   /* Doctor Biography */
 
   #doctors p[lang="en"] {
-    font-size: 16px !important;
-    line-height: 1.65 !important;
+    width: 100%;
+    max-width: 520px !important;
+    font-size: clamp(17.5px, 1.3vw, 20.5px) !important;
+    line-height: 1.68 !important;
 
-    margin-top: 12px !important;
+    margin-top: 14px !important;
 
     text-align: justify !important;
     text-align-last: left !important;
+    text-justify: inter-word !important;
 
     hyphens: none !important;
     word-break: normal !important;
@@ -1196,9 +1209,9 @@ header .jp-social-link svg {
   /* Dental Specialties */
 
   #doctors .flex-wrap {
-    margin-top: 14px !important;
-    row-gap: 8px !important;
-    column-gap: 24px !important;
+    margin-top: 20px !important;
+    row-gap: 10px !important;
+    column-gap: 20px !important;
   }
 
   /* Appointment Button Container */
@@ -1237,17 +1250,21 @@ header .jp-social-link svg {
   }
 
   #doctors h3.jp-sec-title {
-    font-size: 36px !important;
+    font-size: 42px !important;
   }
 
   #doctors h3 + p {
-    font-size: 17px !important;
+    font-size: 20px !important;
   }
 
   #doctors p[lang="en"] {
-    font-size: 15px !important;
-    line-height: 1.55 !important;
-    margin-top: 10px !important;
+    font-size: 17.5px !important;
+    line-height: 1.62 !important;
+    margin-top: 12px !important;
+  }
+
+  #doctors > .relative.z-10 > div:last-child {
+    padding-top: 40px !important;
   }
 
   #doctors .flex-wrap {

@@ -5,29 +5,29 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 
 const FEATURED_KIDS_ZONES = [
-  { src: "/assets/clinic-1.webp", title: "Kid-Friendly Lounge" },
-  { src: "/assets/clinic-2.webp", title: "Pediatric Play Zone" },
+  { src: "/assets/clinic-kids-lounge.webp", title: "Kid-Friendly Lounge" },
+  { src: "/assets/clinic-pediatric-play-zone.webp", title: "Pediatric Play Zone" },
 ];
 
 const SCROLL_PHOTOS = [
   {
-    src: "/assets/clinic-3.webp",
+    src: "/assets/clinic-reception-area.webp",
     title: "Reception & Waiting Area",
   },
   {
-    src: "/assets/clinic-4.webp",
+    src: "/assets/clinic-adult-suite.webp",
     title: "Adult dental suite",
   },
   {
-    src: "/assets/about/kids-play-zone.webp",
+    src: "/assets/clinic-kids-play-zone.webp",
     title: "Kids Play Zone",
   },
   {
-    src: "/assets/clinic-5.webp",
+    src: "/assets/clinic-pediatric-suite.webp",
     title: "Pediatric Dental Suite",
   },
   {
-    src: "/assets/pediatric-dental-checkup.webp",
+    src: "/assets/clinic-pediatric-checkup.webp",
     title: "Pediatric Dental Check-up",
   },
 ];
@@ -101,7 +101,7 @@ export default function ClinicGallery() {
 
         {/* Centered Permanent 2 Featured Kids Lounge & Play Zone Photos */}
 
-        <Reveal variant="up" delayMs={70}>
+        <Reveal variant="scale" delayMs={80}>
           <div className="mx-auto mb-7 grid max-w-[940px] grid-cols-1 gap-5 sm:grid-cols-2">
 
             {FEATURED_KIDS_ZONES.map((space) => (
@@ -129,7 +129,7 @@ export default function ClinicGallery() {
 
       {/* Full-Width Automatic Sliding Gallery */}
 
-      <Reveal variant="up" delayMs={120}>
+      <Reveal variant="scale" delayMs={130}>
         <div
           ref={galleryRef}
           onMouseEnter={() => (pausedRef.current = true)}

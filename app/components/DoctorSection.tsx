@@ -13,7 +13,7 @@ export default function DoctorSection() {
       {/* Desktop Clinic Background */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden lg:block">
         <Image
-          src="/assets/clinic-background.webp"
+          src="/assets/doctor-clinic-bg.webp"
           alt=""
           fill
           sizes="100vw"
@@ -30,15 +30,44 @@ export default function DoctorSection() {
         />
       </div>
 
+      {/* Subtle Kids Toy Accents on Left White Space */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[12%] lg:block" aria-hidden="true">
+        {/* Top-left Pastel Stacking Blocks */}
+        <svg viewBox="0 0 56 56" fill="none" className="absolute left-[14%] top-8 h-11 w-11 opacity-45">
+          <rect x="6" y="28" width="20" height="20" rx="5" fill="#84cc16" fillOpacity="0.22" stroke="#648430" strokeWidth="1.8" />
+          <rect x="28" y="28" width="20" height="20" rx="5" fill="#fb923c" fillOpacity="0.22" stroke="#ee6c13" strokeWidth="1.8" />
+          <rect x="17" y="8" width="20" height="20" rx="5" transform="rotate(-6 17 8)" fill="#a855f7" fillOpacity="0.18" stroke="#7030a0" strokeWidth="1.8" />
+        </svg>
+
+        {/* Mid-left Pastel Pinwheel */}
+        <svg viewBox="0 0 52 52" fill="none" className="absolute left-[18%] top-[44%] h-10 w-10 opacity-45">
+          <path d="M26 24V46" stroke="#648430" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M26 24C18 24 14 16 20 11C24 15 26 19 26 24Z" fill="#38bdf8" fillOpacity="0.25" stroke="#0284c7" strokeWidth="1.5" />
+          <path d="M26 24C26 16 34 12 39 18C35 22 31 24 26 24Z" fill="#fb923c" fillOpacity="0.25" stroke="#ee6c13" strokeWidth="1.5" />
+          <path d="M26 24C34 24 38 32 32 37C28 33 26 29 26 24Z" fill="#84cc16" fillOpacity="0.25" stroke="#648430" strokeWidth="1.5" />
+          <path d="M26 24C26 32 18 36 13 30C17 26 21 24 26 24Z" fill="#a855f7" fillOpacity="0.22" stroke="#7030a0" strokeWidth="1.5" />
+          <circle cx="26" cy="24" r="2.4" fill="#ee6c13" />
+        </svg>
+
+        {/* Bottom-left Toy Ball & Star */}
+        <svg viewBox="0 0 48 48" fill="none" className="absolute bottom-8 left-[22%] h-10 w-10 opacity-45">
+          <circle cx="24" cy="24" r="16" fill="#a855f7" fillOpacity="0.16" stroke="#7030a0" strokeWidth="1.7" />
+          <path d="M12 15C19 21 19 27 12 33" stroke="#ee6c13" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M36 15C29 21 29 27 36 33" stroke="#648430" strokeWidth="1.7" strokeLinecap="round" />
+        </svg>
+      </div>
+
       {/* Desktop Doctor Portrait */}
-      <div className="pointer-events-none absolute bottom-0 right-[5%] z-0 hidden h-[94%] w-[40%] lg:block">
-        <Image
-          src="/assets/doctor-transparent.webp"
-          alt={CLINIC_INFO.doctor.name}
-          fill
-          sizes="40vw"
-          className="object-contain object-bottom"
-        />
+      <div className="pointer-events-none absolute bottom-0 right-[3%] top-[106px] z-0 hidden w-[39%] lg:block">
+        <Reveal variant="right" delayMs={120} className="h-full w-full">
+          <Image
+            src="/assets/doctor-portrait-cutout.webp"
+            alt={CLINIC_INFO.doctor.name}
+            fill
+            sizes="40vw"
+            className="object-contain object-bottom"
+          />
+        </Reveal>
       </div>
 
       {/* Main Container */}
@@ -53,7 +82,7 @@ export default function DoctorSection() {
         "
       >
         {/* Section Heading */}
-        <div className="jp-doctor-heading relative mb-4 w-full text-center lg:mb-0 lg:w-[56%] lg:text-left">
+        <Reveal variant="up" className="jp-doctor-heading relative z-10 mx-auto mb-4 w-full text-center lg:mb-0">
           <h2
             id="doctor-section-title"
             className="jp-sec-title"
@@ -74,27 +103,7 @@ export default function DoctorSection() {
               className="mr-2 inline-block align-middle lg:hidden"
             />
 
-            👨‍⚕️ Dedicated to Creating{" "}
-
-            <span className="lg:relative lg:inline-block">
-              Healthy Smiles
-
-              {/* Desktop Only Premium Underline */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 300 20"
-                preserveAspectRatio="none"
-                fill="none"
-                className="absolute -bottom-3 left-0 hidden h-[15px] w-full lg:block"
-              >
-                <path
-                  d="M4 5C85 19 215 19 296 4"
-                  stroke="#E8622C"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            👨‍⚕️ Dedicated to Creating Healthy Smiles
           </h2>
 
           {/* Original Mobile Heading Description */}
@@ -112,13 +121,13 @@ export default function DoctorSection() {
             Compassionate dental care with a focus on comfort,
             trust, and healthy smiles for every family.
           </p>
-        </div>
+        </Reveal>
 
         {/* Mobile and Tablet Doctor Image */}
         <div className="relative mx-auto mb-5 h-[290px] w-full max-w-[600px] overflow-hidden rounded-[20px] bg-white sm:h-[360px] lg:hidden">
           {/* Clinic Background */}
           <Image
-            src="/assets/clinic-background.webp"
+            src="/assets/doctor-clinic-bg.webp"
             alt=""
             fill
             sizes="(max-width: 640px) 100vw, 600px"
@@ -134,7 +143,7 @@ export default function DoctorSection() {
           {/* Centered Doctor Portrait */}
           <div className="absolute inset-x-0 bottom-0 h-[97%]">
             <Image
-              src="/assets/doctor-transparent.webp"
+              src="/assets/doctor-portrait-cutout.webp"
               alt={CLINIC_INFO.doctor.name}
               fill
               sizes="(max-width: 640px) 90vw, 500px"
@@ -144,13 +153,13 @@ export default function DoctorSection() {
         </div>
 
         {/* Doctor Information */}
-        <div className="jp-doctor-information flex items-center justify-center pb-7 pt-1 sm:pb-8 lg:justify-start lg:pb-0 lg:pt-0">
-          <div className="w-full max-w-[780px] lg:w-[54%]">
-            <Reveal variant="up" delayMs={80}>
+        <div className="jp-doctor-information flex items-center justify-center pb-7 pt-4 sm:pb-8 lg:justify-start lg:pb-0 lg:pt-8">
+          <div className="jp-doctor-info-card w-full max-w-[560px] lg:w-[46%]">
+            <Reveal variant="left" delayMs={80}>
               <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
                 {/* Meet Your Dentist */}
-                <div className="mb-3 flex items-center justify-center lg:mb-5 lg:justify-start">
+                <div className="mb-1.5 flex items-center justify-center lg:mb-2 lg:justify-start">
                   <span
                     className="
                       text-[11px]
@@ -187,7 +196,7 @@ export default function DoctorSection() {
 
                 {/* Doctor Qualification */}
                 <p
-                  className="mt-3 font-bold text-[#111111] lg:mt-5"
+                  className="mt-1.5 font-bold text-[#111111] lg:mt-2"
                   style={{
                     fontSize: "clamp(15px, 1.4vw, 21px)",
                     lineHeight: 1.5,
@@ -201,19 +210,20 @@ export default function DoctorSection() {
                   lang="en"
                   className="
                     jp-doctor-biography
-                    mt-4 w-full
-                    max-w-[740px]
-                    text-[15px]
+                    mt-3 w-full
+                    max-w-[520px]
+                    text-[16px]
                     font-normal
                     text-[#374151]
-                    sm:text-[16px]
-                    lg:mt-7
-                    lg:text-[clamp(16px,1.2vw,19px)]
+                    sm:text-[17px]
+                    lg:mt-4
+                    lg:text-[clamp(17.5px,1.3vw,20.5px)]
                   "
                   style={{
                     textAlign: "justify",
                     textAlignLast: "left",
-                    lineHeight: 1.85,
+                    textJustify: "inter-word",
+                    lineHeight: 1.72,
                     wordSpacing: "normal",
                     wordBreak: "normal",
                     hyphens: "none",
@@ -230,7 +240,7 @@ export default function DoctorSection() {
                 {/* Desktop Only Elegant Divider */}
                 <div
                   aria-hidden="true"
-                  className="hidden h-px w-full max-w-[740px] lg:mt-10 lg:block"
+                  className="hidden h-px w-full max-w-[500px] lg:mt-5 lg:block"
                   style={{
                     background:
                       "linear-gradient(90deg, #EACFBE 0%, #F1E1D6 65%, transparent 100%)",
@@ -240,15 +250,15 @@ export default function DoctorSection() {
                 {/* Dental Specialties */}
                 <div
                   className="
-                    mt-6
+                    mt-5
                     flex w-full flex-wrap
                     items-center justify-center
                     gap-x-5 gap-y-4
                     sm:gap-x-8
-                    lg:mt-9
+                    lg:mt-5
                     lg:justify-start
-                    lg:gap-x-10
-                    xl:gap-x-14
+                    lg:gap-x-8
+                    xl:gap-x-10
                   "
                 >
                   {/* Pediatric Dental Care - First Position */}
@@ -279,12 +289,12 @@ export default function DoctorSection() {
 
                     <span
                       className="
-                        text-[13px]
+                        text-[15px]
                         font-bold
-                        sm:text-[15px]
-                        lg:text-[17px]
+                        sm:text-[17px]
+                        lg:text-[19px]
                         lg:text-[#222222]
-                        xl:text-[18px]
+                        xl:text-[20px]
                       "
                     >
                       Pediatric Dental Care
@@ -322,12 +332,12 @@ export default function DoctorSection() {
 
                     <span
                       className="
-                        text-[13px]
+                        text-[15px]
                         font-bold
-                        sm:text-[15px]
-                        lg:text-[17px]
+                        sm:text-[17px]
+                        lg:text-[19px]
                         lg:text-[#222222]
-                        xl:text-[18px]
+                        xl:text-[20px]
                       "
                     >
                       Family Dentistry
@@ -348,23 +358,28 @@ export default function DoctorSection() {
           /* Main Section Layout */
 
           #doctors .jp-doctor-main {
-            padding-top: clamp(60px, 5.5vw, 105px);
-            padding-bottom: clamp(60px, 5.5vw, 105px);
+            padding-top: 28px;
+            padding-bottom: clamp(56px, 5vw, 88px);
           }
 
           /* Main Heading */
 
           #doctors #doctor-section-title {
-            font-size: clamp(30px, 2.4vw, 44px) !important;
-            font-weight: 800 !important;
-            line-height: 1.3 !important;
-            letter-spacing: -0.025em !important;
+            font-size: clamp(30px, 2.5vw, 42px) !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.015em !important;
           }
 
           /* Space Between Heading and Doctor Details */
 
           #doctors .jp-doctor-information {
-            margin-top: clamp(48px, 4vw, 78px);
+            margin-top: clamp(28px, 2.8vw, 48px);
+          }
+
+          #doctors .jp-doctor-info-card {
+            width: 100%;
+            max-width: 560px !important;
           }
 
           /* Doctor Name */
@@ -378,8 +393,9 @@ export default function DoctorSection() {
           /* Biography */
 
           #doctors .jp-doctor-biography {
-            line-height: 1.9 !important;
-            text-align: left !important;
+            line-height: 1.8 !important;
+            text-align: justify !important;
+            text-align-last: left !important;
             color: #465261;
           }
 
@@ -421,12 +437,12 @@ export default function DoctorSection() {
         @media (min-width: 1024px) and (max-width: 1366px) {
 
           #doctors .jp-doctor-main {
-            padding-top: 55px;
-            padding-bottom: 55px;
+            padding-top: 38px;
+            padding-bottom: 52px;
           }
 
           #doctors .jp-doctor-information {
-            margin-top: 46px;
+            margin-top: 40px;
           }
 
           #doctors .jp-doctor-specialty-icon {

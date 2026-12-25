@@ -27,9 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${fredoka.variable} ${dmSans.variable} min-h-screen antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-[#f3f9fb] text-[#11243e]">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col bg-[#f3f9fb] text-[#11243e]"
+      >
         <Header />
         {children}
         <AppointmentModal />

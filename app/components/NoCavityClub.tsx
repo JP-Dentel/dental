@@ -186,21 +186,6 @@ export default function NoCavityClub() {
 
                 <span className="ncc-title-club">
                   Club
-
-                  <svg
-                    viewBox="0 0 150 30"
-                    className="ncc-smile-curve"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M8 5 Q75 48 142 5"
-                      fill="none"
-                      stroke="#FF861D"
-                      strokeWidth="7"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-
                 </span>
               </h2>
 
@@ -439,6 +424,20 @@ export default function NoCavityClub() {
 
         </Reveal>
 
+      </div>
+
+      {/* Seamless Bottom Splash Wave into Contact Section */}
+      <div className="ncc-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none">
+          <path
+            d="M0 54C75 28 138 78 215 92C308 108 386 44 484 54C578 64 646 98 738 82C830 66 894 26 988 38C1074 49 1138 96 1236 86C1324 77 1386 38 1440 52V122H0V54Z"
+            fill="var(--jp-contact-bg, #F1F1F3)"
+          />
+          <ellipse cx="145" cy="40" rx="22" ry="11" fill="var(--jp-contact-bg, #F1F1F3)" />
+          <circle cx="520" cy="42" r="9" fill="var(--jp-contact-bg, #F1F1F3)" />
+          <ellipse cx="892" cy="70" rx="18" ry="8" fill="var(--jp-contact-bg, #F1F1F3)" />
+          <circle cx="1292" cy="42" r="10" fill="var(--jp-contact-bg, #F1F1F3)" />
+        </svg>
       </div>
 
     </section>

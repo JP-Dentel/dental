@@ -24,7 +24,7 @@ interface NavItem {
 
 // Common logo for desktop and mobile
 
-const LOGO_SRC = "/assets/2.webp";
+const LOGO_SRC = "/assets/jp-dental-logo.webp";
 
 const NAV_ITEMS: NavItem[] = [
   {

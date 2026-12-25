@@ -69,8 +69,25 @@
 .jp-about-hero {
   position: relative;
   background: linear-gradient(135deg, #fcefe0 0%, #fffaf4 55%, #eef7fa 100%);
-  padding: 52px 0 64px;
-  border-bottom: 1px solid rgba(28, 41, 71, 0.08);
+  padding: 52px 0 98px;
+  overflow: hidden;
+}
+
+.jp-about-hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(54px, 7vw, 96px);
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.jp-about-hero-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .jp-about-hero-grid {
@@ -825,6 +842,7 @@
 
   .jp-about-hero {
     padding: 32px 0 48px;
+    padding: 32px 0 76px;
   }
 
   .jp-about-hero-frame,
@@ -900,11 +918,15 @@
   isolation: isolate;
   overflow: hidden;
   padding: 80px 0;
+  padding: 64px 0;
   background: linear-gradient(
     135deg,
     #edf7f7 0%,
+    180deg,
+    #eef7f7 0%,
     #f7fbfc 50%,
     #edf7f7 100%
+    #eef7f7 100%
   );
 }
 
@@ -949,6 +971,8 @@
   position: relative;
   min-width: 0;
   width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
   background: transparent;
 }
 

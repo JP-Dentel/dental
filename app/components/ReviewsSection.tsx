@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import Reveal from "./Reveal";
 
 /* Google Reviews Link */
 
@@ -143,7 +144,7 @@ export default function ReviewsSection() {
 
         <div className="jp-reviews-top">
 
-          <div className="jp-reviews-header">
+          <Reveal variant="left" className="jp-reviews-header">
 
             <h2
               id="jp-reviews-heading"
@@ -165,10 +166,11 @@ export default function ReviewsSection() {
               dentistry.
             </p>
 
-          </div>
+          </Reveal>
 
           {/* Google Reviews Button */}
 
+          <Reveal variant="right" delayMs={80}>
           <a
             href={GOOGLE_REVIEW_URL}
             target="_blank"
@@ -221,6 +223,7 @@ export default function ReviewsSection() {
             </div>
 
           </a>
+          </Reveal>
 
         </div>
 
@@ -228,6 +231,7 @@ export default function ReviewsSection() {
             INFINITE REVIEW CAROUSEL
         ===================================== */}
 
+        <Reveal variant="up" delayMs={120}>
         <div className="jp-reviews-carousel">
 
           {/* Keyboard Accessible Pause Button */}
@@ -381,6 +385,7 @@ export default function ReviewsSection() {
           </div>
 
         </div>
+        </Reveal>
 
       </div>
 

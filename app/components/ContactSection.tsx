@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Reveal from "./Reveal";
+import SectionWave from "./SectionWave";
 import SiteFooter from "./SiteFooter";
 import { openAppointmentModal } from "./AppointmentModal";
 import { CLINIC_INFO } from "../data/clinic";
@@ -405,7 +406,14 @@ function getClinicToday() {
 
 export default function ContactSection() {
   const mapDialogRef = useRef<HTMLDialogElement>(null);
+  const preferredDateRef = useRef<HTMLInputElement>(null);
   const [showMap, setShowMap] = useState(false);
+
+  useEffect(() => {
+    if (preferredDateRef.current) {
+      preferredDateRef.current.min = getClinicToday();
+    }
+  }, []);
 
   function openMapModal() {
     setShowMap(true);
@@ -483,6 +491,7 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
 
           {/* Main Heading */}
 
+          <Reveal variant="up">
           <div
             className="contact-heading w-full text-center"
             style={{
@@ -538,10 +547,11 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
             </p>
 
           </div>
+          </Reveal>
 
           {/* Four Contact Options */}
 
-          <Reveal delayMs={60}>
+          <Reveal variant="scale" delayMs={80}>
 
             <div className="contact-strip">
 
@@ -628,6 +638,8 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         </div>
       </div>
 
+      <SectionWave topBg="var(--jp-contact-bg)" bottomBg="var(--jp-appointment-bg)" flip />
+
       {/* Google Maps Popup */}
 
       <dialog
@@ -698,15 +710,14 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
 
       <div className="mx-auto max-w-305 px-6">
 
-        <Reveal delayMs={100}>
-
           <div
             id="enquiry"
-            className="mt-14 grid items-stretch gap-8 lg:grid-cols-2"
+            className="mt-4 grid items-stretch gap-8 lg:grid-cols-2"
           >
 
             {/* Appointment Form */}
 
+            <Reveal variant="left" delayMs={60} className="h-full">
             <div className="enquiry-panel">
 
               <div className="mb-6">
@@ -808,10 +819,10 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
                     </label>
 
                     <input
+                      ref={preferredDateRef}
                       id="preferredDate"
                       name="preferredDate"
                       type="date"
-                      min={getClinicToday()}
                       onFocus={(event) => {
                         event.currentTarget.min = getClinicToday();
                       }}
@@ -837,9 +848,11 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
               </form>
 
             </div>
+            </Reveal>
 
             {/* Google Maps Panel */}
 
+            <Reveal variant="right" delayMs={120} className="h-full">
             <div className="map-panel">
 
               <div className="mb-5">
@@ -897,10 +910,9 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
               </div>
 
             </div>
+            </Reveal>
 
           </div>
-
-        </Reveal>
 
       </div>
 

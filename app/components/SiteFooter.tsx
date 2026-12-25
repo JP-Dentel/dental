@@ -91,7 +91,7 @@ export default function SiteFooter({
           <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 shadow-[0_6px_18px_rgba(5,10,25,0.22)]">
 
             <Image
-              src="/assets/2.webp"
+              src="/assets/jp-dental-logo.webp"
               alt="JP Dental Care Logo"
               width={176}
               height={68}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BookAppointmentButton from "../components/BookAppointmentButton";
+import SectionWave from "../components/SectionWave";
 import SiteFooter from "../components/SiteFooter";
 import "./about.css";
 
@@ -14,23 +15,28 @@ export const metadata: Metadata = {
 function ToothIcon() {
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="0 0 500 440"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="28"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
       <path
-        d="M24 8
-           C17 2 5 5 5 16
-           C5 24 11 29 13 38
-           C15 46 19 44 21 35
-           C22 29 26 29 27 35
-           C29 44 33 46 35 38
-           C37 29 43 24 43 16
-           C43 5 31 2 24 8Z"
+        d="M250 58
+           C214 28 160 18 112 24
+           C50 32 24 84 30 144
+           C35 186 56 218 72 264
+           C88 312 96 382 118 408
+           C138 430 168 416 184 374
+           C198 338 214 278 250 278
+           C286 278 302 338 316 374
+           C332 416 362 430 382 408
+           C404 382 412 312 428 264
+           C444 218 465 186 470 144
+           C476 84 450 32 388 24
+           C340 18 286 28 250 58Z"
       />
     </svg>
   );
@@ -127,7 +133,7 @@ export default function AboutPage() {
 
                 <div className="jp-about-hero-frame">
                   <Image
-                    src="/assets/banner-1.webp"
+                    src="/assets/clinic-reception-wide.webp"
                     alt="JP Dental Care doctor standing beside modern dental chair"
                     width={1024}
                     height={408}
@@ -141,6 +147,24 @@ export default function AboutPage() {
               </div>
 
             </div>
+          </div>
+
+          {/* Playful Splash Wave Bottom Edge */}
+          <div className="jp-about-hero-wave" aria-hidden="true">
+            <svg
+              viewBox="0 0 1440 120"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              <path
+                d="M0 54C75 28 138 78 215 92C308 108 386 44 484 54C578 64 646 98 738 82C830 66 894 26 988 38C1074 49 1138 96 1236 86C1324 77 1386 38 1440 52V120H0V54Z"
+                fill="#ffffff"
+              />
+              <ellipse cx="145" cy="40" rx="22" ry="11" fill="#ffffff" />
+              <circle cx="520" cy="42" r="9" fill="#ffffff" />
+              <ellipse cx="892" cy="70" rx="18" ry="8" fill="#ffffff" />
+              <circle cx="1292" cy="42" r="10" fill="#ffffff" />
+            </svg>
           </div>
         </section>
 
@@ -269,6 +293,8 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <SectionWave topBg="#ffffff" bottomBg="#eef7f7" />
+
         {/* =====================================
             3. PREMIUM MISSION & VISION
         ===================================== */}
@@ -323,7 +349,7 @@ export default function AboutPage() {
               <div className="jp-purpose-media">
 
                 <svg
-                  viewBox="0 0 640 420"
+                  viewBox="-14 -14 528 468"
                   className="jp-purpose-image"
                   role="img"
                   aria-label="Dentist providing gentle dental care to a child"
@@ -331,17 +357,25 @@ export default function AboutPage() {
 
                   <defs>
 
+                    <path
+                      id="jp-mission-tooth-shape"
+                      d="M250 58
+                         C214 28 160 18 112 24
+                         C50 32 24 84 30 144
+                         C35 186 56 218 72 264
+                         C88 312 96 382 118 408
+                         C138 430 168 416 184 374
+                         C198 338 214 278 250 278
+                         C286 278 302 338 316 374
+                         C332 416 362 430 382 408
+                         C404 382 412 312 428 264
+                         C444 218 465 186 470 144
+                         C476 84 450 32 388 24
+                         C340 18 286 28 250 58Z"
+                    />
+
                     <clipPath id="jp-mission-mask">
-                      <path
-                        d="M45 105
-                           C75 10 180 5 280 48
-                           C390 100 445 5 545 40
-                           C635 70 625 165 580 260
-                           C540 350 495 420 420 390
-                           C350 370 310 285 240 310
-                           C180 330 150 410 100 350
-                           C55 295 10 185 45 105Z"
-                      />
+                      <use href="#jp-mission-tooth-shape" />
                     </clipPath>
 
                     <linearGradient
@@ -371,44 +405,36 @@ export default function AboutPage() {
 
                   </defs>
 
-                  {/* OUTER COLORED SHAPE */}
-
-                  <path
-                    d="M35 100
-                       C65 0 180 0 280 45
-                       C390 95 450 0 555 35
-                       C650 65 635 175 590 270
-                       C550 370 500 435 420 405
-                       C340 380 310 300 245 325
-                       C180 345 145 425 90 365
-                       C40 300 0 180 35 100Z"
-                    fill="url(#jp-mission-gradient)"
-                  />
-
-                  {/* MISSION IMAGE */}
+                  {/* MISSION IMAGE INSIDE NATURAL TOOTH */}
 
                   <image
                     href="/assets/about/mission.webp"
-                    width="640"
-                    height="420"
+                    x="0"
+                    y="0"
+                    width="500"
+                    height="440"
                     preserveAspectRatio="xMidYMid slice"
                     clipPath="url(#jp-mission-mask)"
                   />
 
-                  {/* WHITE OUTLINE */}
+                  {/* OUTER GRADIENT TOOTH BORDER */}
 
-                  <path
-                    d="M45 105
-                       C75 10 180 5 280 48
-                       C390 100 445 5 545 40
-                       C635 70 625 165 580 260
-                       C540 350 495 420 420 390
-                       C350 370 310 285 240 310
-                       C180 330 150 410 100 350
-                       C55 295 10 185 45 105Z"
+                  <use
+                    href="#jp-mission-tooth-shape"
                     fill="none"
-                    stroke="white"
-                    strokeWidth="8"
+                    stroke="url(#jp-mission-gradient)"
+                    strokeWidth="16"
+                    strokeLinejoin="round"
+                  />
+
+                  {/* INNER CRISP WHITE ENAMEL OUTLINE */}
+
+                  <use
+                    href="#jp-mission-tooth-shape"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    strokeWidth="7"
+                    strokeLinejoin="round"
                   />
 
                 </svg>
@@ -551,7 +577,7 @@ export default function AboutPage() {
               <div className="jp-purpose-media">
 
                 <svg
-                  viewBox="0 0 400 320"
+                  viewBox="-14 -14 528 468"
                   className="jp-purpose-image"
                   role="img"
                   aria-label="Family discussing dental care with their dentist"
@@ -561,16 +587,19 @@ export default function AboutPage() {
 
                     <path
                       id="jp-vision-tooth-shape"
-                      d="M200 45
-                         C110 5 10 25 20 105
-                         C25 150 65 165 80 215
-                         C100 290 140 320 170 250
-                         L188 205
-                         Q200 180 212 205
-                         L230 250
-                         C260 320 300 290 320 215
-                         C335 165 375 150 380 105
-                         C390 25 290 5 200 45Z"
+                      d="M250 58
+                         C214 28 160 18 112 24
+                         C50 32 24 84 30 144
+                         C35 186 56 218 72 264
+                         C88 312 96 382 118 408
+                         C138 430 168 416 184 374
+                         C198 338 214 278 250 278
+                         C286 278 302 338 316 374
+                         C332 416 362 430 382 408
+                         C404 382 412 312 428 264
+                         C444 218 465 186 470 144
+                         C476 84 450 32 388 24
+                         C340 18 286 28 250 58Z"
                     />
 
                     <clipPath id="jp-vision-mask">
@@ -606,14 +635,14 @@ export default function AboutPage() {
 
                   </defs>
 
-                  {/* VISION IMAGE */}
+                  {/* VISION IMAGE INSIDE NATURAL TOOTH */}
 
                   <image
                     href="/assets/about/vision.webp"
                     x="0"
                     y="0"
-                    width="400"
-                    height="320"
+                    width="500"
+                    height="440"
                     preserveAspectRatio="xMidYMid slice"
                     clipPath="url(#jp-vision-mask)"
                   />
@@ -624,7 +653,7 @@ export default function AboutPage() {
                     href="#jp-vision-tooth-shape"
                     fill="none"
                     stroke="url(#jp-vision-gradient)"
-                    strokeWidth="12"
+                    strokeWidth="16"
                     strokeLinejoin="round"
                   />
 
@@ -634,7 +663,7 @@ export default function AboutPage() {
                     href="#jp-vision-tooth-shape"
                     fill="none"
                     stroke="#FFFFFF"
-                    strokeWidth="5"
+                    strokeWidth="7"
                     strokeLinejoin="round"
                   />
 
@@ -646,6 +675,8 @@ export default function AboutPage() {
 
           </div>
         </section>
+
+        <SectionWave topBg="#eef7f7" bottomBg="#ffffff" flip />
 
         {/* =====================================
             4. APPOINTMENT CTA

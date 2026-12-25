@@ -98,7 +98,7 @@
   background: transparent;
   font-family: var(--font-heading), var(--font-body), sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: #1C2947;
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -126,11 +126,11 @@
 @keyframes jpArchFadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translate3d(0, 34px, 0) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -154,8 +154,8 @@
 }
 
 .jp-treatments-section.is-visible .jp-arch-card {
-  animation: jpArchFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--card-index, 0) * 55ms);
+  animation: jpArchFadeIn 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--card-index, 0) * 65ms);
 }
 
 .jp-arch-card:hover {
@@ -182,7 +182,7 @@
   padding-right: 16px;
   font-family: var(--font-heading), var(--font-body), sans-serif;
   font-size: 17.5px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.22;
   color: #111111;
 }
@@ -249,7 +249,15 @@
   color: #ffffff;
   border: 3px solid #ffffff;
   box-shadow: 0 6px 14px rgba(28, 41, 71, 0.18);
-  transition: transform 0.22s ease, background-color 0.22s ease;
+  opacity: 0;
+  scale: 0.72;
+  translate: -4px 4px;
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    scale 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease;
 }
 
 .jp-arch-arrow svg {
@@ -262,12 +270,16 @@
   border-color: #1C2947;
 }
 
-.jp-arch-card:hover .jp-arch-arrow {
+.jp-arch-card:hover .jp-arch-arrow,
+.jp-arch-card:focus-visible .jp-arch-arrow {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
   background: #648430;
-  transform: translate(2px, -2px);
 }
 
-.jp-arch-card.is-featured:hover .jp-arch-arrow {
+.jp-arch-card.is-featured:hover .jp-arch-arrow,
+.jp-arch-card.is-featured:focus-visible .jp-arch-arrow {
   background: #e8622c;
 }
 
@@ -359,7 +371,7 @@
   margin: 0 !important;
   padding: 0;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.25 !important;
   text-align: center;
   text-wrap: balance;
@@ -483,7 +495,7 @@
 
   .jp-arch-title {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.3 !important;
     min-height: 2.6em !important;
     text-align: center;

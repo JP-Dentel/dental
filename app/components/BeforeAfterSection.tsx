@@ -125,7 +125,11 @@ export default function BeforeAfterSection() {
 
         <div className="jp-ba-grid">
           {SMILE_CASES.map((item, idx) => (
-            <Reveal key={item.id} delayMs={idx * 100}>
+            <Reveal
+              key={item.id}
+              variant={idx === 0 ? "left" : "right"}
+              delayMs={idx * 100}
+            >
               <SmileComparisonCard item={item} />
             </Reveal>
           ))}

@@ -1,0 +1,574 @@
+.jp-habits-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--jp-healthy-bg, #f4fafe);
+  padding: clamp(32px, 4vw, 56px) 24px clamp(36px, 4.5vw, 58px);
+  color: #1c2947;
+}
+
+.jp-habits-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Soft Decorative Ambient Dots */
+.jp-habits-bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(48px);
+}
+
+.jp-habits-bg-orb--left {
+  top: 4%;
+  left: -80px;
+  width: 260px;
+  height: 260px;
+  background: rgba(14, 142, 151, 0.11);
+}
+
+.jp-habits-bg-orb--right {
+  right: -70px;
+  bottom: 6%;
+  width: 280px;
+  height: 280px;
+  background: rgba(232, 98, 44, 0.09);
+}
+
+/* Header */
+.jp-habits-header {
+  max-width: 960px;
+  margin: 0 auto clamp(26px, 3vw, 40px);
+  text-align: center;
+}
+
+.jp-habits-title {
+  margin: 0;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: clamp(24px, 2.55vw, 36px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: #111111;
+}
+
+.jp-habits-subtitle {
+  margin: 10px auto 0;
+  max-width: 640px;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.62;
+  color: #4b5563;
+}
+
+/* Unique Two-Column Asymmetric Layout */
+.jp-habits-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(26px, 4vw, 56px);
+}
+
+/* =========================================
+   LEFT: INTERACTIVE STEP DECK
+========================================= */
+
+.jp-habits-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jp-habit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 26px 26px 26px 10px;
+  border: 1.5px solid rgba(28, 41, 71, 0.09);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(28, 41, 71, 0.045);
+  cursor: pointer;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp-habit-card:hover {
+  translate: 4px -1px;
+  border-color: var(--habit-border, rgba(14, 142, 151, 0.32));
+  box-shadow: 0 12px 28px rgba(28, 41, 71, 0.08);
+}
+
+.jp-habit-card:focus-visible {
+  outline: 2px solid var(--habit-accent, #0e8e97);
+  outline-offset: 3px;
+}
+
+.jp-habit-card.is-active {
+  background: var(--habit-tint, #e8f8f6);
+  border-color: var(--habit-accent, #0e8e97);
+  box-shadow: 0 16px 34px rgba(28, 41, 71, 0.09);
+  translate: 6px 0;
+}
+
+.jp-habit-card-bar {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4.5px;
+  border-radius: 0 6px 6px 0;
+  background: var(--habit-accent, #0e8e97);
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 220ms ease, scale 220ms ease;
+}
+
+.jp-habit-card.is-active .jp-habit-card-bar {
+  opacity: 1;
+  scale: 1;
+}
+
+.jp-habit-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.jp-habit-icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 16px 16px 16px 6px;
+  background: #f4f7fb;
+  color: var(--habit-accent, #0e8e97);
+  transition: background-color 240ms ease, color 240ms ease, scale 240ms ease;
+}
+
+.jp-habit-card.is-active .jp-habit-icon-wrap {
+  background: var(--habit-accent, #0e8e97);
+  color: #ffffff;
+  scale: 1.04;
+}
+
+.jp-habit-icon-wrap svg {
+  width: 23px;
+  height: 23px;
+}
+
+.jp-habit-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-habit-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.jp-habit-num {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--habit-accent, #0e8e97);
+}
+
+.jp-habit-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(28, 41, 71, 0.08);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.jp-habit-card.is-active .jp-habit-chip {
+  background: #ffffff;
+  color: var(--habit-accent, #0e8e97);
+  border-color: transparent;
+}
+
+.jp-habit-card-title {
+  margin: 0;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #111111;
+}
+
+.jp-habit-state-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #475569;
+  rotate: 0deg;
+  transition: background-color 220ms ease, color 220ms ease, rotate 260ms ease;
+}
+
+.jp-habit-card.is-active .jp-habit-state-arrow {
+  background: #ffffff;
+  color: var(--habit-accent, #0e8e97);
+  rotate: 90deg;
+  box-shadow: 0 4px 12px rgba(28, 41, 71, 0.08);
+}
+
+.jp-habit-state-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Smooth Intrinsic Height Reveal */
+.jp-habit-body-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease;
+}
+
+.jp-habit-card.is-active .jp-habit-body-grid {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.jp-habit-body-inner {
+  overflow: hidden;
+  padding-left: 62px;
+}
+
+.jp-habit-desc {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.jp-habit-tip-banner {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--habit-accent, #0e8e97);
+}
+
+/* Bottom Milestone Controls */
+.jp-habits-stepper {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(28, 41, 71, 0.08);
+}
+
+.jp-habits-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-habits-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.jp-habits-dot-btn.is-active {
+  background: #1c2947;
+  color: #ffffff;
+}
+
+.jp-habits-dot-btn:hover:not(.is-active) {
+  background: rgba(28, 41, 71, 0.06);
+  color: #1c2947;
+}
+
+.jp-habits-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-habits-arrow-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 41, 71, 0.14);
+  background: #ffffff;
+  color: #1c2947;
+  cursor: pointer;
+  scale: 1;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, scale 150ms ease;
+}
+
+.jp-habits-arrow-btn:hover {
+  background: #1c2947;
+  border-color: #1c2947;
+  color: #ffffff;
+}
+
+.jp-habits-arrow-btn:active {
+  scale: 0.94;
+}
+
+.jp-habits-arrow-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================
+   RIGHT: SCULPTED SPOTLIGHT SHOWCASE
+========================================= */
+
+.jp-habits-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 12px 10px 26px;
+}
+
+.jp-habits-halo {
+  position: absolute;
+  inset: 14px 4px 30px 18px;
+  border-radius: 140px 28px 140px 28px;
+  border: 2px dashed var(--stage-accent, #0e8e97);
+  opacity: 0.32;
+  rotate: 2.5deg;
+  pointer-events: none;
+  transition: border-color 360ms ease;
+}
+
+.jp-habits-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.55;
+  border-radius: 132px 26px 132px 26px;
+  border: 5px solid #ffffff;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(28, 41, 71, 0.13);
+}
+
+.jp-habits-photo {
+  object-fit: cover;
+  animation: jpHabitFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes jpHabitFadeIn {
+  from {
+    opacity: 0.2;
+    scale: 1.03;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.jp-habits-floating-badge {
+  position: absolute;
+  top: 24px;
+  right: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(28, 41, 71, 0.08);
+  box-shadow: 0 8px 20px rgba(28, 41, 71, 0.12);
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1c2947;
+}
+
+.jp-habits-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--stage-accent, #0e8e97);
+  transition: background-color 300ms ease;
+}
+
+/* Overlapping Frosted Callout Card */
+.jp-habits-callout {
+  position: relative;
+  z-index: 3;
+  margin: -42px 18px 0;
+  padding: 15px 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(28, 41, 71, 0.09);
+  box-shadow: 0 14px 32px rgba(28, 41, 71, 0.11);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.jp-habits-motto-wrap {
+  min-width: 0;
+}
+
+.jp-habits-motto {
+  margin: 0;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1c2947;
+}
+
+.jp-habits-motto-accent {
+  color: var(--stage-accent, #0e8e97);
+  transition: color 300ms ease;
+}
+
+.jp-habits-callout-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.jp-habits-progress-ring {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--stage-tint, #e8f8f6);
+  color: var(--stage-accent, #0e8e97);
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* =========================================
+   RESPONSIVE TABLET & MOBILE
+========================================= */
+
+@media (max-width: 960px) {
+  .jp-habits-stage {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .jp-habits-showcase {
+    order: -1;
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 600px) {
+  .jp-habits-section {
+    padding: 28px 16px 34px;
+  }
+
+  .jp-habit-card {
+    padding: 14px 15px;
+    border-radius: 20px 20px 20px 8px;
+  }
+
+  .jp-habit-card.is-active {
+    translate: 0 0;
+  }
+
+  .jp-habit-icon-wrap {
+    width: 42px;
+    height: 42px;
+  }
+
+  .jp-habit-body-inner {
+    padding-left: 0;
+  }
+
+  .jp-habits-frame {
+    border-radius: 86px 20px 86px 20px;
+    border-width: 4px;
+  }
+
+  .jp-habits-halo {
+    border-radius: 86px 20px 86px 20px;
+  }
+
+  .jp-habits-callout {
+    margin: -32px 10px 0;
+    padding: 12px 14px;
+  }
+
+  .jp-habits-stepper {
+    padding: 8px 10px;
+  }
+
+  .jp-habits-dot-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-habit-card,
+  .jp-habit-card-bar,
+  .jp-habit-icon-wrap,
+  .jp-habit-state-arrow,
+  .jp-habit-body-grid,
+  .jp-habits-photo,
+  .jp-habits-halo {
+    transition: none;
+    animation: none;
+  }
+}

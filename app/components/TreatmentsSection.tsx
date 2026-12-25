@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { type ServiceCategory } from "../data/services";
+import Reveal from "./Reveal";
 import "./TreatmentsSection.css";
 
 interface ServiceArchItem {
@@ -147,7 +148,7 @@ const ADULT_ITEMS: ServiceArchItem[] = [
   {
     slug: "dentures-and-removable-prosthodontics",
     title: "Dentures & Prosthodontics",
-    image: "/assets/treatments/adult-8-dentures.jpg",
+    image: "/assets/treatments/adult-8-dentures.webp",
     alt: "Smiling senior patient holding dentures at JP Dental Care",
     href: "/services/adult/dentures-and-removable-prosthodontics",
   },
@@ -173,12 +174,13 @@ export default function TreatmentsSection() {
       ([entry]) => {
         if (entry.isIntersecting) {
           el.classList.add("is-visible");
-          observer.disconnect();
+        } else if (entry.intersectionRatio === 0) {
+          el.classList.remove("is-visible");
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -36px 0px",
+        threshold: 0.05,
+        rootMargin: "0px 0px -24px 0px",
       }
     );
 
@@ -219,7 +221,8 @@ export default function TreatmentsSection() {
       <div className="jp-treatments-container">
 
         {/* Section Heading */}
-        <header className="jp-treatments-header">
+        <Reveal variant="up">
+          <header className="jp-treatments-header">
           <h2
             id="jp-treatments-heading"
             className="jp-treatments-title"
@@ -265,6 +268,7 @@ export default function TreatmentsSection() {
             })}
           </div>
         </header>
+        </Reveal>
 
         {/* Treatment Cards */}
         <div
