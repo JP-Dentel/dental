@@ -390,7 +390,7 @@ export default function HeroBanner() {
 
               <div className="jp-hero-stat">
                 <strong className="jp-hero-stat-val jp-hero-stat-val--orange">
-                  9 AM – 6 PM
+                  9 AM – 8 PM
                 </strong>
                 <span className="jp-hero-stat-label">Mon – Sat Timings</span>
               </div>

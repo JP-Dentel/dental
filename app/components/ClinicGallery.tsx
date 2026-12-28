@@ -53,7 +53,10 @@ export default function ClinicGallery() {
       if (!pausedRef.current) {
         positionRef.current -= delta * 0.035;
 
-        if (Math.abs(positionRef.current) >= gallery.scrollWidth / 2) {
+        if (
+          Math.abs(positionRef.current) >=
+          gallery.scrollWidth / 2
+        ) {
           positionRef.current = 0;
         }
 
@@ -79,9 +82,9 @@ export default function ClinicGallery() {
   return (
     <section
       id="gallery"
-      className="w-full scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#ede7fc] via-[#e4dbfa] to-[#dad0f8] py-10"
+      className="w-full scroll-mt-24 overflow-hidden bg-linear-to-b from-[#ede7fc] via-[#e4dbfa] to-[#dad0f8] py-10"
     >
-      <div className="mx-auto max-w-[1180px] px-5">
+      <div className="mx-auto max-w-295 px-5">
 
         {/* Gallery Heading */}
 
@@ -94,22 +97,22 @@ export default function ClinicGallery() {
           </h2>
 
           <p className="jp-sec-subtitle mx-auto max-w-2xl">
-            Take a look inside our clinic and the calm, hygienic environment we
-            have created for children and families.
+            Take a look inside our clinic and the calm, hygienic
+            environment we have created for children and families.
           </p>
         </Reveal>
 
-        {/* Centered Permanent 2 Featured Kids Lounge & Play Zone Photos */}
+        {/* Featured Kids Lounge & Play Zone Photos */}
 
         <Reveal variant="scale" delayMs={80}>
-          <div className="mx-auto mb-7 grid max-w-[940px] grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="mx-auto mb-7 grid max-w-235 grid-cols-1 gap-5 sm:grid-cols-2">
 
             {FEATURED_KIDS_ZONES.map((space) => (
               <article
                 key={space.src}
                 className="overflow-hidden rounded-[10px] border border-[#1C2947]/10 bg-white shadow-[0_10px_28px_rgba(28,41,71,0.07)]"
               >
-                <div className="relative h-[215px] w-full overflow-hidden bg-[#e8f5f7] sm:h-[235px]">
+                <div className="relative h-53.75 w-full overflow-hidden bg-[#e8f5f7] sm:h-58.75">
 
                   <Image
                     src={space.src}
@@ -152,9 +155,9 @@ export default function ClinicGallery() {
           {repeatedPhotos.map((photo, index) => (
             <article
               key={`${photo.src}-${index}`}
-              className="w-[310px] shrink-0 overflow-hidden rounded-[10px] border border-[#1C2947]/10 bg-white shadow-sm sm:w-[350px]"
+              className="w-77.5 shrink-0 overflow-hidden rounded-[10px] border border-[#1C2947]/10 bg-white shadow-sm sm:w-87.5"
             >
-              <div className="relative h-[200px] w-full overflow-hidden bg-[#e8f5f7] sm:h-[215px]">
+              <div className="relative h-50 w-full overflow-hidden bg-[#e8f5f7] sm:h-53.75">
 
                 <Image
                   src={photo.src}

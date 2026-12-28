@@ -42,7 +42,7 @@ const contactItems = [
   {
     id: "hours",
     title: "Working Hours",
-    subtitle: "Mon – Sat: 9:00 AM – 6:00 PM",
+    subtitle: "Mon – Sat: 9:00 AM – 8:00 PM",
     detail: "Morning & evening family slots available",
     link: "#enquiry",
     linkText: "Book a Visit",

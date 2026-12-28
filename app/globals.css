@@ -6,20 +6,19 @@
 ========================================= */
 
 :root {
-
   /* Global Website Colors */
 
-  --background: #F4F9FB;
+  --background: #f4f9fb;
   --foreground: #111111;
 
   /* Brand Colors */
 
-  --jp-navy: #1C2947;
+  --jp-navy: #1c2947;
   --jp-green: #648430;
   --jp-green-bright: #789040;
-  --jp-green-soft: #EEF5E4;
+  --jp-green-soft: #eef5e4;
   --jp-heading: #111111;
-  --jp-muted: #4B5563;
+  --jp-muted: #4b5563;
 
   /* =====================================
      LIGHT BACKGROUNDS FROM LOGO COLORS
@@ -28,61 +27,60 @@
   /* 01. Explore Our Dental Clinic
      Light Lavender */
 
-  --jp-gallery-bg: #F3EFF6;
+  --jp-gallery-bg: #f3eff6;
 
   /* 02. Specialized Care for Every Smile
      Light Teal */
 
-  --jp-treatment-bg: #ECF6F7;
+  --jp-treatment-bg: #ecf6f7;
 
   /* Treatment Bottom Wave */
 
-  --jp-treatment-wave: #DDEFF0;
+  --jp-treatment-wave: #ddeff0;
 
   /* 03. Before & After Smile Gallery
      Light Golden Yellow */
 
-  --jp-before-after-bg: #FCF6E4;
+  --jp-before-after-bg: #fcf6e4;
 
   /* 04. Simple Steps for Healthy Smiles
      Light Mint Green */
 
-  --jp-healthy-bg: #EBF2EE;
+  --jp-healthy-bg: #ebf2ee;
 
   /* 05. Why Families Trust JP Dental Care
      Crisp White Canvas */
 
-  --jp-trust-bg: #FFFFFF;
+  --jp-trust-bg: #ffffff;
 
   /* 06. Smiles & Stories
      Light Aqua */
 
-  --jp-review-bg: #EBF6F7;
+  --jp-review-bg: #ebf6f7;
 
   /* 07. Kids & Pediatric Dental FAQs
      Light Purple */
 
-  --jp-faq-bg: #EFEAF3;
+  --jp-faq-bg: #efeaf3;
 
   /* 08. No Cavity Club
      Light Seafoam Teal */
 
-  --jp-club-bg: #E3F2F3;
+  --jp-club-bg: #e3f2f3;
 
   /* 09. Contact Us
      Pastel Sky Blue */
 
-  --jp-contact-bg: #E0EFF8;
+  --jp-contact-bg: #e0eff8;
 
   /* 10. Appointment and Clinic Location
      Light Golden Cream */
 
-  --jp-appointment-bg: #FEFCF5;
+  --jp-appointment-bg: #fefcf5;
 
   /* Common White Cards */
 
-  --jp-card-bg: #FFFFFF;
-
+  --jp-card-bg: #ffffff;
 }
 
 /* =========================================
@@ -141,11 +139,8 @@ h6 {
   will-change: opacity, transform;
 
   transition:
-    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1)
-    var(--reveal-delay, 0ms),
-
-    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1)
-    var(--reveal-delay, 0ms);
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .jp-reveal--up {
@@ -167,11 +162,8 @@ h6 {
 .jp-reveal--pop {
   transform: translate3d(0, 32px, 0) scale(0.88);
   transition:
-    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1)
-    var(--reveal-delay, 0ms),
-
-    transform 0.78s cubic-bezier(0.34, 1.35, 0.64, 1)
-    var(--reveal-delay, 0ms);
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.78s cubic-bezier(0.34, 1.35, 0.64, 1) var(--reveal-delay, 0ms);
 }
 
 .jp-reveal.is-revealed {
@@ -180,13 +172,11 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .jp-reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-
 }
 
 /* =========================================
@@ -314,8 +304,7 @@ h6 {
   inset: 0;
   z-index: 0;
 
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jp-vm-blob-halo--vision {
@@ -346,8 +335,7 @@ h6 {
   overflow: hidden;
   background: #e8f3ee;
 
-  box-shadow:
-    0 16px 36px rgba(28, 41, 71, 0.15);
+  box-shadow: 0 16px 36px rgba(28, 41, 71, 0.15);
 }
 
 .jp-vm-blob--vision {
@@ -365,8 +353,7 @@ h6 {
   object-position: center;
   display: block;
 
-  transition:
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jp-vm-row:hover .jp-vm-img {
@@ -411,7 +398,6 @@ h6 {
 /* Vision and Mission Responsive */
 
 @media (max-width: 900px) {
-
   .jp-vm-shell {
     padding: 32px 0 38px;
   }
@@ -452,7 +438,6 @@ h6 {
   .jp-vm-text {
     text-align: center;
   }
-
 }
 
 /* =========================================
@@ -533,9 +518,7 @@ h6 {
   margin: 0 auto;
   overflow: hidden;
 
-  border-radius:
-    48% 48% 24px 24px
-    / 39% 39% 24px 24px;
+  border-radius: 48% 48% 24px 24px / 39% 39% 24px 24px;
 
   transition: background-color 500ms ease;
 }
@@ -546,8 +529,7 @@ h6 {
   height: auto;
   overflow: visible;
 
-  animation:
-    pg-illustration-float 4s ease-in-out infinite;
+  animation: pg-illustration-float 4s ease-in-out infinite;
 }
 
 /* Visual Title */
@@ -560,8 +542,7 @@ h6 {
   line-height: 1.15;
   letter-spacing: -0.03em;
 
-  animation:
-    pg-step-reveal 360ms ease both;
+  animation: pg-step-reveal 360ms ease both;
 }
 
 /* Navigation Buttons */
@@ -636,8 +617,7 @@ h6 {
   border-radius: inherit;
   background: #0e8e97;
 
-  transition:
-    width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pg-step-counter {
@@ -669,8 +649,7 @@ h6 {
 .pg-accordion-trigger {
   display: grid;
 
-  grid-template-columns:
-    42px minmax(0, 1fr) 24px;
+  grid-template-columns: 42px minmax(0, 1fr) 24px;
 
   align-items: center;
   width: 100%;
@@ -698,11 +677,8 @@ h6 {
   transition: color 180ms ease;
 }
 
-.pg-accordion-trigger[aria-expanded="true"]
-.pg-accordion-number,
-
-.pg-accordion-trigger[aria-expanded="true"]
-.pg-accordion-indicator {
+.pg-accordion-trigger[aria-expanded="true"] .pg-accordion-number,
+.pg-accordion-trigger[aria-expanded="true"] .pg-accordion-indicator {
   color: #0e8e97;
 }
 
@@ -753,7 +729,6 @@ h6 {
 ========================================= */
 
 @keyframes pg-illustration-float {
-
   0%,
   100% {
     transform: translateY(0);
@@ -762,11 +737,9 @@ h6 {
   50% {
     transform: translateY(-9px);
   }
-
 }
 
 @keyframes pg-step-reveal {
-
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -776,11 +749,9 @@ h6 {
     opacity: 1;
     transform: translateY(0);
   }
-
 }
 
 @keyframes pg-photo-fade {
-
   from {
     opacity: 0;
   }
@@ -788,7 +759,6 @@ h6 {
   to {
     opacity: 1;
   }
-
 }
 
 /* =========================================
@@ -796,7 +766,6 @@ h6 {
 ========================================= */
 
 @media (max-width: 900px) {
-
   .parents-guide-section {
     padding: 64px 24px 72px;
   }
@@ -810,8 +779,7 @@ h6 {
   }
 
   .pg-accordion-trigger {
-    grid-template-columns:
-      38px minmax(0, 1fr) 20px;
+    grid-template-columns: 38px minmax(0, 1fr) 20px;
 
     gap: 8px;
     font-size: 17px;
@@ -821,7 +789,6 @@ h6 {
     padding-left: 46px;
     padding-right: 20px;
   }
-
 }
 
 /* =========================================
@@ -829,7 +796,6 @@ h6 {
 ========================================= */
 
 @media (max-width: 680px) {
-
   .parents-guide-section {
     padding: 52px 20px 60px;
   }
@@ -867,7 +833,6 @@ h6 {
     max-width: 390px;
     margin: 24px auto 0;
   }
-
 }
 
 /* =========================================
@@ -875,15 +840,13 @@ h6 {
 ========================================= */
 
 @media (max-width: 420px) {
-
   .parents-guide-section {
     padding-right: 16px;
     padding-left: 16px;
   }
 
   .pg-accordion-trigger {
-    grid-template-columns:
-      36px minmax(0, 1fr) 18px;
+    grid-template-columns: 36px minmax(0, 1fr) 18px;
 
     padding: 18px 0;
     font-size: 16px;
@@ -896,7 +859,6 @@ h6 {
   .pg-accordion-panel {
     padding: 0 22px 20px 44px;
   }
-
 }
 
 /* =========================================
@@ -904,7 +866,6 @@ h6 {
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .pg-arch,
   .pg-nav-button,
   .pg-progress-fill,
@@ -919,7 +880,6 @@ h6 {
   .pg-description {
     animation: none;
   }
-
 }
 
 /* =========================================
@@ -967,20 +927,17 @@ h6 {
 /* Mobile Image Responsive */
 
 @media (max-width: 768px) {
-
   .parents-guide-section .pg-step-image {
     width: 80%;
     height: 80%;
     max-width: 260px;
     max-height: 260px;
   }
-
 }
 
 /* Parents Guide Single Line Heading */
 
 @media (min-width: 1200px) {
-
   .parents-guide-section .parents-guide-heading {
     width: 100%;
     max-width: 100%;
@@ -994,15 +951,12 @@ h6 {
     letter-spacing: -1px;
     text-align: center;
   }
-
 }
 
 @media (max-width: 1199px) {
-
   .parents-guide-section .parents-guide-heading h2 {
     white-space: normal;
   }
-
 }
 
 /* =========================================
@@ -1010,7 +964,6 @@ h6 {
 ========================================= */
 
 @media (min-width: 1024px) {
-
   .parents-guide-section {
     padding-bottom: 35px;
   }
@@ -1066,9 +1019,8 @@ h6 {
   }
 
   .pg-accordion-item:last-child {
-    border-bottom: 1px solid #D6D6D6;
+    border-bottom: 1px solid #d6d6d6;
   }
-
 }
 
 /* =========================================
@@ -1076,8 +1028,8 @@ h6 {
 ========================================= */
 
 header .jp-social-link {
-  background: #1C2947;
-  color: #FFFFFF;
+  background: #1c2947;
+  color: #ffffff;
   cursor: pointer;
 
   transition:
@@ -1088,18 +1040,17 @@ header .jp-social-link {
 
 header .jp-social-link:hover,
 header .jp-social-link:focus-visible {
-  background: #E8622C !important;
-  border-color: #E8622C !important;
-  color: #FFFFFF !important;
+  background: #e8622c !important;
+  border-color: #e8622c !important;
+  color: #ffffff !important;
 
   transform: translateY(-3px);
 
-  box-shadow:
-    0 6px 15px rgba(232, 98, 44, 0.3);
+  box-shadow: 0 6px 15px rgba(232, 98, 44, 0.3);
 }
 
 header .jp-social-link svg {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 /* =========================================
@@ -1108,7 +1059,6 @@ header .jp-social-link svg {
 ========================================= */
 
 @media (min-width: 1024px) {
-
   #doctors {
     position: relative;
     width: 100%;
@@ -1119,7 +1069,7 @@ header .jp-social-link svg {
     display: flex;
     align-items: flex-start;
 
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     scroll-margin-top: 100px;
   }
 
@@ -1227,7 +1177,6 @@ header .jp-social-link svg {
     padding: 12px 26px !important;
     font-size: 15px !important;
   }
-
 }
 
 /* =========================================
@@ -1235,7 +1184,6 @@ header .jp-social-link svg {
 ========================================= */
 
 @media (min-width: 1024px) and (max-height: 800px) {
-
   #doctors > .relative.z-10 {
     padding-top: 18px !important;
     padding-bottom: 18px !important;
@@ -1274,7 +1222,6 @@ header .jp-social-link svg {
   #doctors .flex-wrap + div {
     margin-top: 14px !important;
   }
-
 }
 
 /* =========================================
@@ -1316,21 +1263,19 @@ header .jp-social-link svg {
 #services .jp-arch-card.is-featured {
   background: var(--jp-card-bg) !important;
 
-  border: 1px solid #E8EDF2 !important;
+  border: 1px solid #e8edf2 !important;
 
-  box-shadow:
-    0 8px 24px rgba(28, 41, 71, 0.06);
+  box-shadow: 0 8px 24px rgba(28, 41, 71, 0.06);
 }
 
 /* Treatment Hover Effect */
 
 #services .jp-arch-card:hover,
 #services .jp-arch-card.is-featured:hover {
-  background: #FFFFFF !important;
-  border-color: #D6E4EE !important;
+  background: #ffffff !important;
+  border-color: #d6e4ee !important;
 
-  box-shadow:
-    0 14px 32px rgba(28, 41, 71, 0.12);
+  box-shadow: 0 14px 32px rgba(28, 41, 71, 0.12);
 }
 
 /* Treatment Heading */
@@ -1342,20 +1287,20 @@ header .jp-social-link svg {
 /* Treatment Description */
 
 #services .jp-arch-card .jp-arch-desc {
-  color: #4B5563 !important;
+  color: #4b5563 !important;
 }
 
 /* Treatment Image Border */
 
 #services .jp-arch-card .jp-arch-circle {
-  border-color: #F1F5F9 !important;
+  border-color: #f1f5f9 !important;
 }
 
 /* Treatment Arrow */
 
 #services .jp-arch-card .jp-arch-arrow {
-  background: #1C2947 !important;
-  border-color: #FFFFFF !important;
+  background: #1c2947 !important;
+  border-color: #ffffff !important;
 }
 
 /* Treatment Arrow Hover */
@@ -1391,8 +1336,6 @@ header .jp-social-link svg {
   background: var(--jp-trust-bg) !important;
 }
 
-
-
 /* =========================================
    06. SMILES & STORIES
    LIGHT AQUA
@@ -1405,8 +1348,8 @@ header .jp-social-link svg {
 /* Google Reviews Button */
 
 #review .jp-reviews-summary-card {
-  background: #FFFFFF;
-  border: 1px solid #E3EEEE;
+  background: #ffffff;
+  border: 1px solid #e3eeee;
 }
 
 /* Existing pastel review cards remain unchanged */
@@ -1470,7 +1413,6 @@ header .jp-social-link svg {
 /* Mobile Width Correction */
 
 @media (max-width: 768px) {
-
   html,
   html,
   body {
@@ -1504,8 +1446,7 @@ header .jp-social-link svg {
   p {
     overflow-wrap: break-word;
   }
-
-}/* Direct contact navigation - header spacing */
+} /* Direct contact navigation - header spacing */
 
 #contact-us {
   scroll-margin-top: 110px;
@@ -1515,4 +1456,102 @@ header .jp-social-link svg {
   #contact-us {
     scroll-margin-top: 90px;
   }
+}
+
+/* Seamless infinite right-to-left carousel for Oral Habit Guidance & Appliances */
+.jp-habit-carousel-track {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  animation: jpHabitCarousel 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.jp-habit-slide {
+  position: relative;
+  flex: 0 0 33.3333%;
+  width: 33.3333%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.jp-habit-slide-img {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jp-habit-slide-img--right {
+  right: 0;
+  object-position: right center;
+}
+
+.jp-habit-slide-img--left {
+  left: 0;
+  object-position: left center;
+}
+
+@keyframes jpHabitCarousel {
+  0%,
+  37.5% {
+    transform: translateX(-66.6667%);
+  }
+  50%,
+  87.5% {
+    transform: translateX(-33.3333%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-habit-carousel-track {
+    animation: none;
+    transform: translateX(-66.6667%);
+  }
+}
+
+/* Full-circle framing & raised Before/After labels for Tongue-Tie card */
+.jp-arch-img--tongue-zoom {
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  transform: none !important;
+}
+
+.jp-tongue-inner-labels {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18% - 9px);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.jp-tongue-inner-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: clamp(9.5px, 0.8vw, 11px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(28, 41, 71, 0.16);
+}
+
+.jp-tongue-inner-pill--before {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1c2947;
+  border: 1px solid #088890;
+}
+
+.jp-tongue-inner-pill--after {
+  background: #088890;
+  color: #ffffff;
 }

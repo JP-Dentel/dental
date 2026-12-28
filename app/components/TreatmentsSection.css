@@ -751,4 +751,39 @@
 
 .jp-treatments-wave-fill {
   background: #EAF4FA !important;
+}/* Kids Treatment Card Order — Mobile Only */
+
+@media (max-width: 767px) {
+
+  .jp-arch-card[href="/services/kids/pediatric-checkups-fluoride-care"] {
+    order: 1;
+  }
+
+  .jp-arch-card[href="/services/kids/pit-and-fissure-sealants"] {
+    order: 2;
+  }
+
+  .jp-arch-card[href="/services/kids/baby-tooth-pulp-therapy"] {
+    order: 3;
+  }
+
+  .jp-arch-card[href="/services/kids/space-maintainers-growth-guidance"] {
+    order: 4;
+  }
+
+  .jp-arch-card[href="/services/kids/laser-tongue-lip-tie-release"] {
+    order: 5;
+  }
+
+  .jp-arch-card[href="/services/kids/sedation-special-needs-dentistry"] {
+    order: 6;
+  }
+
+  .jp-arch-card[href="/services/kids/pediatric-fillings-and-crowns"] {
+    order: 7;
+  }
+
+  .jp-arch-card[href="/services/kids/habit-breaking-appliances"] {
+    order: 8;
+  }
 }

@@ -162,18 +162,38 @@ export default function ServiceDetailView({
               </div>
             </div>
 
-            <div className="jp-sd-hero-media">
-
-              <Image
-                src={service.image}
-                alt={service.imageAlt}
-                fill
-                sizes="(max-width: 900px) 100vw, 540px"
-                quality={95}
-                priority
-                className="jp-sd-hero-img"
-              />
-
+            <div
+              className="jp-sd-hero-media"
+              style={
+                service.image.includes("kids-6-habit-care") ||
+                service.image.includes("kids-3-fillings")
+                  ? { aspectRatio: "auto", background: "transparent" }
+                  : undefined
+              }
+            >
+              {service.image.includes("kids-6-habit-care") ||
+              service.image.includes("kids-3-fillings") ? (
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
+              ) : (
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 540px"
+                  quality={95}
+                  priority
+                  className="jp-sd-hero-img"
+                />
+              )}
             </div>
           </div>
         </div>

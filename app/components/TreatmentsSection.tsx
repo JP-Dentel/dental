@@ -46,13 +46,6 @@ const KIDS_ITEMS: ServiceArchItem[] = [
     href: "/services/kids/pit-and-fissure-sealants",
   },
   {
-    slug: "pediatric-fillings-and-crowns",
-    title: "Pediatric Fillings & Crowns",
-    image: "/assets/treatments/kids-3-fillings.webp",
-    alt: "Happy Indian boy smiling with healthy bright teeth in dental chair",
-    href: "/services/kids/pediatric-fillings-and-crowns",
-  },
-  {
     slug: "baby-tooth-pulp-therapy",
     title: "Pulp Therapy for Baby Teeth",
     image: "/assets/treatments/kids-4-pulpectomy.webp",
@@ -61,12 +54,11 @@ const KIDS_ITEMS: ServiceArchItem[] = [
     accent: true,
   },
   {
-    slug: "space-maintainers-growth-guidance",
-    title: "Space Maintainers & Growth Guidance",
-    image: "/assets/treatments/kids-5-space-maintainer.webp",
-    alt: "Indian orthodontist guiding preteen boy on tooth alignment model",
-    href: "/services/kids/space-maintainers-growth-guidance",
-    accent: true,
+    slug: "pediatric-fillings-and-crowns",
+    title: "Pediatric Fillings & Crowns",
+    image: "/assets/treatments/kids-3-fillings.webp",
+    alt: "Happy Indian boy smiling with healthy bright teeth in dental chair",
+    href: "/services/kids/pediatric-fillings-and-crowns",
   },
   {
     slug: "habit-breaking-appliances",
@@ -74,6 +66,14 @@ const KIDS_ITEMS: ServiceArchItem[] = [
     image: "/assets/treatments/kids-6-habit-care.webp",
     alt: "Smiling Indian child with mother and pediatric dentist learning healthy dental habits",
     href: "/services/kids/habit-breaking-appliances",
+  },
+  {
+    slug: "space-maintainers-growth-guidance",
+    title: "Space Maintainers & Growth Guidance",
+    image: "/assets/treatments/kids-5-space-maintainer.webp",
+    alt: "Indian orthodontist guiding preteen boy on tooth alignment model",
+    href: "/services/kids/space-maintainers-growth-guidance",
+    accent: true,
   },
   {
     slug: "laser-tongue-lip-tie-release",
@@ -315,14 +315,118 @@ export default function TreatmentsSection() {
                 }}
               >
                 <div className="jp-arch-circle">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 640px) 70vw, (max-width: 1120px) 38vw, 240px"
-                    quality={95}
-                    className="jp-arch-img"
-                  />
+                  {item.slug === "pediatric-fillings-and-crowns" ? (
+                    <div
+                      className="jp-habit-carousel-track"
+                      role="img"
+                      aria-label={item.alt}
+                    >
+                      <div className="jp-habit-slide">
+                        <svg
+                          viewBox="865 0 842 506"
+                          preserveAspectRatio="xMidYMid slice"
+                          style={{ width: "100%", height: "100%", display: "block" }}
+                          aria-hidden="true"
+                        >
+                          <image
+                            href={item.image}
+                            x="0"
+                            y="0"
+                            width="1707"
+                            height="506"
+                          />
+                        </svg>
+                      </div>
+                      <div className="jp-habit-slide">
+                        <svg
+                          viewBox="0 0 842 506"
+                          preserveAspectRatio="xMidYMid slice"
+                          style={{ width: "100%", height: "100%", display: "block" }}
+                          aria-hidden="true"
+                        >
+                          <image
+                            href={item.image}
+                            x="0"
+                            y="0"
+                            width="1707"
+                            height="506"
+                          />
+                        </svg>
+                      </div>
+                      <div className="jp-habit-slide">
+                        <svg
+                          viewBox="865 0 842 506"
+                          preserveAspectRatio="xMidYMid slice"
+                          style={{ width: "100%", height: "100%", display: "block" }}
+                          aria-hidden="true"
+                        >
+                          <image
+                            href={item.image}
+                            x="0"
+                            y="0"
+                            width="1707"
+                            height="506"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  ) : item.slug === "habit-breaking-appliances" ? (
+                    <div
+                      className="jp-habit-carousel-track"
+                      role="img"
+                      aria-label={item.alt}
+                    >
+                      <div className="jp-habit-slide">
+                        <img
+                          src={item.image}
+                          alt=""
+                          className="jp-habit-slide-img jp-habit-slide-img--right"
+                        />
+                      </div>
+                      <div className="jp-habit-slide">
+                        <img
+                          src={item.image}
+                          alt=""
+                          className="jp-habit-slide-img jp-habit-slide-img--left"
+                        />
+                      </div>
+                      <div className="jp-habit-slide">
+                        <img
+                          src={item.image}
+                          alt=""
+                          className="jp-habit-slide-img jp-habit-slide-img--right"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 640px) 70vw, (max-width: 1120px) 38vw, 240px"
+                      quality={95}
+                      className={`jp-arch-img${
+                        item.slug === "laser-tongue-lip-tie-release"
+                          ? " jp-arch-img--tongue-zoom"
+                          : ""
+                      }`}
+                      style={
+                        item.slug === "crowns-and-bridges"
+                          ? { objectFit: "cover", objectPosition: "left center" }
+                          : undefined
+                      }
+                    />
+                  )}
+                  {item.slug === "laser-tongue-lip-tie-release" && (
+                    <div className="jp-tongue-inner-labels" aria-hidden="true">
+                      <span className="jp-tongue-inner-pill jp-tongue-inner-pill--before">
+                        Before
+                      </span>
+                      <span className="jp-tongue-inner-pill jp-tongue-inner-pill--after">
+                        After
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Arrow Button */}
