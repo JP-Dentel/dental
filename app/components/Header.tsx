@@ -60,7 +60,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: "review",
-    label: "Review",
+    label: "Reviews",
     href: "/#review",
     tone: "gold",
   },
