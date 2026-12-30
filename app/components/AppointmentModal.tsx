@@ -174,6 +174,7 @@ export default function AppointmentModal() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitted) return;
 
     const isChild = form.bookingFor === "Child";
     const formattedDate = formatDisplayDate(form.preferredDate);
