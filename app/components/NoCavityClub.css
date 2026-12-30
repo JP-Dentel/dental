@@ -10,7 +10,7 @@
   overflow: hidden;
   box-sizing: border-box;
   padding: 28px 24px 38px;
-  background: var(--jp-club-bg, #E3F2F3) !important;
+  background: var(--jp-club-bg, #e3f2f3) !important;
   scroll-margin-top: 96px;
   font-family: var(--font-body, sans-serif);
 }
@@ -295,9 +295,7 @@
   aspect-ratio: 4 / 5;
   z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(
-    0 3px 3px rgba(165, 116, 10, 0.15)
-  );
+  filter: drop-shadow(0 3px 3px rgba(165, 116, 10, 0.15));
 }
 
 .ncc-award-svg {
@@ -346,19 +344,11 @@
 }
 
 .ncc-step-teal {
-  background: linear-gradient(
-    145deg,
-    #14c8bb,
-    #009c94
-  );
+  background: linear-gradient(145deg, #14c8bb, #009c94);
 }
 
 .ncc-step-orange {
-  background: linear-gradient(
-    145deg,
-    #ffae24,
-    #ff7809
-  );
+  background: linear-gradient(145deg, #ffae24, #ff7809);
 }
 
 /* DOTTED CURVED CONNECTORS */
@@ -548,7 +538,7 @@
   .ncc-champion:hover {
     transform: none;
   }
-}/* ==========================================
+} /* ==========================================
    NO CAVITY CLUB - SINGLE SCREEN LAYOUT
 ========================================== */
 
@@ -692,7 +682,6 @@
 ========================================== */
 
 @media (min-width: 1025px) and (max-height: 800px) {
-
   #no-cavity-club.ncc-section {
     padding: 12px 24px 78px;
   }
@@ -729,7 +718,6 @@
 ========================================== */
 
 @media (min-width: 769px) and (max-width: 1024px) {
-
   .ncc-champion {
     flex: 0 0 calc((100% - 72px) / 5);
     max-width: none;
@@ -753,7 +741,6 @@
 ========================================== */
 
 @media (max-width: 768px) {
-
   #no-cavity-club.ncc-section {
     min-height: calc(100svh - 80px);
     padding: 16px 12px 20px;
@@ -884,7 +871,6 @@
 /* Extra Small Mobile */
 
 @media (max-width: 360px) {
-
   .ncc-title {
     font-size: 28px;
   }
@@ -904,7 +890,7 @@
   .ncc-step p {
     font-size: 10px;
   }
-}/* ==========================================
+} /* ==========================================
    NO CAVITY CLUB - REAL CLINIC STEP IMAGES
 ========================================== */
 
@@ -1031,7 +1017,6 @@
 ========================================== */
 
 @media (min-width: 1025px) {
-
   #no-cavity-club.ncc-section {
     min-height: calc(100svh - 80px);
     padding: 16px 24px 86px;
@@ -1052,7 +1037,6 @@
   #no-cavity-club .ncc-champion {
     max-width: clamp(100px, 19svh, 155px);
   }
-
 }
 
 /* ==========================================
@@ -1060,7 +1044,6 @@
 ========================================== */
 
 @media (min-width: 1025px) and (max-height: 800px) {
-
   #no-cavity-club.ncc-section {
     padding: 12px 24px 78px;
   }
@@ -1098,7 +1081,6 @@
     left: calc(50% + 110px);
     width: max(0px, calc(100% - 195px));
   }
-
 }
 
 /* ==========================================
@@ -1106,7 +1088,6 @@
 ========================================== */
 
 @media (min-width: 769px) and (max-width: 1024px) {
-
   #no-cavity-club .ncc-step-image {
     max-width: 200px;
     height: 110px;
@@ -1123,7 +1104,6 @@
   #no-cavity-club .ncc-step p {
     font-size: 13px;
   }
-
 }
 
 /* ==========================================
@@ -1131,7 +1111,6 @@
 ========================================== */
 
 @media (max-width: 768px) {
-
   #no-cavity-club.ncc-section {
     min-height: calc(100svh - 80px);
     padding: 15px 12px 66px;
@@ -1196,7 +1175,6 @@
   #no-cavity-club .ncc-step-connector {
     display: none;
   }
-
 }
 
 /* ==========================================
@@ -1204,7 +1182,6 @@
 ========================================== */
 
 @media (max-width: 360px) {
-
   #no-cavity-club .ncc-step-image {
     height: 65px;
   }
@@ -1216,8 +1193,7 @@
   #no-cavity-club .ncc-step p {
     font-size: 11px;
   }
-
-}/* =========================================
+} /* =========================================
    DESKTOP - PRESERVE EXISTING DESIGN
 ========================================= */
 
@@ -1234,7 +1210,6 @@
 ========================================= */
 
 @media screen and (max-width: 767px) {
-
   /* Main Section */
 
   #no-cavity-club {
@@ -1558,7 +1533,6 @@
 ========================================= */
 
 @keyframes ncc-mobile-loop {
-
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -1566,26 +1540,20 @@
   100% {
     transform: translate3d(-50%, 0, 0);
   }
-
 }
 
 /* Pause when using a desktop mouse on a
    mobile-sized viewport */
 
-@media (max-width: 767px) and (hover: hover)
-  and (pointer: fine) {
-
+@media (max-width: 767px) and (hover: hover) and (pointer: fine) {
   .ncc-champions:hover .ncc-champions-track {
     animation-play-state: paused;
   }
-
 }
 
 /* Reduced Motion Accessibility */
 
-@media (max-width: 767px)
-  and (prefers-reduced-motion: reduce) {
-
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   .ncc-champions {
     overflow-x: auto;
   }
@@ -1599,8 +1567,7 @@
   .ncc-champions-track .ncc-champion-copy {
     display: none;
   }
-
-}/* =========================================
+} /* =========================================
    SMILE CHAMPIONS IMAGE HEIGHT CORRECTION
 ========================================= */
 
@@ -1625,7 +1592,6 @@
 ========================================= */
 
 @media screen and (max-width: 767px) {
-
   #no-cavity-club .ncc-photo-frame {
     width: var(--ncc-photo-size, calc((100vw - 48px) / 3));
     height: var(--ncc-photo-size, calc((100vw - 48px) / 3));
@@ -1643,5 +1609,13 @@
     height: 100%;
     object-fit: cover;
   }
-
 }
+
+/* Progressive blur-to-clear & visibility reveal driven by mobile FAQ steps */
+@media (max-width: 767px) {
+  .ncc-section {
+    filter: blur(var(--ncc-mobile-blur, 0px));
+    transition: filter 500ms ease-in-out;
+  }
+}
+

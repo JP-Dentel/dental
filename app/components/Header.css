@@ -718,3 +718,70 @@
     box-shadow: 0 10px 30px rgba(32, 40, 72, 0.08);
   }
 }
+
+/* ==========================================================================
+   Mobile Nested Accordion Categories
+   ========================================================================== */
+
+.jp-drawer-subcat-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(28, 41, 71, 0.04);
+  color: #1c2947;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.jp-drawer-subcat.is-expanded .jp-drawer-subcat-btn {
+  background: rgba(8, 136, 144, 0.09);
+  color: #088890;
+}
+
+.jp-drawer-subcat-chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.jp-drawer-subcat-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.jp-drawer-sublist-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
+}
+
+.jp-drawer-sublist-wrap.is-expanded {
+  grid-template-rows: 1fr;
+}
+
+.jp-drawer-sublist-wrap > .jp-drawer-sublist {
+  overflow: hidden;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.jp-drawer-sublist-wrap.is-expanded > .jp-drawer-sublist {
+  padding-top: 6px;
+}
+
+/* Mobile Drawer Scroll Containment */
+.jp-drawer-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}

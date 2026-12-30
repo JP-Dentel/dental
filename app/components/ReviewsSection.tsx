@@ -27,26 +27,26 @@ interface PatientReview {
 const REVIEWS: PatientReview[] = [
   {
     id: "rev-1",
-    name: "Priya Karthikeyan",
-    initials: "PK",
-    relation: "Parent of 5-year-old",
-    treatment: "Pediatric Checkup",
+    name: "Dhanalakshmi G",
+    initials: "DG",
+    relation: "Dental Implants",
+    treatment: "Dental Checkup",
     rating: 5,
-    date: "2 weeks ago",
+    date: "2 days ago",
     quote:
-      "My daughter used to be terrified of dental clinics, but the doctor explained every step playfully and calmly. She walked out smiling and excited for her next checkup.",
+      "Good service. Very happy with the treatment. Thank you sir!😇",
     avatarTone: "teal",
   },
   {
     id: "rev-2",
-    name: "Aravind Subramanian",
-    initials: "AS",
-    relation: "Family Patient",
-    treatment: "Preventive Care",
+    name: "Dhinesh Brammanathan",
+    initials: "DB",
+    relation: "Local Guide",
+    treatment: "Restorative Care",
     rating: 5,
-    date: "1 month ago",
+    date: "2 days ago",
     quote:
-      "Spotlessly clean clinic with zero wait time. They took the time to show us X-rays clearly and suggested only what was genuinely needed for our whole family.",
+      "Excellent dental clinic with a friendly and professional team. Satisfied with the treatment and overall experience. Highly recommended.",
     avatarTone: "navy",
   },
   {

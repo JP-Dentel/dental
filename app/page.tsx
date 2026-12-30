@@ -37,7 +37,7 @@ const WHY_AND_TECH_POINTS: WhyTrustPoint[] = [
     titleColorClass: "text-white",
     descColorClass: "text-white/90",
     iconColorClass: "text-[#74E8C4]",
-    curveColorClass: "text-white/[0.08]",
+    curveColorClass: "text-white/8",
   },
   {
     icon: "child",
@@ -250,7 +250,19 @@ export default function Home() {
       {/* 2. Meet Our Doctor (Clean White Background) */}
       <DoctorSection />
 
-      <SectionWave topBg="#ffffff" bottomBg="var(--jp-gallery-bg)" />
+      <div
+        className="pointer-events-none relative z-20"
+        style={{
+          marginTop: "calc(-1 * clamp(44px, 5.2vw, 72px) + 2px)",
+        }}
+      >
+        <SectionWave topBg="transparent" bottomBg="var(--jp-gallery-bg)" />
+        <div
+          aria-hidden="true"
+          className="h-1 w-full"
+          style={{ backgroundColor: "var(--jp-gallery-bg)", marginTop: "-1px" }}
+        />
+      </div>
 
       {/* 3. Explore Our Dental Clinic (Centered Placeholders + Full-Width Scroll) */}
       <ClinicGallery />
