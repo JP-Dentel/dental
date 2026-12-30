@@ -591,7 +591,7 @@
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1400px) {
+@media (max-width: 1440px) {
   .jp-nav {
     gap: 2px;
     padding: 0 6px;
@@ -602,16 +602,21 @@
   }
 
   .jp-nav-label {
-    font-size: 14px;
+    gap: 5px;
+    font-size: 13.5px;
   }
 
   .jp-right-section {
     padding: 8px 16px 8px 8px;
     gap: 10px;
   }
+
+  .jp-header-socials {
+    padding-right: 10px;
+  }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1340px) {
   .jp-nav {
     gap: 2px;
     padding: 0 6px;

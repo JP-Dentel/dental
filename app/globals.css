@@ -53,6 +53,11 @@
 
   --jp-trust-bg: #ffffff;
 
+  /* 05b. Dental Blogs & Smile Guides
+     Soft Lavender */
+
+  --jp-blog-bg: #f6f3fc;
+
   /* 06. Smiles & Stories
      Light Aqua */
 
@@ -106,6 +111,7 @@ html {
   min-height: 100%;
   margin: 0;
   padding: 0;
+  overflow-x: clip;
 }
 
 body {
@@ -115,6 +121,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
 }
 
 h1,

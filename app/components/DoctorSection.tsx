@@ -231,7 +231,8 @@ export default function DoctorSection() {
                   }}
                 >
                   Dedicated to calm, pain-free dentistry for
-                  infants, children, parents, and seniors &mdash;
+                  infants, children, parents, and seniors in{" "}
+                  {CLINIC_INFO.city}, {CLINIC_INFO.district} &mdash;
                   combining gentle communication with modern
                   clinical equipment and hospital-grade
                   sterilization.

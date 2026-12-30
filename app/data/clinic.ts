@@ -1,9 +1,16 @@
 export const CLINIC_INFO = {
   name: "JP Dental Care",
+  siteUrl: "https://jpdentalcare.in",
   tagline: "Family & Pediatric Dentistry",
   city: "Paramathi Velur",
+  locality: "Velur",
+  district: "Namakkal",
   state: "Tamil Nadu",
-  fullLocation: "Paramathi Velur, Tamil Nadu",
+  postalCode: "638182",
+  country: "IN",
+  streetAddress: "Sakthi Nagar St, Paramathi",
+  address: "Sakthi Nagar St, Paramathi, Velur, Tamil Nadu 638182",
+  fullLocation: "Paramathi Velur, Namakkal, Tamil Nadu",
   rating: "4.9",
   reviewSource: "Google Reviews",
   googleMapsEmbedUrl:
@@ -13,17 +20,23 @@ export const CLINIC_INFO = {
   googleProfileUrl:
     "https://www.google.com/maps/search/?api=1&query=11.110743589059243,78.00452567504671",
   timings: "Mon – Sat: 9:30 AM – 8:30 PM",
+  timingsShort: "9:30 AM – 8:30 PM",
   emergencyNote: "Same-day emergency toothache & dental trauma priority slots",
-  // Clinic phone & WhatsApp numbers
   // Clinic phone & WhatsApp numbers
   phone: "+91 7810018012",
   phoneHref: "tel:+917810018012",
   whatsappHref: "https://wa.me/917810018012",
+  social: {
+    instagram: "https://www.instagram.com/jp_pediatric_dental_care/reels/",
+    youtube: "https://www.youtube.com/@JPpediatricdentalcare",
+    facebook:
+      "https://www.facebook.com/profile.php?id=61597852014090&sk=reels_tab",
+  },
   doctor: {
     name: "Dr. J. Parthipann",
-    qualification: "MDS .  Pediatric and Preventive Dentist",
+    qualification: "MDS · Pediatric and Preventive Dentist",
     councilBadge: "Dental Council Registered",
     experienceBadge: "Family & Pediatric Specialist",
-    bio: "Dedicated to calm, pain-free dentistry for infants, children, parents, and seniors — combining gentle communication with modern clinical equipment and hospital-grade sterilization.",
+    bio: "Dedicated to calm, pain-free dentistry for infants, children, parents, and seniors in Paramathi Velur, Namakkal — combining gentle communication with modern clinical equipment and hospital-grade sterilization.",
   },
 };

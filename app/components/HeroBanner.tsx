@@ -20,19 +20,19 @@ const SLIDES: BannerSlide[] = [
   {
     id: "care",
     image: "/assets/hero-doctor-suite.webp",
-    alt: "Dr. Parthipan in the pediatric & family dental suite at JP Dental Care",
-    leadTitle: "Gentle Care for Every",
-    accentTitle: "Bright Smile",
+    alt: "Dr. J. Parthipann in the pediatric & family dental suite at JP Dental Care, Paramathi Velur, Namakkal",
+    leadTitle: "Pediatric & Family Dentist in",
+    accentTitle: "Paramathi Velur",
     description:
-      "Comprehensive, painless dental treatments for children, parents, and seniors in a calm, hygienic clinical suite.",
+      "Gentle, pain-free dental care for children, parents, and seniors across Paramathi Velur and Namakkal — from kids check-ups to root canals, braces, aligners, and implants.",
   },
   {
     id: "clinic",
     image: "/assets/hero-clinic-reception.webp",
-    alt: "JP Dental Care welcoming reception and waiting lounge",
+    alt: "JP Dental Care welcoming reception lounge in Paramathi Velur, Namakkal",
     leadTitle: "Family & Pediatric",
     accentTitle: "Dental Care",
-    description: `Gentle, pain-free dentistry in ${CLINIC_INFO.city} for children, parents, and seniors — combining modern clinical technology with calm, unhurried hospitality.`,
+    description: `Gentle, pain-free dentistry in ${CLINIC_INFO.city}, ${CLINIC_INFO.district} for children, parents, and seniors — combining modern clinical technology with calm, unhurried hospitality.`,
   },
 ];
 
@@ -291,7 +291,7 @@ export default function HeroBanner() {
                 aria-hidden="true"
               />
               <span>
-                Welcome to {CLINIC_INFO.name}
+                {CLINIC_INFO.name} • {CLINIC_INFO.city}, {CLINIC_INFO.district}
               </span>
             </div>
 
@@ -390,7 +390,7 @@ export default function HeroBanner() {
 
               <div className="jp-hero-stat">
                 <strong className="jp-hero-stat-val jp-hero-stat-val--orange">
-                  9 AM – 8 PM
+                  {CLINIC_INFO.timingsShort}
                 </strong>
                 <span className="jp-hero-stat-label">Mon – Sat Timings</span>
               </div>

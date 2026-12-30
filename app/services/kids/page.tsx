@@ -1,8 +1,35 @@
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import BookAppointmentButton from "../../components/BookAppointmentButton";
 import SiteFooter from "../../components/SiteFooter";
+import { CLINIC_INFO } from "../../data/clinic";
 import "./page.css";
+
+export const metadata: Metadata = {
+  title:
+    "Kids & Pediatric Dental Services in Paramathi Velur, Namakkal | JP Dental Care",
+  description:
+    "Gentle pediatric dentistry in Paramathi Velur, Namakkal led by Dr. J. Parthipann (MDS): kids check-ups, fluoride varnish, sealants, baby tooth pulp therapy, space maintainers, habit guidance & tongue-tie release.",
+  alternates: {
+    canonical: "/services/kids",
+  },
+  openGraph: {
+    title:
+      "Kids & Pediatric Dentist in Paramathi Velur, Namakkal | JP Dental Care",
+    description:
+      "Child-friendly preventive and specialty pediatric dentistry at Sakthi Nagar St, Paramathi, Velur, Tamil Nadu 638182.",
+    url: "/services/kids",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/assets/clinic-kids-play-zone.webp",
+        alt: "JP Dental Care kids play zone and pediatric clinic in Paramathi Velur, Namakkal",
+      },
+    ],
+  },
+};
 
 const KIDS_SERVICES = [
   {
@@ -81,14 +108,52 @@ function ArrowRight() {
   );
 }
 
+const KIDS_COLLECTION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${CLINIC_INFO.siteUrl}/services/kids#collection`,
+      url: `${CLINIC_INFO.siteUrl}/services/kids`,
+      name: `Kids & Pediatric Dental Services in ${CLINIC_INFO.city}, ${CLINIC_INFO.district}`,
+      description:
+        "Pediatric and preventive dental treatments for infants, children, and teens in Paramathi Velur and Namakkal.",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${CLINIC_INFO.siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${CLINIC_INFO.siteUrl}/services` },
+        { "@type": "ListItem", position: 3, name: "Kids & Pediatric Dentistry", item: `${CLINIC_INFO.siteUrl}/services/kids` },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: "Pediatric Dental Services",
+      itemListElement: KIDS_SERVICES.map((service, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: service.title,
+        url: `${CLINIC_INFO.siteUrl}/services/kids/${service.slug}`,
+      })),
+    },
+  ],
+};
+
 export default function KidsServicesPage() {
   return (
     <main className="kids-services-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(KIDS_COLLECTION_SCHEMA),
+        }}
+      />
       {/* HERO */}
       <section className="kids-services-hero">
         <div className="kids-hero-left">
           <p className="kids-eyebrow">
-            JP DENTAL CARE · OUR SERVICES
+            JP DENTAL CARE · {CLINIC_INFO.city.toUpperCase()}, {CLINIC_INFO.district.toUpperCase()}
           </p>
 
           <h1>
@@ -97,9 +162,11 @@ export default function KidsServicesPage() {
           </h1>
 
           <p className="kids-hero-desc">
-            Every child deserves a positive dental experience. At JP Dental
-            Care, we focus on gentle, age-appropriate dental care that supports
-            healthy development and helps little smiles grow with confidence.
+            Every child deserves a calm, positive dental experience. Led by{" "}
+            {CLINIC_INFO.doctor.name} ({CLINIC_INFO.doctor.qualification}) in{" "}
+            {CLINIC_INFO.city}, {CLINIC_INFO.district}, we provide gentle,
+            age-appropriate care that helps little smiles grow cavity-free and
+            confident.
           </p>
 
           <div className="kids-hero-actions">
@@ -119,7 +186,7 @@ export default function KidsServicesPage() {
         <div className="kids-hero-right">
           <img
             src="/assets/clinic-kids-play-zone.webp"
-            alt="Happy child smiling at JP Dental Care"
+            alt="Child-friendly pediatric dental play zone at JP Dental Care in Paramathi Velur, Namakkal"
           />
         </div>
       </section>
@@ -130,7 +197,7 @@ export default function KidsServicesPage() {
           <Link href="/">Home</Link>
           <span>/</span>
 
-          <Link href="/#services">Services</Link>
+          <Link href="/services">Services</Link>
           <span>/</span>
 
           <span>Kids &amp; Pediatric Dentistry</span>

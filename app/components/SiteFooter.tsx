@@ -102,8 +102,22 @@ export default function SiteFooter({
 
           <p className="jp-footer-description">
             Caring for smiles across generations with gentle,
-            modern and patient-focused dental care.
+            modern and patient-focused dental care in {CLINIC_INFO.city},{" "}
+            {CLINIC_INFO.district}.
           </p>
+
+          <address className="mt-3 not-italic text-[13px] leading-[1.6] text-white/80">
+            <div>{CLINIC_INFO.address}</div>
+            <div>
+              <a
+                href={CLINIC_INFO.phoneHref}
+                className="transition hover:text-white"
+              >
+                {CLINIC_INFO.phone}
+              </a>
+            </div>
+            <div>{CLINIC_INFO.timings}</div>
+          </address>
 
         </div>
 
@@ -129,6 +143,8 @@ export default function SiteFooter({
             <Link href="/#services">Services</Link>
 
             <Link href="/#why-us">Why Choose Us</Link>
+
+            <Link href="/blog">Blogs</Link>
 
             <Link href="/#review">Patient Reviews</Link>
 
@@ -292,7 +308,7 @@ export default function SiteFooter({
             {/* Facebook */}
 
             <a
-              href="https://www.facebook.com/share/r/1LMfzAD6wq/"
+              href="https://www.facebook.com/profile.php?id=61597852014090&sk=reels_tab"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -357,7 +373,7 @@ export default function SiteFooter({
   <span>
     Powered by{" "}
     <a
-      href="https://www.kanavu.org/"
+      href="https://tech.kanavu.org"
       target="_blank"
       rel="noopener noreferrer"
       className="jp-footer-developer"

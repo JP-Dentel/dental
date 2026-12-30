@@ -222,7 +222,7 @@ const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
             </h2>
           </div>
           <p className="text-[13px] font-medium text-[#4b5563] sm:text-right">
-            Clinic Timings: <strong className="text-[#7030a0]">9:00 AM – 6:00 PM</strong>
+            Clinic Timings: <strong className="text-[#7030a0]">{CLINIC_INFO.timingsShort}</strong>
           </p>
         </div>
 

@@ -59,6 +59,12 @@ const NAV_ITEMS: NavItem[] = [
     tone: "orange",
   },
   {
+    id: "blogs",
+    label: "Blogs",
+    href: "/blog",
+    tone: "violet",
+  },
+  {
     id: "review",
     label: "Reviews",
     href: "/#review",
@@ -248,6 +254,15 @@ function NavIcon({ id }: { id: string }) {
         </svg>
       );
 
+    case "blogs":
+      return (
+        <svg {...iconProps}>
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          <path d="M8 7h8M8 11h6" />
+        </svg>
+      );
+
     case "review":
       return (
         <svg
@@ -372,7 +387,7 @@ const SOCIAL_LINKS = {
     "https://www.youtube.com/@JPpediatricdentalcare",
 
   facebook:
-    "https://www.facebook.com/share/r/1LMfzAD6wq/",
+    "https://www.facebook.com/profile.php?id=61597852014090&sk=reels_tab",
 
   whatsapp:
   "https://wa.me/917810018012",

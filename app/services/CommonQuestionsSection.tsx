@@ -121,12 +121,12 @@ export default function CommonQuestionsSection({
         <div className="jp-cq-header">
           <div className="jp-cq-header-copy">
             <h2 id="jp-cq-heading" className="jp-cq-title">
-              Little questions. Big reassurance. ✨
+              Common Questions About {serviceTitle}
             </h2>
             <p className="jp-cq-desc">
               {isKidsCategory
-                ? "Everything you want to know about your child's dental care."
-                : "Everything you want to know about your dental treatment and comfort."}
+                ? "Little questions, big reassurance — everything parents want to know about their child's care."
+                : "Clear, honest answers about your treatment, comfort, and recovery at JP Dental Care."}
             </p>
           </div>
         </div>

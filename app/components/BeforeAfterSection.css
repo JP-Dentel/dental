@@ -1,5 +1,6 @@
 .jp-ba-section {
   width: 100%;
+  overflow-x: clip;
   background: #f4f9fb;
   padding: 64px 24px;
 }

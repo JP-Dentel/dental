@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import HeroBanner from "./components/HeroBanner";
 import TreatmentsSection from "./components/TreatmentsSection";
 import DoctorSection from "./components/DoctorSection";
 import BeforeAfterSection from "./components/BeforeAfterSection";
+import BlogsSection from "./components/BlogsSection";
 import ReviewsSection from "./components/ReviewsSection";
 import ClinicGallery from "./components/ClinicGallery";
 import ParentsGuideSection from "./components/ParentsGuideSection";
@@ -152,75 +154,221 @@ function renderWhyTrustIcon(icon: WhyTrustIcon) {
   }
 }
 
-const LOCAL_BUSINESS_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Dentist",
-  name: CLINIC_INFO.name,
+export const metadata: Metadata = {
+  title:
+    "JP Dental Care | Pediatric & Family Dentist in Paramathi Velur, Namakkal",
   description:
-    "Family and Pediatric Dental Clinic in Paramathi Velur offering preventive dentistry, painless root canal treatment, braces, aligners, and dental implants.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: CLINIC_INFO.city,
-    addressRegion: CLINIC_INFO.state,
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 11.110743589059243,
-    longitude: 78.00452567504671,
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    bestRating: "5",
-    ratingCount: "6",
+    "Trusted pediatric and family dental clinic in Paramathi Velur, Namakkal. Gentle kids dentistry, sealants, painless root canal, braces, aligners & dental implants by Dr. J. Parthipann, MDS.",
+  alternates: {
+    canonical: "/",
   },
 };
 
-
-const FAQ_SCHEMA = {
+const SITE_SCHEMA_GRAPH = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
+  "@graph": [
     {
-      "@type": "Question",
-      name: "At what age should my child have their first pediatric dental visit?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "A child's first dental visit should be when the first tooth appears, and no later than the first birthday. Early dental visits help monitor tooth development, assess cavity risk and guide parents on healthy oral care habits.",
+      "@type": "Dentist",
+      "@id": `${CLINIC_INFO.siteUrl}/#dentist`,
+      name: CLINIC_INFO.name,
+      url: CLINIC_INFO.siteUrl,
+      description:
+        "Family and Pediatric Dental Clinic in Paramathi Velur, Namakkal offering preventive dentistry, painless root canal treatment, braces, aligners, tongue-tie assessment, and dental implants.",
+      telephone: "+917810018012",
+      image: `${CLINIC_INFO.siteUrl}/assets/hero-clinic-reception.webp`,
+      logo: `${CLINIC_INFO.siteUrl}/assets/jp-dental-logo.webp`,
+      medicalSpecialty: ["Pediatric", "Dentistry"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: CLINIC_INFO.streetAddress,
+        addressLocality: CLINIC_INFO.locality,
+        addressRegion: CLINIC_INFO.state,
+        postalCode: CLINIC_INFO.postalCode,
+        addressCountry: CLINIC_INFO.country,
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 11.110743589059243,
+        longitude: 78.00452567504671,
+      },
+      hasMap: CLINIC_INFO.googleProfileUrl,
+      areaServed: [
+        { "@type": "City", name: CLINIC_INFO.city },
+        { "@type": "AdministrativeArea", name: CLINIC_INFO.district },
+        { "@type": "State", name: CLINIC_INFO.state },
+      ],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "09:30",
+          closes: "20:30",
+        },
+      ],
+      sameAs: [
+        CLINIC_INFO.social.instagram,
+        CLINIC_INFO.social.youtube,
+        CLINIC_INFO.social.facebook,
+        CLINIC_INFO.googleProfileUrl,
+      ],
+      founder: {
+        "@id": `${CLINIC_INFO.siteUrl}/#doctor`,
+      },
+      availableService: [
+        {
+          "@type": "MedicalProcedure",
+          name: "Pediatric Check-ups & Fluoride Care",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/pediatric-checkups-fluoride-care`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Pit & Fissure Sealants",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/pit-and-fissure-sealants`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Pediatric Fillings & Crowns",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/pediatric-fillings-and-crowns`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Pulp Therapy for Baby Teeth",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/baby-tooth-pulp-therapy`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Space Maintainers & Growth Guidance",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/space-maintainers-growth-guidance`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Oral Habit Guidance & Appliances",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/habit-breaking-appliances`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Tongue-Tie Assessment & Release",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/laser-tongue-lip-tie-release`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Behaviour Support, Sedation & Special Care Dentistry",
+          url: `${CLINIC_INFO.siteUrl}/services/kids/sedation-special-needs-dentistry`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "General & Preventive Dentistry",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/general-and-preventive-dentistry`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Restorative Dentistry",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/restorative-dentistry`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Root Canal Treatment",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/root-canal-treatment`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Crowns & Bridges",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/crowns-and-bridges`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Orthodontics & Aligners",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/orthodontics-and-aligners`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Smile Makeover & Cosmetic Dentistry",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/smile-makeover-and-cosmetic-dentistry`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Dental Implants",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/dental-implants`,
+        },
+        {
+          "@type": "MedicalProcedure",
+          name: "Dentures & Removable Prosthodontics",
+          url: `${CLINIC_INFO.siteUrl}/services/adult/dentures-and-removable-prosthodontics`,
+        },
+      ],
     },
     {
-      "@type": "Question",
-      name: "How do you help anxious or nervous children feel calm during treatment?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We use familiarisation visits, child-friendly behaviour guidance and a calm, individualised approach. Additional support, including sedation, may be discussed after medical assessment when appropriate.",
+      "@type": "Person",
+      "@id": `${CLINIC_INFO.siteUrl}/#doctor`,
+      name: CLINIC_INFO.doctor.name,
+      jobTitle: "Pediatric and Preventive Dentist (MDS)",
+      worksFor: {
+        "@id": `${CLINIC_INFO.siteUrl}/#dentist`,
       },
+      image: `${CLINIC_INFO.siteUrl}/assets/hero-doctor-suite.webp`,
     },
     {
-      "@type": "Question",
-      name: "Are baby teeth really important if they will eventually fall out?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes! Healthy baby teeth support chewing, speech and appearance, and hold space for permanent teeth. Timely dental care can help restore damaged teeth and support healthy dental development.",
+      "@type": "WebSite",
+      "@id": `${CLINIC_INFO.siteUrl}/#website`,
+      name: CLINIC_INFO.name,
+      url: CLINIC_INFO.siteUrl,
+      publisher: {
+        "@id": `${CLINIC_INFO.siteUrl}/#dentist`,
       },
+      inLanguage: "en-IN",
     },
     {
-      "@type": "Question",
-      name: "How can we protect our child's permanent molars from cavities?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Pit & Fissure Sealants are thin protective coatings applied to the grooves of back teeth to help prevent decay. Regular dental check-ups and twice-daily brushing with fluoride toothpaste are also important.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you offer tongue-tie assessment and early bite guidance for kids?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes! JP Dental Care provides function-based tongue-tie assessment, pulp therapy for baby teeth, space maintainers and oral habit guidance. Treatment recommendations are based on each child's individual needs.",
-      },
+      "@type": "FAQPage",
+      "@id": `${CLINIC_INFO.siteUrl}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "At what age should my child have their first pediatric dental visit?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "A child's first dental visit should be when the first tooth appears, and no later than the first birthday. Early dental visits help monitor tooth development, assess cavity risk and guide parents on healthy oral care habits.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do you help anxious or nervous children feel calm during treatment?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We use familiarisation visits, child-friendly behaviour guidance and a calm, individualised approach. Additional support, including sedation, may be discussed after medical assessment when appropriate.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Are baby teeth really important if they will eventually fall out?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes! Healthy baby teeth support chewing, speech and appearance, and hold space for permanent teeth. Timely dental care can help restore damaged teeth and support healthy dental development.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can we protect our child's permanent molars from cavities?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Pit & Fissure Sealants are thin protective coatings applied to the grooves of back teeth to help prevent decay. Regular dental check-ups and twice-daily brushing with fluoride toothpaste are also important.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you offer tongue-tie assessment and early bite guidance for kids?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes! JP Dental Care provides function-based tongue-tie assessment, pulp therapy for baby teeth, space maintainers and oral habit guidance. Treatment recommendations are based on each child's individual needs.",
+          },
+        },
+      ],
     },
   ],
 };
@@ -229,18 +377,12 @@ const FAQ_SCHEMA = {
 
 export default function Home() {
   return (
-    <main className="flex w-full flex-1 flex-col">
-      {/* Structured SEO Data (Dentist LocalBusiness + FAQPage) */}
+    <main className="flex w-full flex-1 flex-col overflow-x-clip">
+      {/* Structured SEO Data (Connected Schema.org @graph) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(LOCAL_BUSINESS_SCHEMA),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(FAQ_SCHEMA),
+          __html: JSON.stringify(SITE_SCHEMA_GRAPH),
         }}
       />
 
@@ -287,7 +429,7 @@ export default function Home() {
       {/* 7. Why Families Trust JP Dental Care */}
       <section
         id="why-us"
-        className="w-full scroll-mt-24 bg-[#EDF6FC] px-5 py-14 md:py-16"
+        className="w-full scroll-mt-24 overflow-x-clip bg-[#EDF6FC] px-5 py-14 md:py-16"
       >
         <div className="mx-auto w-full max-w-295">
           <Reveal className="mx-auto mb-10 max-w-3xl text-center">
@@ -363,9 +505,14 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionWave topBg="var(--jp-trust-bg)" bottomBg="var(--jp-review-bg)" flip />
+      <SectionWave topBg="var(--jp-trust-bg)" bottomBg="var(--jp-blog-bg)" flip />
 
-      {/* 8. Google Verified Patient Reviews */}
+      {/* 8. Helpful Dental Blogs & Guides */}
+      <BlogsSection />
+
+      <SectionWave topBg="var(--jp-blog-bg)" bottomBg="var(--jp-review-bg)" />
+
+      {/* 9. Google Verified Patient Reviews */}
       <ReviewsSection />
 
       <SectionWave topBg="var(--jp-review-bg)" bottomBg="var(--jp-faq-bg)" />

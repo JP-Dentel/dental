@@ -1,8 +1,35 @@
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import BookAppointmentButton from "../../components/BookAppointmentButton";
 import SiteFooter from "../../components/SiteFooter";
+import { CLINIC_INFO } from "../../data/clinic";
 import "./page.css";
+
+export const metadata: Metadata = {
+  title:
+    "Adult & Family Dental Treatments in Paramathi Velur, Namakkal | JP Dental Care",
+  description:
+    "Comprehensive adult & senior dental care in Paramathi Velur, Namakkal: cleanings, fillings, painless root canal treatment, zirconia crowns & bridges, braces, clear aligners, implants & dentures.",
+  alternates: {
+    canonical: "/services/adult",
+  },
+  openGraph: {
+    title:
+      "Adult & Family Dentist in Paramathi Velur, Namakkal | JP Dental Care",
+    description:
+      "Gentle preventive, restorative, orthodontic, and tooth replacement treatments at Sakthi Nagar St, Paramathi, Velur, Tamil Nadu 638182.",
+    url: "/services/adult",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/assets/clinic-reception-wide.webp",
+        alt: "JP Dental Care adult and family dental clinic in Paramathi Velur, Namakkal",
+      },
+    ],
+  },
+};
 
 const ADULT_SERVICES = [
   {
@@ -24,21 +51,21 @@ const ADULT_SERVICES = [
     title: "Root Canal Treatment",
     description:
       "Treatment for infected or irreversibly inflamed pulp that helps save your natural tooth.",
-    image: "/assets/clinic-adult-suite.webp",
+    image: "/assets/treatments/adult-3-root-canal.webp",
   },
   {
     slug: "crowns-and-bridges",
     title: "Crowns & Bridges",
     description:
       "Custom restorations to protect weak teeth or replace missing ones.",
-    image: "/assets/treatments/tooth-replacement.webp",
+    image: "/assets/treatments/adult-4-crowns.webp",
   },
   {
     slug: "orthodontics-and-aligners",
     title: "Orthodontics & Aligners",
     description:
       "Braces and clear aligners to improve crowding, spacing and bite.",
-    image: "/assets/clinic-pediatric-play-zone.webp",
+    image: "/assets/treatments/adult-5-aligners.webp",
   },
   {
     slug: "smile-makeover-and-cosmetic-dentistry",
@@ -52,7 +79,7 @@ const ADULT_SERVICES = [
     title: "Dental Implants",
     description:
       "Artificial roots that support crowns, bridges or dentures to replace missing teeth.",
-    image: "/assets/clinic-reception-area.webp",
+    image: "/assets/treatments/tooth-replacement.webp",
   },
   {
     slug: "dentures-and-removable-prosthodontics",
@@ -81,14 +108,52 @@ function ArrowRight() {
   );
 }
 
+const ADULT_COLLECTION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${CLINIC_INFO.siteUrl}/services/adult#collection`,
+      url: `${CLINIC_INFO.siteUrl}/services/adult`,
+      name: `Adult & Family Dental Treatments in ${CLINIC_INFO.city}, ${CLINIC_INFO.district}`,
+      description:
+        "Comprehensive adult and senior dentistry in Paramathi Velur and Namakkal — preventive care, root canals, crowns, aligners, implants, and dentures.",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${CLINIC_INFO.siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${CLINIC_INFO.siteUrl}/services` },
+        { "@type": "ListItem", position: 3, name: "Adult & Family Dentistry", item: `${CLINIC_INFO.siteUrl}/services/adult` },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: "Adult Dental Treatments",
+      itemListElement: ADULT_SERVICES.map((service, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: service.title,
+        url: `${CLINIC_INFO.siteUrl}/services/adult/${service.slug}`,
+      })),
+    },
+  ],
+};
+
 export default function AdultServicesPage() {
   return (
     <main className="adult-services-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(ADULT_COLLECTION_SCHEMA),
+        }}
+      />
       {/* HERO */}
       <section className="adult-hero">
         <div className="adult-hero-left">
           <span className="adult-hero-pill">
-            Healthy Smiles for Every Stage
+            {CLINIC_INFO.name} • {CLINIC_INFO.city}, {CLINIC_INFO.district}
           </span>
 
           <h1>
@@ -97,22 +162,32 @@ export default function AdultServicesPage() {
           </h1>
 
           <p className="adult-hero-desc">
-            Comprehensive dental care for individuals and families,
-            because every smile matters.
+            Gentle, modern dental care for parents, adults, and seniors across{" "}
+            {CLINIC_INFO.city}, Velur, and {CLINIC_INFO.district} &mdash; from
+            preventive cleanings to root canals, aligners, and dental implants.
           </p>
 
-          <Link
-            href="/#contact-us"
-            className="adult-hero-btn"
-          >
-            Explore Our Services <ArrowRight />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/contact"
+              className="adult-hero-btn"
+            >
+              Book a Consultation <ArrowRight />
+            </Link>
+
+            <Link
+              href="/services/kids"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1C2947]/15 bg-white px-5 py-3 text-[14px] font-bold text-[#14213D] transition hover:border-[#0e8e97] hover:text-[#0e8e97]"
+            >
+              View Kids &amp; Pediatric Dentistry <ArrowRight />
+            </Link>
+          </div>
         </div>
 
         <div className="adult-hero-right">
           <img
             src="/assets/clinic-reception-wide.webp"
-            alt="Happy family at JP Dental Care"
+            alt="JP Dental Care adult and family clinic reception in Paramathi Velur, Namakkal"
           />
         </div>
       </section>
@@ -124,7 +199,7 @@ export default function AdultServicesPage() {
       >
         <Link href="/">Home</Link>
         <span>/</span>
-        <Link href="/#services">Services</Link>
+        <Link href="/services">Services</Link>
         <span>/</span>
         <span>Adult &amp; Family Dentistry</span>
       </nav>
@@ -194,20 +269,29 @@ export default function AdultServicesPage() {
           </h2>
 
           <p>
-            Our team is ready to listen, assess your needs
-            and guide you towards the most suitable treatment
-            — at a pace that feels right for you.
+            Our team at {CLINIC_INFO.name}, {CLINIC_INFO.city} ({CLINIC_INFO.district})
+            is ready to listen, assess your needs and guide you towards the most
+            suitable treatment &mdash; at a pace that feels right for you.
           </p>
 
-          <BookAppointmentButton className="adult-appt-cta">
-            Book an Appointment <ArrowRight />
-          </BookAppointmentButton>
+          <div className="flex flex-wrap items-center gap-3">
+            <BookAppointmentButton className="adult-appt-cta">
+              Book an Appointment <ArrowRight />
+            </BookAppointmentButton>
+
+            <Link
+              href="/services/kids"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1C2947]/15 bg-white px-5 py-3 text-[14px] font-bold text-[#14213D] transition hover:border-[#0e8e97] hover:text-[#0e8e97]"
+            >
+              Explore Kids Care <ArrowRight />
+            </Link>
+          </div>
         </div>
 
         <div className="adult-appt-image">
           <img
             src="/assets/clinic-dental-suite-banner.webp"
-            alt="JP Dental Care appointment"
+            alt="Modern adult dental treatment suite at JP Dental Care in Paramathi Velur, Namakkal"
           />
         </div>
       </section>

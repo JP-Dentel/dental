@@ -18,8 +18,8 @@ const contactItems = [
   {
     id: "address",
     title: "Clinic Address",
-    subtitle: "JP Dental Care, Paramathi Velur",
-    detail: "View our clinic location & directions",
+    subtitle: CLINIC_INFO.address,
+    detail: "Serving families across Paramathi Velur & Namakkal",
     link: DIRECTIONS_URL,
     linkText: "Get Directions",
   },
@@ -42,7 +42,7 @@ const contactItems = [
   {
     id: "hours",
     title: "Working Hours",
-    subtitle: "Mon – Sat: 9:00 AM – 8:00 PM",
+    subtitle: CLINIC_INFO.timings,
     detail: "Morning & evening family slots available",
     link: "#enquiry",
     linkText: "Book a Visit",
@@ -650,7 +650,7 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
                 📍 Our Clinic Location
               </h3>
 
-              <p>JP Dental Care, Paramathi Velur</p>
+              <p>{CLINIC_INFO.name}, {CLINIC_INFO.address}</p>
             </div>
 
             <button

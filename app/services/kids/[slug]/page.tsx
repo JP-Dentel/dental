@@ -1,8 +1,11 @@
 
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CLINIC_INFO } from "../../../data/clinic";
 import ServiceDetailView, {
   ServiceDetailFallback,
+  type RelatedServiceLink,
   type ServiceDetailData,
 } from "../../ServiceDetailView";
 
@@ -613,6 +616,68 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = KIDS_SERVICE_DETAILS.find((item) => item.slug === slug);
+
+  if (!service) {
+    return {
+      title: `Kids Dental Services | ${CLINIC_INFO.name}`,
+    };
+  }
+
+  const title = `${service.title} in ${CLINIC_INFO.city}, ${CLINIC_INFO.district} | ${CLINIC_INFO.name}`;
+  const description = `${service.intro} Gentle pediatric care by ${CLINIC_INFO.doctor.name} (${CLINIC_INFO.doctor.qualification}) at ${CLINIC_INFO.name}, ${CLINIC_INFO.city}, ${CLINIC_INFO.district}.`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/services/kids/${service.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/services/kids/${service.slug}`,
+      type: "website",
+      locale: "en_IN",
+      images: [
+        {
+          url: service.image,
+          alt: service.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [service.image],
+    },
+  };
+}
+
+function getRelatedKidsServices(currentSlug: string): RelatedServiceLink[] {
+  const idx = KIDS_SERVICE_DETAILS.findIndex(
+    (item) => item.slug === currentSlug
+  );
+  const others = KIDS_SERVICE_DETAILS.filter(
+    (item) => item.slug !== currentSlug
+  );
+  const rotated =
+    idx >= 0 ? [...others.slice(idx), ...others.slice(0, idx)] : others;
+
+  return rotated.slice(0, 3).map((item) => ({
+    title: item.title,
+    href: `/services/kids/${item.slug}`,
+    summary: item.intro,
+  }));
+}
+
 async function KidsServiceContent({
   params,
 }: {
@@ -620,13 +685,16 @@ async function KidsServiceContent({
 }) {
   const { slug } = await params;
 
-  const service = KIDS_SERVICE_DETAILS.find(
-    (item) => item.slug === slug
-  );
+  const service = KIDS_SERVICE_DETAILS.find((item) => item.slug === slug);
 
   if (!service) notFound();
 
-  return <ServiceDetailView service={service} />;
+  return (
+    <ServiceDetailView
+      service={service}
+      relatedServices={getRelatedKidsServices(service.slug)}
+    />
+  );
 }
 
 export default function KidsServiceDetailPage({

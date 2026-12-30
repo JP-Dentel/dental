@@ -32,7 +32,7 @@ const REVIEWS: PatientReview[] = [
     relation: "Dental Implants",
     treatment: "Dental Checkup",
     rating: 5,
-    date: "2 days ago",
+    date: "Google Review",
     quote:
       "Good service. Very happy with the treatment. Thank you sir!😇",
     avatarTone: "teal",
@@ -44,7 +44,7 @@ const REVIEWS: PatientReview[] = [
     relation: "Local Guide",
     treatment: "Restorative Care",
     rating: 5,
-    date: "2 days ago",
+    date: "Google Review",
     quote:
       "Excellent dental clinic with a friendly and professional team. Satisfied with the treatment and overall experience. Highly recommended.",
     avatarTone: "navy",
@@ -56,7 +56,7 @@ const REVIEWS: PatientReview[] = [
     relation: "Parent of 8-year-old",
     treatment: "Painless Filling",
     rating: 5,
-    date: "1 month ago",
+    date: "Google Review",
     quote:
       "Our son needed a cavity filling and did not feel a single pinch. The patience, gentle hand, and warm reassurance made all the difference for both of us.",
     avatarTone: "violet",
@@ -68,7 +68,7 @@ const REVIEWS: PatientReview[] = [
     relation: "Adult Care",
     treatment: "Root Canal & Crown",
     rating: 5,
-    date: "2 months ago",
+    date: "Google Review",
     quote:
       "Had a completely pain-free root canal experience. Everything from diagnosis to aftercare instructions was transparent, polite, and reassuring.",
     avatarTone: "mint",
@@ -80,7 +80,7 @@ const REVIEWS: PatientReview[] = [
     relation: "Parent of Twins",
     treatment: "Kids Preventive Sealants",
     rating: 5,
-    date: "2 months ago",
+    date: "Google Review",
     quote:
       "The clinic feels so welcoming for kids. Both of my twins sat comfortably for their preventive sealants and learned proper brushing habits without any fuss.",
     avatarTone: "teal",
@@ -92,7 +92,7 @@ const REVIEWS: PatientReview[] = [
     relation: "Senior Patient",
     treatment: "Dental Restoration",
     rating: 5,
-    date: "3 months ago",
+    date: "Google Review",
     quote:
       "Truly caring doctors who listen patiently to seniors. My restoration fits naturally and comfortably, and the follow-up care has been wonderful.",
     avatarTone: "navy",

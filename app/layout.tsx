@@ -1,8 +1,7 @@
 
 import type { Metadata } from "next";
 import { DM_Sans, Fredoka } from "next/font/google";
-import Header from "./components/Header";
-import AppointmentModal from "./components/AppointmentModal";
+import SiteChrome from "./components/SiteChrome";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -18,9 +17,35 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "JP Dental Care | Family & Pediatric Dentistry",
+  metadataBase: new URL("https://jpdentalcare.in"),
+  title:
+    "JP Dental Care | Pediatric & Family Dentist in Paramathi Velur, Namakkal",
   description:
-    "JP Dental Care — Caring for smiles across generations. Family and pediatric dental clinic.",
+    "Gentle pediatric and family dental clinic in Paramathi Velur, Namakkal. Kids dentistry, fluoride care, sealants, painless root canal, braces, aligners & dental implants by Dr. J. Parthipann, MDS.",
+  openGraph: {
+    siteName: "JP Dental Care",
+    title:
+      "JP Dental Care | Pediatric & Family Dentist in Paramathi Velur, Namakkal",
+    description:
+      "Trusted pediatric & family dental care in Paramathi Velur, Namakkal — kids check-ups, painless root canal, braces, aligners & implants.",
+    url: "https://jpdentalcare.in",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/assets/hero-clinic-reception.webp",
+        alt: "JP Dental Care clinic reception in Paramathi Velur, Namakkal",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "JP Dental Care | Pediatric & Family Dentist in Paramathi Velur, Namakkal",
+    description:
+      "Family and pediatric dental clinic in Paramathi Velur, Namakkal led by Dr. J. Parthipann, MDS.",
+    images: ["/assets/hero-clinic-reception.webp"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,9 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-screen flex flex-col bg-[#f3f9fb] text-[#11243e]"
       >
-        <Header />
-        {children}
-        <AppointmentModal />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

@@ -1,0 +1,28 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Header from "./Header";
+import WhatsAppFloat from "./WhatsAppFloat";
+import AppointmentModal from "./AppointmentModal";
+
+export default function SiteChrome({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const isStudio = pathname?.startsWith("/studio");
+
+  if (isStudio) {
+    return <>{children}</>;
+  }
+
+  return (
+    <>
+      <Header />
+      {children}
+      <WhatsAppFloat />
+      <AppointmentModal />
+    </>
+  );
+}
