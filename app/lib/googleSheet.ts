@@ -1,7 +1,8 @@
 // Paste your deployed Google Apps Script Web App URL here (no .env required).
 // Example: "https://script.google.com/macros/s/AKfycb.../exec"
 // Setup script is saved in docs/google-sheet-apps-script.gs
-export const GOOGLE_SHEET_WEBHOOK_URL = "";
+export const GOOGLE_SHEET_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbyYJRZfKnoaPmF9IXYu4LaqbNecrpCnXMYZhnZSk14PBzc_YHojAXSqALoZGPUkI80BRA/exec";
 
 export interface AppointmentSheetPayload {
   source: "Appointment Popup" | "Contact Form";
