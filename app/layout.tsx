@@ -21,6 +21,9 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jpdentalcare.in"),
+  verification: {
+    google: "cIImOZMwtzgVHY9Ua5mZi0JyEQi_dXiyK3FAldnwD94",
+  },
   title:
     "JP Dental Care | Pediatric & Family Dentist in Paramathi Velur, Namakkal",
   description:
