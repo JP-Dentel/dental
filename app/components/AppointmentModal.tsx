@@ -2,8 +2,22 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { CLINIC_INFO } from "../data/clinic";
+import { saveAppointmentToSheet } from "../lib/googleSheet";
 
 const APPOINTMENT_EVENT = "jp-open-appointment";
+
+const ADULT_SERVICE_KEYWORDS = [
+  "root canal",
+  "crown",
+  "bridge",
+  "implant",
+  "denture",
+  "aligner",
+  "smile makeover",
+  "cosmetic",
+  "restorative dentistry",
+  "general & preventive",
+];
 
 const BASE_SERVICE_OPTIONS = [
   "Tooth Cleaning",
@@ -19,7 +33,6 @@ const BASE_SERVICE_OPTIONS = [
 ];
 
 const TIME_SLOTS = [
-  "9:00 AM",
   "9:30 AM",
   "10:00 AM",
   "10:30 AM",
@@ -38,6 +51,11 @@ const TIME_SLOTS = [
   "5:00 PM",
   "5:30 PM",
   "6:00 PM",
+  "6:30 PM",
+  "7:00 PM",
+  "7:30 PM",
+  "8:00 PM",
+  "8:30 PM",
 ];
 
 export function openAppointmentModal(defaultService?: string) {
@@ -50,6 +68,7 @@ export function openAppointmentModal(defaultService?: string) {
 }
 
 interface FormState {
+  bookingFor: "Child" | "Adult";
   parentName: string;
   childName: string;
   childAge: string;
@@ -61,6 +80,7 @@ interface FormState {
 }
 
 const INITIAL_FORM: FormState = {
+  bookingFor: "Child",
   parentName: "",
   childName: "",
   childAge: "",
@@ -101,10 +121,17 @@ export default function AppointmentModal() {
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, "0");
       const d = String(now.getDate()).padStart(2, "0");
+      const incomingLower = incomingService.toLowerCase();
+      const defaultBookingFor: "Child" | "Adult" = ADULT_SERVICE_KEYWORDS.some(
+        (kw) => incomingLower.includes(kw)
+      )
+        ? "Adult"
+        : "Child";
       setTodayIso(`${y}-${m}-${d}`);
       setCustomService(incomingService || null);
       setForm({
         ...INITIAL_FORM,
+        bookingFor: defaultBookingFor,
         serviceType: incomingService,
       });
       setWhatsappRedirectUrl("");
@@ -148,14 +175,41 @@ export default function AppointmentModal() {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    const isChild = form.bookingFor === "Child";
     const formattedDate = formatDisplayDate(form.preferredDate);
+
+    // 1. Store booking in Google Sheet (non-blocking with keepalive)
+    saveAppointmentToSheet({
+      source: "Appointment Popup",
+      bookingFor: form.bookingFor,
+      parentName: isChild ? form.parentName.trim() : "",
+      patientName: isChild ? form.childName.trim() : form.parentName.trim(),
+      patientAge: form.childAge.trim(),
+      phoneNumber: form.phoneNumber.trim(),
+      serviceType: form.serviceType,
+      preferredDate: formattedDate,
+      preferredTime: form.preferredTime,
+      notes: form.notes.trim(),
+    });
+
+    // 2. Build pre-filled WhatsApp message & open immediately
     const lines = [
       `Hello ${CLINIC_INFO.name}, I would like to book a dental appointment:`,
       "",
-      `• Parent Name: ${form.parentName}`,
-      `• Child Name: ${form.childName}`,
-      `• Child Age: ${form.childAge}`,
-      `• Phone Number: ${form.phoneNumber}`,
+      `• Booking For: ${form.bookingFor}`,
+      ...(isChild
+        ? [
+            `• Parent Name: ${form.parentName.trim()}`,
+            `• Child Name: ${form.childName.trim()}`,
+            `• Child Age: ${form.childAge.trim()}`,
+          ]
+        : [
+            `• Patient Name: ${form.parentName.trim()}`,
+            ...(form.childAge.trim()
+              ? [`• Age: ${form.childAge.trim()}`]
+              : []),
+          ]),
+      `• Phone Number: ${form.phoneNumber.trim()}`,
       `• Service Type: ${form.serviceType}`,
       `• Preferred Date: ${formattedDate}`,
       `• Preferred Time: ${form.preferredTime}`,
@@ -165,8 +219,8 @@ export default function AppointmentModal() {
       lines.push(`• Notes: ${form.notes.trim()}`);
     }
 
-const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
-        lines.join("\n")
+    const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
+      lines.join("\n")
     )}`;
 
     setWhatsappRedirectUrl(url);
@@ -247,9 +301,13 @@ const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
             </h3>
             <p className="mt-1.5 text-[13.5px] leading-6 text-[#4b5563]">
               Thank you, <strong className="text-[#111111]">{form.parentName}</strong>! Your
-              enquiry for <strong className="text-[#111111]">{form.childName}</strong> (
-              <strong className="text-[#7030a0]">{form.serviceType}</strong>) is ready to
-              send on WhatsApp.
+              enquiry{form.bookingFor === "Child" && form.childName ? (
+                <>
+                  {" "}for <strong className="text-[#111111]">{form.childName}</strong>
+                </>
+              ) : null}{" "}
+              (<strong className="text-[#7030a0]">{form.serviceType}</strong>) has been saved
+              and is ready to send on WhatsApp.
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#7030a0]/15 bg-white/95 p-3.5 text-left text-[12.5px] sm:grid-cols-3">
@@ -292,7 +350,28 @@ const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
-            {/* Row 1: Parent Name + Phone Number */}
+            {/* Booking For Toggle: Child vs Adult */}
+            <div className="flex items-center gap-2 rounded-xl bg-[#f4f7fb] p-1">
+              {(["Child", "Adult"] as const).map((type) => {
+                const active = form.bookingFor === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => updateField("bookingFor", type)}
+                    className={`flex-1 cursor-pointer rounded-lg py-2 text-[13px] font-bold transition ${
+                      active
+                        ? "bg-white text-[#7030a0] shadow-sm"
+                        : "text-[#4b5563] hover:text-[#111111]"
+                    }`}
+                  >
+                    {type === "Child" ? "For Child" : "For Adult"}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Row 1: Parent/Patient Name + Phone Number */}
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <div>
                 <label
@@ -313,7 +392,8 @@ const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
                     <circle cx="12" cy="7" r="4" />
                   </svg>
                   <span>
-                    Parent Name <span className="text-[#ee6c13]">*</span>
+                    {form.bookingFor === "Child" ? "Parent Name" : "Patient Name"}{" "}
+                    <span className="text-[#ee6c13]">*</span>
                   </span>
                 </label>
                 <input
@@ -322,7 +402,11 @@ const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
                   required
                   value={form.parentName}
                   onChange={(e) => updateField("parentName", e.target.value)}
-                  placeholder="Enter parent's full name"
+                  placeholder={
+                    form.bookingFor === "Child"
+                      ? "Enter parent's full name"
+                      : "Enter patient's full name"
+                  }
                   className="w-full rounded-xl border border-[#cbd5e1] bg-[#fcfdff] px-3.5 py-2.5 text-[14px] text-[#111111] placeholder:text-[#94a3b8] outline-none transition focus:border-[#7030a0] focus:bg-white focus:ring-2 focus:ring-[#7030a0]/15"
                 />
               </div>
@@ -360,41 +444,79 @@ const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
               </div>
             </div>
 
-            {/* Row 2: Child Name + Child Age */}
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[1fr_180px]">
-              <div>
-                <label
-                  htmlFor="appt-child-name"
-                  className="mb-1 flex items-center gap-1.5 text-[13px] font-bold text-[#111111]"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#7030a0"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0"
-                    aria-hidden="true"
+            {/* Row 2: Child Name + Age (for Child) or Age (for Adult) */}
+            {form.bookingFor === "Child" ? (
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[1fr_180px]">
+                <div>
+                  <label
+                    htmlFor="appt-child-name"
+                    className="mb-1 flex items-center gap-1.5 text-[13px] font-bold text-[#111111]"
                   >
-                    <circle cx="12" cy="6" r="2.5" />
-                    <path d="M9 12h6l1 5h-2v4h-4v-4H8l1-5z" />
-                  </svg>
-                  <span>
-                    Child Name <span className="text-[#ee6c13]">*</span>
-                  </span>
-                </label>
-                <input
-                  id="appt-child-name"
-                  type="text"
-                  required
-                  value={form.childName}
-                  onChange={(e) => updateField("childName", e.target.value)}
-                  placeholder="Child's name"
-                  className="w-full rounded-xl border border-[#cbd5e1] bg-[#fcfdff] px-3.5 py-2.5 text-[14px] text-[#111111] placeholder:text-[#94a3b8] outline-none transition focus:border-[#7030a0] focus:bg-white focus:ring-2 focus:ring-[#7030a0]/15"
-                />
-              </div>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#7030a0"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="6" r="2.5" />
+                      <path d="M9 12h6l1 5h-2v4h-4v-4H8l1-5z" />
+                    </svg>
+                    <span>
+                      Child Name <span className="text-[#ee6c13]">*</span>
+                    </span>
+                  </label>
+                  <input
+                    id="appt-child-name"
+                    type="text"
+                    required
+                    value={form.childName}
+                    onChange={(e) => updateField("childName", e.target.value)}
+                    placeholder="Child's name"
+                    className="w-full rounded-xl border border-[#cbd5e1] bg-[#fcfdff] px-3.5 py-2.5 text-[14px] text-[#111111] placeholder:text-[#94a3b8] outline-none transition focus:border-[#7030a0] focus:bg-white focus:ring-2 focus:ring-[#7030a0]/15"
+                  />
+                </div>
 
+                <div>
+                  <label
+                    htmlFor="appt-child-age"
+                    className="mb-1 flex items-center gap-1.5 text-[13px] font-bold text-[#111111]"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#ee6c13"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 20h16v-5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v5z" />
+                      <path d="M8 13V9M12 13V9M16 13V9" />
+                      <path d="M8 6.5v.5M12 6.5v.5M16 6.5v.5" />
+                    </svg>
+                    <span>
+                      Child Age <span className="text-[#ee6c13]">*</span>
+                    </span>
+                  </label>
+                  <input
+                    id="appt-child-age"
+                    type="number"
+                    min={1}
+                    max={18}
+                    required
+                    value={form.childAge}
+                    onChange={(e) => updateField("childAge", e.target.value)}
+                    placeholder="Age"
+                    className="w-full rounded-xl border border-[#cbd5e1] bg-[#fcfdff] px-3.5 py-2.5 text-[14px] text-[#111111] placeholder:text-[#94a3b8] outline-none transition focus:border-[#7030a0] focus:bg-white focus:ring-2 focus:ring-[#7030a0]/15"
+                  />
+                </div>
+              </div>
+            ) : (
               <div>
                 <label
                   htmlFor="appt-child-age"
@@ -412,25 +534,21 @@ const url = `${CLINIC_INFO.whatsappHref}?text=${encodeURIComponent(
                   >
                     <path d="M4 20h16v-5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v5z" />
                     <path d="M8 13V9M12 13V9M16 13V9" />
-                    <path d="M8 6.5v.5M12 6.5v.5M16 6.5v.5" />
                   </svg>
-                  <span>
-                    Child Age <span className="text-[#ee6c13]">*</span>
-                  </span>
+                  <span>Age (Optional)</span>
                 </label>
                 <input
                   id="appt-child-age"
                   type="number"
                   min={1}
-                  max={100}
-                  required
+                  max={110}
                   value={form.childAge}
                   onChange={(e) => updateField("childAge", e.target.value)}
-                  placeholder="Age"
+                  placeholder="Patient age"
                   className="w-full rounded-xl border border-[#cbd5e1] bg-[#fcfdff] px-3.5 py-2.5 text-[14px] text-[#111111] placeholder:text-[#94a3b8] outline-none transition focus:border-[#7030a0] focus:bg-white focus:ring-2 focus:ring-[#7030a0]/15"
                 />
               </div>
-            </div>
+            )}
 
             {/* Row 3: Service Type + Preferred Date + Preferred Time (9 AM to 6 PM) */}
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">

@@ -7,6 +7,7 @@ import SectionWave from "./SectionWave";
 import SiteFooter from "./SiteFooter";
 import { openAppointmentModal } from "./AppointmentModal";
 import { CLINIC_INFO } from "../data/clinic";
+import { saveAppointmentToSheet } from "../lib/googleSheet";
 
 const DIRECTIONS_URL =
   "https://www.google.com/maps/dir/?api=1&destination=11.110743589059243,78.00452567504671";
@@ -447,6 +448,17 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     return;
   }
 
+  // 1. Store enquiry in Google Sheet (non-blocking with keepalive)
+  saveAppointmentToSheet({
+    source: "Contact Form",
+    bookingFor: "Adult",
+    patientName: name,
+    phoneNumber: phone,
+    serviceType: service,
+    preferredDate,
+  });
+
+  // 2. Open WhatsApp immediately with pre-filled details
   const lines = [
     `Hello ${CLINIC_INFO.name}, I would like to book an appointment:`,
     "",
