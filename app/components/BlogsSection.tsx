@@ -9,9 +9,21 @@ import {
 } from "../lib/sanity";
 import Reveal from "./Reveal";
 
-export default function BlogsSection() {
-  const [posts, setPosts] = useState<SanityBlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+function pickHomepagePosts(allPosts: SanityBlogPost[]): SanityBlogPost[] {
+  const featured = allPosts.filter((p) => p.featured);
+  return featured.length >= 3
+    ? featured.slice(0, 3)
+    : [...featured, ...allPosts.filter((p) => !p.featured)].slice(0, 3);
+}
+
+export default function BlogsSection({
+  initialPosts = [],
+}: {
+  initialPosts?: SanityBlogPost[];
+}) {
+  const [posts, setPosts] = useState<SanityBlogPost[]>(() =>
+    pickHomepagePosts(initialPosts)
+  );
 
   useEffect(() => {
     let active = true;
@@ -19,22 +31,10 @@ export default function BlogsSection() {
     fetchSanityPosts()
       .then((allPosts) => {
         if (!active) return;
-        const featured = allPosts.filter((p) => p.featured);
-        const picked =
-          featured.length >= 3
-            ? featured.slice(0, 3)
-            : [
-                ...featured,
-                ...allPosts.filter((p) => !p.featured),
-              ].slice(0, 3);
-        setPosts(picked);
+        setPosts(pickHomepagePosts(allPosts));
       })
       .catch(() => {
-        if (!active) return;
-        setPosts([]);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+        // Silently retain build-time posts (or clean empty state) if live refresh is unavailable.
       });
 
     return () => {
@@ -65,31 +65,14 @@ export default function BlogsSection() {
           </p>
         </Reveal>
 
-        {loading ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[0, 1, 2].map((idx) => (
-              <div
-                key={idx}
-                className="overflow-hidden rounded-3xl border border-[#1C2947]/8 bg-white shadow-[0_10px_28px_rgba(28,41,71,0.05)]"
-                aria-hidden="true"
-              >
-                <div className="aspect-[16/10] w-full animate-pulse bg-[#ece8f6]" />
-                <div className="space-y-3 p-6">
-                  <div className="h-3 w-28 animate-pulse rounded-full bg-[#ece8f6]" />
-                  <div className="h-5 w-full animate-pulse rounded-full bg-[#ece8f6]" />
-                  <div className="h-4 w-4/5 animate-pulse rounded-full bg-[#f3f0fa]" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : posts.length === 0 ? (
+        {posts.length === 0 ? (
           <div className="mx-auto max-w-2xl rounded-3xl border border-[#1C2947]/8 bg-white px-6 py-10 text-center shadow-[0_10px_28px_rgba(28,41,71,0.05)]">
             <p className="font-heading text-[22px] font-semibold text-[#14213D]">
-              New Dental Blogs Coming Soon
+              No Blogs Available
             </p>
             <p className="mx-auto mt-2 max-w-lg text-[15px] leading-[1.65] text-[#4b5563]">
-              We are publishing fresh pediatric and family dental guides here
-              shortly. Check back soon or explore our treatments.
+              Fresh pediatric and family dental guides from JP Dental Care will
+              be published here soon. Explore our treatments in the meantime.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -99,7 +82,7 @@ export default function BlogsSection() {
                 Visit Blogs Page →
               </Link>
               <Link
-                href="/#services"
+                href="/services"
                 className="inline-flex items-center gap-2 rounded-full border border-[#1C2947]/15 bg-white px-6 py-3 text-[14px] font-bold text-[#1C2947] transition hover:border-[#0e8e97] hover:text-[#0e8e97]"
               >
                 Explore Treatments

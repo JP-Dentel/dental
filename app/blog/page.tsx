@@ -5,6 +5,7 @@ import BookAppointmentButton from "../components/BookAppointmentButton";
 import SectionWave from "../components/SectionWave";
 import SiteFooter from "../components/SiteFooter";
 import { CLINIC_INFO } from "../data/clinic";
+import { fetchSanityPostsSafe } from "../lib/sanity";
 
 export const metadata: Metadata = {
   title:
@@ -58,7 +59,9 @@ const COLLECTION_SCHEMA = {
   ],
 };
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const initialPosts = await fetchSanityPostsSafe();
+
   return (
     <>
       <main className="flex w-full flex-1 flex-col bg-[#f6f3fc]">
@@ -113,7 +116,7 @@ export default function BlogIndexPage() {
         {/* Blog Listing */}
         <section className="w-full px-5 pb-16 pt-6 md:pb-20">
           <div className="mx-auto max-w-295">
-            <BlogListClient />
+            <BlogListClient initialPosts={initialPosts} />
           </div>
         </section>
 

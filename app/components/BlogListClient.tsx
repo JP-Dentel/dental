@@ -8,11 +8,14 @@ import {
   type SanityBlogPost,
 } from "../lib/sanity";
 
-export default function BlogListClient() {
-  const [posts, setPosts] = useState<SanityBlogPost[]>([]);
+export default function BlogListClient({
+  initialPosts = [],
+}: {
+  initialPosts?: SanityBlogPost[];
+}) {
+  const [posts, setPosts] = useState<SanityBlogPost[]>(initialPosts);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [hasLoadedLive, setHasLoadedLive] = useState(initialPosts.length > 0);
 
   useEffect(() => {
     let active = true;
@@ -21,14 +24,12 @@ export default function BlogListClient() {
       .then((data) => {
         if (!active) return;
         setPosts(data);
-        setError(null);
       })
       .catch(() => {
-        if (!active) return;
-        setError("Unable to load blogs right now. Please try again shortly.");
+        // Keep build-time posts (or clean "No Blogs Available" state) without showing error banners.
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) setHasLoadedLive(true);
       });
 
     return () => {
@@ -46,38 +47,6 @@ export default function BlogListClient() {
     return posts.filter((post) => post.category === selectedCategory);
   }, [posts, selectedCategory]);
 
-  if (loading) {
-    return (
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {[0, 1, 2].map((idx) => (
-          <div
-            key={idx}
-            className="overflow-hidden rounded-3xl border border-[#1C2947]/8 bg-white shadow-[0_10px_28px_rgba(28,41,71,0.05)]"
-            aria-hidden="true"
-          >
-            <div className="aspect-[16/10] w-full animate-pulse bg-[#ece8f6]" />
-            <div className="space-y-3 p-6">
-              <div className="h-3 w-28 animate-pulse rounded-full bg-[#ece8f6]" />
-              <div className="h-5 w-full animate-pulse rounded-full bg-[#ece8f6]" />
-              <div className="h-4 w-4/5 animate-pulse rounded-full bg-[#f3f0fa]" />
-            </div>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="mx-auto max-w-2xl rounded-3xl border border-[#1C2947]/10 bg-white px-6 py-12 text-center shadow-[0_10px_28px_rgba(28,41,71,0.05)]">
-        <p className="font-heading text-[22px] font-semibold text-[#14213D]">
-          Blogs Temporarily Unavailable
-        </p>
-        <p className="mt-2 text-[15px] leading-[1.65] text-[#4b5563]">{error}</p>
-      </div>
-    );
-  }
-
   if (posts.length === 0) {
     return (
       <div className="mx-auto max-w-2xl rounded-3xl border border-[#1C2947]/10 bg-white px-6 py-14 text-center shadow-[0_10px_28px_rgba(28,41,71,0.06)]">
@@ -88,13 +57,33 @@ export default function BlogListClient() {
           📖
         </span>
         <h2 className="font-heading text-[24px] font-semibold text-[#14213D]">
-          No Blogs Published Yet
+          No Blogs Available
         </h2>
         <p className="mx-auto mt-2.5 max-w-lg text-[15px] leading-[1.7] text-[#4b5563]">
-          Our dentists are preparing helpful guides on children&apos;s dental
-          care, cavity prevention, and family treatments. Please check back
-          soon!
+          {hasLoadedLive
+            ? "New pediatric and family dental guides from JP Dental Care in Paramathi Velur, Namakkal will be published here soon. In the meantime, explore our dental treatments."
+            : "Checking for the latest dental guides from JP Dental Care. Meanwhile, explore our kids and adult dental treatments below."}
         </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/services/kids"
+            className="rounded-full bg-[#0e8e97] px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-[#0b727a]"
+          >
+            Kids Dental Care →
+          </Link>
+          <Link
+            href="/services/adult"
+            className="rounded-full bg-[#14213D] px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-[#648430]"
+          >
+            Adult Dental Care →
+          </Link>
+          <Link
+            href="/about"
+            className="rounded-full border border-[#1C2947]/15 bg-white px-5 py-2.5 text-[13.5px] font-bold text-[#14213D] transition hover:border-[#0e8e97] hover:text-[#0e8e97]"
+          >
+            About Our Clinic
+          </Link>
+        </div>
       </div>
     );
   }

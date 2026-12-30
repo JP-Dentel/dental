@@ -240,11 +240,25 @@ function normalizePost(raw: RawSanityPost): SanityBlogPost | null {
   };
 }
 
+async function fetchWithTimeout(
+  url: string,
+  timeoutMs = 6000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function fetchSanityPosts(): Promise<SanityBlogPost[]> {
   const query = `*[_type == "post" && defined(slug.current)] | order(coalesce(publishedAt, _createdAt) desc) ${POST_PROJECTION}`;
-  const response = await fetch(getSanityQueryUrl(query), {
-    cache: "no-store",
-  });
+  const response = await fetchWithTimeout(getSanityQueryUrl(query));
 
   if (!response.ok) {
     throw new Error(`Sanity request failed with status ${response.status}`);
@@ -256,15 +270,21 @@ export async function fetchSanityPosts(): Promise<SanityBlogPost[]> {
     .filter((post): post is SanityBlogPost => post !== null);
 }
 
+export async function fetchSanityPostsSafe(): Promise<SanityBlogPost[]> {
+  try {
+    return await fetchSanityPosts();
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchSanityPostBySlug(
   slug: string
 ): Promise<SanityBlogPost | null> {
   if (!slug) return null;
 
   const query = `*[_type == "post" && slug.current == $slug][0] ${POST_PROJECTION}`;
-  const response = await fetch(getSanityQueryUrl(query, { slug }), {
-    cache: "no-store",
-  });
+  const response = await fetchWithTimeout(getSanityQueryUrl(query, { slug }));
 
   if (!response.ok) {
     throw new Error(`Sanity request failed with status ${response.status}`);

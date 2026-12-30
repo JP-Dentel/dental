@@ -15,6 +15,7 @@ import BookNowPopup from "./components/BookNowPopup";
 import Reveal from "./components/Reveal";
 import SectionWave from "./components/SectionWave";
 import { CLINIC_INFO } from "./data/clinic";
+import { fetchSanityPostsSafe } from "./lib/sanity";
 
 type WhyTrustIcon = "care" | "child" | "technology" | "smile";
 
@@ -160,7 +161,7 @@ export const metadata: Metadata = {
   description:
     "Trusted pediatric and family dental clinic in Paramathi Velur, Namakkal. Gentle kids dentistry, sealants, painless root canal, braces, aligners & dental implants by Dr. J. Parthipann, MDS.",
   alternates: {
-    canonical: "/",
+    canonical: "https://jpdentalcare.in/",
   },
 };
 
@@ -375,7 +376,9 @@ const SITE_SCHEMA_GRAPH = {
 
 
 
-export default function Home() {
+export default async function Home() {
+  const initialPosts = await fetchSanityPostsSafe();
+
   return (
     <main className="flex w-full flex-1 flex-col overflow-x-clip">
       {/* Structured SEO Data (Connected Schema.org @graph) */}
@@ -508,7 +511,7 @@ export default function Home() {
       <SectionWave topBg="var(--jp-trust-bg)" bottomBg="var(--jp-blog-bg)" flip />
 
       {/* 8. Helpful Dental Blogs & Guides */}
-      <BlogsSection />
+      <BlogsSection initialPosts={initialPosts} />
 
       <SectionWave topBg="var(--jp-blog-bg)" bottomBg="var(--jp-review-bg)" />
 

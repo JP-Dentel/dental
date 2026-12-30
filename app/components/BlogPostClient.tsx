@@ -41,6 +41,15 @@ export default function BlogPostClient() {
 
         if (currentPost) {
           document.title = `${currentPost.title} | ${CLINIC_INFO.name}`;
+          const postCanonicalUrl = `${CLINIC_INFO.siteUrl}/blog/post?slug=${encodeURIComponent(currentPost.slug)}`;
+          let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+          if (!canonicalLink) {
+            canonicalLink = document.createElement("link");
+            canonicalLink.rel = "canonical";
+            document.head.appendChild(canonicalLink);
+          }
+          canonicalLink.href = postCanonicalUrl;
+
           const others = allPosts.filter((p) => p.slug !== currentPost.slug);
           const sameCategory = others.filter(
             (p) => p.category === currentPost.category
@@ -55,7 +64,8 @@ export default function BlogPostClient() {
       })
       .catch(() => {
         if (!active) return;
-        setError("Unable to load this article right now. Please try again.");
+        setPost(null);
+        setError(null);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -89,24 +99,24 @@ export default function BlogPostClient() {
       <div className="mx-auto max-w-2xl px-5 py-20 text-center">
         <div className="rounded-3xl border border-[#1C2947]/10 bg-white p-10 shadow-[0_12px_30px_rgba(28,41,71,0.06)]">
           <h1 className="font-heading text-[28px] font-semibold text-[#14213D]">
-            {error ? "Could Not Load Blog" : "Blog Post Not Found"}
+            No Blog Available
           </h1>
           <p className="mt-3 text-[15.5px] leading-[1.7] text-[#4b5563]">
-            {error ??
-              "This article may have been moved or is not published yet."}
+            Browse all published pediatric and family dental guides from JP
+            Dental Care, Paramathi Velur, Namakkal.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/blog"
               className="rounded-full bg-[#1C2947] px-6 py-3 text-[14px] font-bold text-white transition hover:bg-[#648430]"
             >
-              ← Back to Blogs
+              ← Browse All Blogs
             </Link>
             <Link
-              href="/"
+              href="/services"
               className="rounded-full border border-[#1C2947]/15 bg-white px-6 py-3 text-[14px] font-bold text-[#1C2947] transition hover:border-[#0e8e97] hover:text-[#0e8e97]"
             >
-              Go Home
+              Explore Services
             </Link>
           </div>
         </div>
