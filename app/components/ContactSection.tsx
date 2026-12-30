@@ -448,14 +448,18 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     return;
   }
 
-  // 1. Store enquiry in Google Sheet (non-blocking with keepalive)
+  const formattedPreferredDate = preferredDate
+    ? preferredDate.split("-").reverse().join("-")
+    : "";
+
+  // 1. Store enquiry in Google Sheet ("Contact Enquiries" tab)
   saveAppointmentToSheet({
     source: "Contact Form",
     bookingFor: "Adult",
     patientName: name,
     phoneNumber: phone,
     serviceType: service,
-    preferredDate,
+    preferredDate: formattedPreferredDate,
   });
 
   // 2. Open WhatsApp immediately with pre-filled details
@@ -467,8 +471,8 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     `• Service Needed: ${service}`,
   ];
 
-  if (preferredDate) {
-    lines.push(`• Preferred Date: ${preferredDate}`);
+  if (formattedPreferredDate) {
+    lines.push(`• Preferred Date: ${formattedPreferredDate}`);
   }
 
   const whatsappUrl =

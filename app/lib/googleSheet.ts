@@ -47,10 +47,14 @@ export function saveAppointmentToSheet(payload: AppointmentSheetPayload): void {
   lastSignature = signature;
   lastSentAt = now;
 
+  const sheetTab =
+    payload.source === "Contact Form" ? "Contact Enquiries" : "Appointments";
+
   const body = JSON.stringify({
     timestamp: new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",
     }),
+    sheetTab,
     source: payload.source,
     bookingFor: payload.bookingFor,
     parentName: payload.parentName ?? "",
