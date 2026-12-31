@@ -22,9 +22,11 @@ export const CLINIC_INFO = {
   timings: "Mon – Sat: 9:30 AM – 8:30 PM",
   timingsShort: "9:30 AM – 8:30 PM",
   emergencyNote: "Same-day emergency toothache & dental trauma priority slots",
-  // Clinic phone & WhatsApp numbers
+  // Clinic phone, email & WhatsApp
   phone: "+91 7810018012",
   phoneHref: "tel:+917810018012",
+  email: "parthipann3@gmail.com",
+  emailHref: "mailto:parthipann3@gmail.com",
   whatsappHref: "https://wa.me/917810018012",
   social: {
     instagram: "https://www.instagram.com/jp_pediatric_dental_care/reels/",

@@ -21,6 +21,7 @@ const CONTACT_PAGE_SCHEMA = {
     "@type": "Dentist",
     name: CLINIC_INFO.name,
     telephone: "+917810018012",
+    email: CLINIC_INFO.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: CLINIC_INFO.streetAddress,

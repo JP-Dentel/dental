@@ -25,7 +25,7 @@
 // ==========================================
 // CONFIGURATION (Change email here later)
 // ==========================================
-const CLINIC_EMAIL = "kvsnavee@gmail.com";
+const CLINIC_EMAIL = "parthipann3@gmail.com";
 const CLINIC_NAME = "JP Dental Care";
 const CLINIC_LOCATION =
   "JP Dental Care, Sakthi Nagar St, Paramathi, Velur, Tamil Nadu 638182";

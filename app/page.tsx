@@ -176,6 +176,7 @@ const SITE_SCHEMA_GRAPH = {
       description:
         "Family and Pediatric Dental Clinic in Paramathi Velur, Namakkal offering preventive dentistry, painless root canal treatment, braces, aligners, tongue-tie assessment, and dental implants.",
       telephone: "+917810018012",
+      email: CLINIC_INFO.email,
       image: `${CLINIC_INFO.siteUrl}/assets/hero-clinic-reception.webp`,
       logo: `${CLINIC_INFO.siteUrl}/assets/jp-dental-logo.webp`,
       medicalSpecialty: ["Pediatric", "Dentistry"],

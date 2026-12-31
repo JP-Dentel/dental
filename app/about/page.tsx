@@ -84,6 +84,7 @@ const ABOUT_SCHEMA_GRAPH = {
       name: CLINIC_INFO.name,
       url: CLINIC_INFO.siteUrl,
       telephone: "+917810018012",
+      email: CLINIC_INFO.email,
       image: `${CLINIC_INFO.siteUrl}/assets/clinic-reception-wide.webp`,
       logo: `${CLINIC_INFO.siteUrl}/assets/jp-dental-logo.webp`,
       medicalSpecialty: ["Pediatric", "Dentistry"],
@@ -830,6 +831,17 @@ export default function AboutPage() {
                         className="underline decoration-white/40 underline-offset-2 hover:text-[#74E8C4]"
                       >
                         {CLINIC_INFO.phone}
+                      </a>
+                    </p>
+                    <p>
+                      <strong className="font-semibold text-white">
+                        Email:{" "}
+                      </strong>
+                      <a
+                        href={CLINIC_INFO.emailHref}
+                        className="underline decoration-white/40 underline-offset-2 hover:text-[#74E8C4]"
+                      >
+                        {CLINIC_INFO.email}
                       </a>
                     </p>
                   </address>

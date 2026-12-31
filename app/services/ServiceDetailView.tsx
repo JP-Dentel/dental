@@ -113,6 +113,7 @@ export default function ServiceDetailView({
       name: CLINIC_INFO.name,
       url: CLINIC_INFO.siteUrl,
       telephone: "+917810018012",
+      email: CLINIC_INFO.email,
       address: {
         "@type": "PostalAddress",
         streetAddress: CLINIC_INFO.streetAddress,

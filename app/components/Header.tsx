@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ALL_SERVICES } from "../data/services";
+import { CLINIC_INFO } from "../data/clinic";
 import { openAppointmentModal } from "./AppointmentModal";
 import "./Header.css";
 
@@ -511,6 +512,28 @@ function SocialIcons() {
           <path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.4-4.9a8.4 8.4 0 1 1 16.1-3.9Z" />
 
           <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.4.8 1 1.5 1.8 2 .2.1.4.2.6 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .3-.2 1.1-.7 1.4-.5.4-1.1.5-1.7.3-1-.3-2.2-.9-3.3-1.9-1-.9-1.7-2-2-3-.2-.7-.1-1.4.3-2Z" />
+        </svg>
+      </a>
+
+      {/* Email */}
+
+      <a
+        href={CLINIC_INFO.emailHref}
+        className="jp-social-link"
+        aria-label={`Email ${CLINIC_INFO.email}`}
+        title={CLINIC_INFO.email}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+          <path d="m3.5 6.5 8.5 6 8.5-6" />
         </svg>
       </a>
 
