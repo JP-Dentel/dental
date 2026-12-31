@@ -227,10 +227,15 @@ export default function AppointmentModal() {
     setWhatsappRedirectUrl(url);
     setSubmitted(true);
 
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) {
-      window.location.href = url;
-    }
+    // Note: window.open(..., "noopener") always returns null per HTML spec,
+    // which previously triggered the same-tab fallback and opened WhatsApp twice.
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (

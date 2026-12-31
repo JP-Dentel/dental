@@ -480,15 +480,15 @@ const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
       lines.join("\n")
     )}`;
 
-  const opened = window.open(
-    whatsappUrl,
-    "_blank",
-    "noopener,noreferrer"
-  );
-
-  if (!opened) {
-    window.location.href = whatsappUrl;
-  }
+  // Note: window.open(..., "noopener") always returns null per HTML spec,
+  // which previously triggered the same-tab fallback and opened WhatsApp twice.
+  const link = document.createElement("a");
+  link.href = whatsappUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 
   e.currentTarget.reset();
 };
